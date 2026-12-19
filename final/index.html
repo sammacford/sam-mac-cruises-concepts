@@ -30,6 +30,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:60;background:linear-gradi
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.25rem;line-height:1;color:#fff}
 .brand span{display:block;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#D8E2EE;font-weight:800;margin-top:.2rem}
 .brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;line-height:1;padding:0;overflow:hidden}
+.brand .brand-mark{color:var(--navy);font-size:1.05rem;letter-spacing:0;text-transform:none;margin-top:0;display:flex}
 nav.mainnav{display:none;gap:1.4rem;font-weight:600;font-size:.92rem}
 nav.mainnav a:hover{color:var(--gold)}
 .head-contact{text-align:right;line-height:1.25}
@@ -52,8 +53,9 @@ nav.mainnav a:hover{color:var(--gold)}
 .hero-note{font-size:.85rem;color:#D8E2EE}.hero-note b{color:#fff}
 .hero-caption{margin-top:1.6rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#EAF0F7}
 .hero-dots{display:flex;gap:.45rem;margin-top:.6rem;align-items:center;flex-wrap:wrap}
-.hero-dots button{width:26px;height:5px;border:0;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
-.hero-dots button.on{background:var(--green)}
+.hero-dots button:not(.hero-pause){width:26px;height:5px;border:0;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+.hero-dots button.on:not(.hero-pause){background:var(--green)}
+.hero-dots .hero-pause{width:auto;height:auto}
 .hero-pause{margin-left:.7rem;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:.35rem .8rem;font-size:.72rem;font-weight:700;line-height:1.2;white-space:nowrap;flex:none;cursor:pointer}
 .advisor-band{background:#fff;padding:2.8rem 0 3.4rem}
 .advisor-card{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start}
@@ -372,22 +374,21 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     <div class="sec-head">
       <p class="eyebrow">Featured Cruises</p>
       <h2>Featured cruises and vacation offers from Sam Mac Cruises.</h2>
-      <p>Six different places, six different scenes — with any perk that applies confirmed in your written quote, never invented here.</p>
+      <p>Real sailings on four-star-and-up ships, checked on the cruise lines&rsquo; own sites on December 19, 2026. Sam books every line — these are the sailings featured right now, and any perk that applies is confirmed in your written quote, never invented here.</p>
     </div>
     <div class="carousel">
       <div class="carousel-track" id="carouselTrack">
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-river-castles.png" alt="River cruise past European castles" loading="lazy"></div><div class="deal-body"><h3>River Cruise Past Castles</h3><p>Scenic waterways and castles along the river. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-japan-cherry.png" alt="Japan cherry blossoms at a port" loading="lazy"></div><div class="deal-body"><h3>Japan in Cherry Blossom Season</h3><p>Cherry blossoms at the port, temples, and coastal cities. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-mexican-riviera.png" alt="Mexican Riviera coastline" loading="lazy"></div><div class="deal-body"><h3>Mexican Riviera</h3><p>Warm water, colorful ports, and a relaxed pace. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-new-england-fall.png" alt="New England fall coastline" loading="lazy"></div><div class="deal-body"><h3>New England in the Fall</h3><p>Fall color along the coast, historic ports, and crisp sea air. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-bahamas.png" alt="Bahamas turquoise water" loading="lazy"></div><div class="deal-body"><h3>Bahamas</h3><p>Turquoise water and an easy beach escape. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-iceland.png" alt="Iceland coastline" loading="lazy"></div><div class="deal-body"><h3>Iceland</h3><p>Volcanic landscapes, waterfalls, and the Northern Lights. Perks that apply: confirmed in your written quote.</p><a href="#planner">Learn More &rarr;</a></div></article>
+        <article class="deal"><div class="deal-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"></div><div class="deal-body"><h3>Celebrity Beyond — Eastern Caribbean</h3><p>7 nights, roundtrip from Fort Lauderdale. March 14&ndash;21, 2027. Puerto Plata, Charlotte Amalie (St. Thomas), and Basseterre (St. Kitts).</p><a href="#planner" data-plan="Celebrity Beyond, 7 nights, Eastern Caribbean from Fort Lauderdale, March 14, 2027 — St. Thomas, St. Kitts and Puerto Plata">Ask Sam About This Sailing &rarr;</a></div></article>
+        <article class="deal"><div class="deal-img"><img src="../assets/scene-bahamas.png" alt="Bahamas turquoise water" loading="lazy"></div><div class="deal-body"><h3>Icon of the Seas — Eastern Caribbean</h3><p>7 nights, roundtrip from Miami. January 16&ndash;23, 2027. Philipsburg (St. Maarten), Charlotte Amalie (St. Thomas), and Perfect Day at CocoCay, Bahamas.</p><a href="#planner" data-plan="Icon of the Seas, 7 nights, Eastern Caribbean from Miami, January 16, 2027 — St. Maarten, St. Thomas and Perfect Day at CocoCay">Ask Sam About This Sailing &rarr;</a></div></article>
+        <article class="deal"><div class="deal-img"><img src="../assets/scene-mexican-riviera.png" alt="Mexican Riviera coastline" loading="lazy"></div><div class="deal-body"><h3>Icon of the Seas — Western Caribbean</h3><p>7 nights, roundtrip from Miami. May 22&ndash;29, 2027. Puerto Costa Maya, Roat&aacute;n, Cozumel, and Perfect Day at CocoCay, Bahamas.</p><a href="#planner" data-plan="Icon of the Seas, 7 nights, Western Caribbean from Miami, May 22, 2027 — Costa Maya, Roatan, Cozumel and Perfect Day at CocoCay">Ask Sam About This Sailing &rarr;</a></div></article>
+        <article class="deal"><div class="deal-img"><img src="../assets/scene-open-ocean-sunset.png" alt="Open ocean at sunset" loading="lazy"></div><div class="deal-body"><h3>Celebrity Beyond — Southern Caribbean</h3><p>8 nights, roundtrip from Miami. Departs September 25, 2027. Aruba, Bonaire, and Cura&ccedil;ao.</p><a href="#planner" data-plan="Celebrity Beyond, 8 nights, Southern Caribbean from Miami, September 25, 2027 — Aruba, Bonaire and Curacao">Ask Sam About This Sailing &rarr;</a></div></article>
       </div>
       <div class="carousel-nav">
         <button type="button" id="prevDeal" aria-label="Previous offers">&larr;</button>
         <button type="button" id="nextDeal" aria-label="Next offers">&rarr;</button>
         <a href="#planner" style="font-weight:800;color:var(--teal)">See All Featured Cruises &rarr;</a>
       </div>
+      <p style="margin-top:1.1rem;font-weight:800;font-size:1.05rem;color:var(--navy)">Sam confirms your total in writing before you pay.</p>
     </div>
   </div>
 </section>
@@ -438,12 +439,12 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <button type="button" data-filter="ship">Life On Board</button>
     </div>
     <div class="dest-grid" id="destGrid">
-      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord" loading="lazy"></div><div class="dest-body"><h3>Alaska</h3><p>Glaciers, wildlife, and fjords — a sailing that feels like another world.</p><a href="#planner">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea" loading="lazy"></div><div class="dest-body"><h3>Greek Isles</h3><p>White villages, blue sea, and ancient harbors.</p><a href="#planner">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"></div><div class="dest-body"><h3>Caribbean</h3><p>Turquoise water, warm beaches, and easy sailings from ports across America.</p><a href="#planner">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town" loading="lazy"></div><div class="dest-body"><h3>Mediterranean Port Towns</h3><p>Harbor towns, coastal villages, and centuries of history.</p><a href="#planner">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-northern-lights.png" alt="Northern Lights over a ship deck" loading="lazy"></div><div class="dest-body"><h3>Northern Lights</h3><p>Green light over the deck, far from city lights.</p><a href="#planner">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-hawaii.png" alt="Hawaii coastline" loading="lazy"></div><div class="dest-body"><h3>Hawaii</h3><p>Volcanic islands, tropical water, and a once-in-a-lifetime sailing.</p><a href="#planner">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord" loading="lazy"></div><div class="dest-body"><h3>Alaska</h3><p>Glaciers, wildlife, and fjords — a sailing that feels like another world.</p><a href="#planner" data-dest="Alaska">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea" loading="lazy"></div><div class="dest-body"><h3>Greek Isles</h3><p>White villages, blue sea, and ancient harbors.</p><a href="#planner" data-dest="Greek Isles">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"></div><div class="dest-body"><h3>Caribbean</h3><p>Turquoise water, warm beaches, and easy sailings from ports across America.</p><a href="#planner" data-dest="Caribbean">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town" loading="lazy"></div><div class="dest-body"><h3>Mediterranean Port Towns</h3><p>Harbor towns, coastal villages, and centuries of history.</p><a href="#planner" data-dest="Mediterranean Port Towns">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-northern-lights.png" alt="Northern Lights over a ship deck" loading="lazy"></div><div class="dest-body"><h3>Northern Lights</h3><p>Green light over the deck, far from city lights.</p><a href="#planner" data-dest="Northern Lights">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-hawaii.png" alt="Hawaii coastline" loading="lazy"></div><div class="dest-body"><h3>Hawaii</h3><p>Volcanic islands, tropical water, and a once-in-a-lifetime sailing.</p><a href="#planner" data-dest="Hawaii">Learn More &rarr;</a></div></article>
     </div>
     <div class="ports-band">
       <div><h3>Sail from a port near you</h3><p>Galveston, Miami, Port Canaveral, Seattle, New York, Los Angeles — and ports worldwide. Sam finds the departure that fits your trip, wherever in America you are.</p></div>
@@ -451,7 +452,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     </div>
   </div>
 </section>
-<section aria-label="Life on board" style="padding-top:0">
+<section aria-label="Life on board" id="life-on-board" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Life On Board</p>
@@ -499,8 +500,17 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <p class="eyebrow">Personally Hosted by Sam</p>
       <h2 style="font-size:clamp(1.9rem,6vw,2.8rem);margin:.45rem 0 .7rem">Come sail with me.<br>2027 Houston Party Cruise</h2>
       <p style="color:var(--muted)">A personally hosted cruise experience with Sam Mac Ford — a sailing where your advisor is on board with you, not just on the phone before you leave. This is one featured experience within a nationwide cruise agency serving travelers across America.</p>
+      <p style="margin-top:.7rem;font-weight:700;color:var(--navy)">Thursday, September 16 &ndash; Monday, September 20, 2027 &middot; Galveston, Texas &rarr; Cozumel, Mexico &rarr; Galveston &middot; 4 nights, personally hosted by Sam</p>
       <div class="fee-box"><b>$88 Entertainment &amp; Event Fee</b> — for the 2027 Houston Party Cruise only. It covers the hosted entertainment and events on that sailing. It does <b>not</b> hold a cabin. Your cabin is held only through the normal booking process, after Sam confirms availability and you approve your written price.</div>
-      <a class="btn" href="#planner">Explore the Houston Party Cruise</a>
+      <a class="btn" href="#partyDetails" id="partyExplore">Explore the Houston Party Cruise</a>
+      <div id="partyDetails" style="display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-top:1rem">
+        <h3 style="color:var(--navy);font-size:1.2rem;margin-bottom:.5rem">2027 Houston Party Cruise — the details</h3>
+        <p style="color:var(--muted)"><b style="color:var(--navy)">When:</b> Thursday, September 16 to Monday, September 20, 2027 (4 nights).</p>
+        <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">Where:</b> Sails roundtrip from Galveston, Texas, with a port day in Cozumel, Mexico.</p>
+        <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">On board:</b> Private parties and hosted events with Sam and the group, covered by the Entertainment &amp; Event Fee in the box above. That fee does not hold a cabin — your cabin is held through the normal booking process, after Sam confirms availability and you approve your written price.</p>
+        <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">Next step:</b> Tell Sam you want this sailing, and he confirms availability and your complete price in writing before you pay anything.</p>
+        <p style="margin-top:.8rem"><a class="btn" href="#planner" data-plan="2027 Houston Party Cruise, sailing from Galveston to Cozumel, September 16-20, 2027">Send this sailing to Sam &rarr;</a></p>
+      </div>
       <p style="margin-top:.7rem;font-size:.9rem;color:var(--muted)">Want the details first? Call <a href="tel:+13462911919" style="font-weight:800;color:var(--navy)">(346) 291-1919</a> — Samo, Sam&rsquo;s AI receptionist, will take your request for Sam.</p>
     </div>
   </div>
@@ -651,6 +661,12 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     document.querySelectorAll('#inspireTabs button').forEach(function(b){b.classList.remove('on');});
     e.target.classList.add('on');
     var f=e.target.getAttribute('data-filter');
+    if(f==='ship'){
+      document.querySelectorAll('#destGrid .dest').forEach(function(d){ d.style.display=''; });
+      var life=document.getElementById('life-on-board');
+      if(life) life.scrollIntoView({behavior:'smooth'});
+      return;
+    }
     document.querySelectorAll('#destGrid .dest').forEach(function(d){
       d.style.display=(f==='all'||(d.getAttribute('data-cat')||'').indexOf(f)>-1)?'':'none';
     });
@@ -679,7 +695,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     {key:"balcony",label:"Balcony-cabin trip idea",detail:"Best fit if private outdoor space matters most to you. Cabin type: balcony, compared against oceanview and interior in your written quote."}
   ];
   var log=document.getElementById('chatLog'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput'), result=document.getElementById('plannerResult'), list=document.getElementById('matchList'), summaryEl=document.getElementById('tripSummary'), bar=document.getElementById('progressBar'), mic=document.getElementById('micBtn'), voiceNote=document.getElementById('voiceNote');
-  var trip={destination:"",when:"",travelers:"",budget:""};
+  var trip={destination:"",port:"",nights:"",when:"",travelers:"",budget:""};
   var prompts=[
     "When would you like to sail? A month, a season, or specific dates all work.",
     "How many travelers, and who is coming along?",
@@ -699,12 +715,19 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       trip.budget='$'+Number(amt).toLocaleString('en-US')+scope;
       text=text.replace(bm[0],' ');
     }
-    if(/caribbean|carib/.test(text)) trip.destination="Caribbean";
+    if(/alaska/.test(text)) trip.destination="Alaska";
+    else if(/southern caribbean|aruba|bonaire|cura/.test(text)) trip.destination="Southern Caribbean";
+    else if(/eastern caribbean|st\.?\s*thomas|st\.?\s*kitts|st\.?\s*maarten|puerto plata|san juan/.test(text)) trip.destination="Eastern Caribbean";
+    else if(/western caribbean/.test(text)) trip.destination="Western Caribbean";
+    else if(/caribbean|carib/.test(text)) trip.destination="Caribbean";
     else if(/cozumel|mexico/.test(text)) trip.destination="Mexico · Cozumel";
-    else if(/alaska/.test(text)) trip.destination="Alaska";
     else if(/mediterranean|greece|italy|europe/.test(text)) trip.destination="Mediterranean";
-    else if(/bahama/.test(text)) trip.destination="Bahamas";
+    else if(/bahama|coco ?cay/.test(text)) trip.destination="Bahamas";
     else if(/hawaii/.test(text)) trip.destination="Hawaii";
+    var pm=text.match(/(?:from|out of|sailing from|departing from|leaving from)\s+(fort lauderdale|port canaveral|galveston|miami|seattle|new york|los angeles|long beach|tampa|new orleans|baltimore|boston|san juan|barcelona|rome|athens|vancouver|honolulu)\b/);
+    if(pm) trip.port=pm[1].replace(/\b\w/g,function(c){return c.toUpperCase();});
+    var nm=text.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen)\s*(?:-|\s)?nights?\b/);
+    if(nm){ var nn=wordToNum(nm[1]); if(nn) trip.nights=nn+(nn===1?" night":" nights"); }
     var mm=text.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|autumn|winter|last-minute|flexible|next year|this year)\b/);
     if(mm) trip.when=mm[1].charAt(0).toUpperCase()+mm[1].slice(1);
     var tm=text.match(/(?:family of|party of|group of)\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/);
@@ -725,10 +748,14 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   }
   function showIdeas(){
     var chosen=[];
-    if(trip.destination==="Caribbean"){ chosen=[IDEAS[0],IDEAS[1],IDEAS[3]]; }
-    else if(trip.destination==="Mexico · Cozumel"){ chosen=[IDEAS[2],IDEAS[0],IDEAS[3]]; }
-    else if(trip.destination){ chosen=[IDEAS[3]]; }
-    summaryEl.innerHTML="<b>Here is what I understood:</b><br>Destination: "+esc(trip.destination||"Not given")+"<br>Month: "+esc(trip.when||"Not given")+"<br>Travelers: "+esc(trip.travelers||"Not given")+"<br>Budget: "+esc(trip.budget||"Not given")+"<br><br>Sam will check availability and confirm the exact all-in total in writing. You approve it before any payment.";
+    if(trip.destination){
+      var dynLabel=trip.destination+(trip.nights?" — "+trip.nights:"")+" trip idea"+(trip.port?" from "+trip.port:"");
+      var dynDetail="Sam will check "+trip.destination+" sailings"+(trip.port?" sailing from "+trip.port:"")+(trip.nights?", "+trip.nights:"")+(trip.when?" in "+trip.when:"")+" across the cruise lines, and compare ships and cabins in your written quote. Cruise lines: Carnival, Royal Caribbean, Norwegian, Celebrity, Princess and more.";
+      chosen=[{key:"dynamic",label:dynLabel,detail:dynDetail}];
+      if(trip.destination==="Mexico · Cozumel") chosen.push(IDEAS[2]);
+      chosen.push(IDEAS[3]);
+    }
+    summaryEl.innerHTML="<b>Here is what I understood:</b><br>Destination: "+esc(trip.destination||"Not given")+"<br>Departure port: "+esc(trip.port||"Not given")+"<br>Length: "+esc(trip.nights||"Not given")+"<br>Month: "+esc(trip.when||"Not given")+"<br>Travelers: "+esc(trip.travelers||"Not given")+"<br>Budget: "+esc(trip.budget||"Not given")+"<br><br>Sam will check availability and confirm the exact all-in total in writing. You approve it before any payment.";
     if(!trip.destination){
       list.innerHTML='<div class="match"><b>No trip idea yet</b><span>I don\u2019t have a trip idea for that destination yet, so I won\u2019t guess one. Your request below goes straight to Sam, who will check it personally.</span><span class="price-tag">Sent to Sam — no invented sailing</span></div>';
     } else {
@@ -754,8 +781,34 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   });
   ['portSelect','monthSelect','lengthSelect','lineSelect'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
-    el.addEventListener('change',function(){ addMsg('Filter set: '+this.value,'user'); botReply("Noted — Sam will use that when he confirms your options and written price."); });
+    el.addEventListener('change',function(){
+      addMsg('Filter set: '+this.value,'user'); botReply("Noted — Sam will use that when he confirms your options and written price.");
+      var v=this.value;
+      if(id==='portSelect'){ var pm=v.match(/(Galveston|Miami|Port Canaveral|Seattle|New York)/); if(pm) trip.port=pm[1]; }
+      if(id==='lengthSelect'){ if(/3\u20135/.test(v)) trip.nights="3\u20135 nights"; else if(/6\u20139/.test(v)) trip.nights="6\u20139 nights"; else if(/10\+/.test(v)) trip.nights="10+ nights"; }
+    });
   });
+  document.getElementById('destGrid').addEventListener('click',function(e){
+    var a=e.target.closest('a[data-dest]'); if(!a) return;
+    e.preventDefault();
+    document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-dest'); form.requestSubmit();
+  });
+  document.querySelectorAll('a[data-plan]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-plan'); form.requestSubmit();
+    });
+  });
+  var partyBtn=document.getElementById('partyExplore'), partyDetails=document.getElementById('partyDetails');
+  if(partyBtn&&partyDetails){
+    partyBtn.addEventListener('click',function(e){
+      e.preventDefault();
+      var open=partyDetails.style.display!=='none';
+      partyDetails.style.display=open?'none':'block';
+      partyBtn.textContent=open?'Explore the Houston Party Cruise':'Hide the Party Cruise details';
+      if(!open) partyDetails.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  }
   mic.addEventListener('click',function(){
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){ mic.classList.toggle('listening'); voiceNote.style.display=mic.classList.contains('listening')?'block':'none'; if(mic.classList.contains('listening')) botReply("Voice input isn\u2019t available in this browser — please type your plans instead, for example: \u201CCaribbean in June, two of us, balcony if it fits our budget.\u201D"); return; }
