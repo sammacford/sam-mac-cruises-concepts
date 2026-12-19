@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Mac Cruises — Houston Cruise Advisor | All Major Cruise Lines</title>
+<meta name="description" content="Work with Sam Mac Ford, a Houston cruise advisor backed by Outside Agents. Every major cruise line, sailing from Galveston and worldwide. Your exact all-in total confirmed in writing before you pay. Call Samo at (346) 291-1919.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#12294A;--alabaster:#F8F6F2;--gold:#C6A35F;--sea:#3A5A78;--rust:#B84A39;--ink:#17222E;--muted:#5B6B7A;--line:#E4DDD2;--white:#fff;--radius:18px;--shadow:0 18px 45px rgba(11,31,58,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--alabaster);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.55rem}
+h3{font-size:1.55rem;line-height:1.15}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--sea);margin-bottom:14px}
+.eyebrow::after{content:"";display:block;width:44px;height:2px;background:var(--gold);margin-top:10px}
+.lede{color:var(--muted);font-size:1.08rem;max-width:620px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:1rem;border:2px solid var(--navy);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy);border-color:#C9C0AF}
+.btn.rust{background:var(--rust);border-color:var(--rust)}
+.btn.small{min-height:48px;padding:11px 20px;font-size:.95rem}
+.phone-link{font-weight:800;text-decoration:none;white-space:nowrap}
+.phone-link:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1180px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand-mark{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;flex:none}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1;display:block;color:var(--navy)}
+.brand span{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav{display:none;gap:26px;font-weight:700;font-size:.92rem}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--sea)}
+.header-phone{display:none;text-align:right;line-height:1.25}
+.header-phone small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero{padding:44px 0 58px;background:linear-gradient(180deg,#F8F6F2 0%,#F1EBE0 100%)}
+.hero-grid{display:grid;gap:34px;align-items:center}
+.hero-copy h1{font-size:clamp(2.65rem,9vw,4.4rem);color:var(--navy)}
+.hero-copy h1 em{color:var(--sea);font-style:normal}
+.hero-copy .lede{font-size:1.13rem;margin:20px 0 26px}
+.hero-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.hero-call{font-size:.98rem;color:var(--muted)}
+.hero-call a{color:var(--navy)}
+.hero-person{display:flex;gap:16px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-person img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:var(--shadow);flex:none}
+.hero-person b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.1;color:var(--navy)}
+.hero-person p{font-size:.92rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual .ship{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-visual .ship img{width:100%;height:320px;object-fit:cover}
+.hero-caption{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(11,31,58,.92);color:#fff;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.hero-caption b{font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.1;display:block}
+.hero-caption span{font-size:.85rem;color:#D8DEE6}
+.hero-caption .tag{flex:none;background:var(--gold);color:var(--navy);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.trust{background:var(--navy);color:#fff;padding:26px 0}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.trust-item{display:flex;gap:12px;align-items:flex-start}
+.trust-item i{font-style:normal;color:var(--gold);font-size:1.25rem;line-height:1}
+.trust-item b{display:block;font-size:.98rem}
+.trust-item span{font-size:.86rem;color:#C7D0DB}
+.planner{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.planner-box{margin-top:34px;background:var(--alabaster);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.planner-head{background:var(--navy);color:#fff;padding:22px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.planner-head h3{color:#fff}
+.planner-head p{color:#C7D0DB;font-size:.92rem;max-width:520px}
+.mic{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-size:1.4rem;cursor:pointer}
+.mic.on{background:var(--gold);color:var(--navy)}
+.planner-form{padding:24px 22px;display:grid;gap:16px}
+.field label{display:block;font-weight:800;font-size:.82rem;letter-spacing:.04em;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:13px 15px;border:1.5px solid #D8D0C2;border-radius:12px;background:#fff;font:inherit;font-size:1rem;color:var(--ink)}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(198,163,95,.35);border-color:var(--gold)}
+.hint{font-size:.86rem;color:var(--muted)}
+.planner-note{background:#FFF8E8;border-top:1px solid var(--line);padding:16px 22px;font-size:.92rem}
+.planner-note b{color:var(--navy)}
+.results{padding:0 22px 24px;display:none}
+.results.show{display:grid;gap:14px}
+.result-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:18px}
+.result-card h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--navy);line-height:1.1}
+.result-card p{color:var(--muted);font-size:.95rem;margin:6px 0 12px}
+.result-card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{background:#EEF2F5;color:var(--sea);font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:999px}
+.quote-form{display:none;margin:0 22px 24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.quote-form.show{display:grid;gap:14px}
+.quote-ok{display:none;margin:0 22px 24px;background:#EAF4EC;border:1px solid #BFDCC6;border-radius:14px;padding:18px}
+.quote-ok.show{display:block}
+.compare-table{display:grid;gap:12px;margin-top:32px}
+.compare-row{display:grid;grid-template-columns:1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.compare-row h3{font-size:1.25rem}
+.compare-row .bad{color:#7A3A30}
+.compare-row .good{color:var(--navy)}
+.compare-row p{color:var(--muted);font-size:.96rem}
+.lines{display:grid;gap:16px;margin-top:32px}
+.line-group{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.line-group h3{margin-bottom:6px}
+.line-group>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.line-chips{display:flex;flex-wrap:wrap;gap:10px}
+.line-chips button{border:1.5px solid #D8D0C2;background:var(--alabaster);border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.line-chips button:hover,.line-chips button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.dest-grid{display:grid;gap:16px;margin-top:32px}
+.dest{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(11,31,58,.88))}
+.dest div{position:relative;z-index:1;color:#fff;padding:22px}
+.dest h3{color:#fff;font-size:1.7rem}
+.dest p{color:#DDE3EA;font-size:.95rem}
+.dest .from{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.party{background:var(--navy);color:#fff}
+.party .eyebrow{color:var(--gold)}
+.party h2{color:#fff}
+.party .lede{color:#C7D0DB}
+.party-grid{display:grid;gap:18px;margin-top:32px}
+.party-photo{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.party-photo img{width:100%;height:250px;object-fit:cover}
+.fee-box{margin-top:22px;background:#fff;color:var(--ink);border-radius:16px;padding:22px;border-left:6px solid var(--rust)}
+.fee-box h3{color:var(--navy)}
+.fee-box p{color:var(--muted);margin-top:8px}
+.fee-box b{color:var(--rust)}
+.party-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.steps{display:grid;gap:16px;margin-top:32px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.step-num{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:16px}
+.step p{color:var(--muted);margin-top:8px}
+.meet-grid{display:grid;gap:28px;align-items:start}
+.meet-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;box-shadow:var(--shadow)}
+.meet-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid var(--gold);margin:0 auto 16px}
+.meet-card b{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);display:block;line-height:1.1}
+.meet-card span{color:var(--muted);font-size:.9rem}
+.meet-card .phone{margin-top:16px;display:block;font-size:1.15rem}
+.meet-copy blockquote{font-family:'Cormorant Garamond',serif;font-size:1.65rem;line-height:1.25;color:var(--navy);margin:18px 0}
+.meet-copy p{color:var(--muted);margin-bottom:14px}
+.checks{list-style:none;display:grid;gap:10px;margin:18px 0}
+.checks li{padding-left:30px;position:relative;font-weight:600}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.promise{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.promise-grid{display:grid;gap:16px;margin-top:30px}
+.promise-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--alabaster)}
+.promise-card h3{font-size:1.35rem;margin-bottom:8px}
+.promise-card p{color:var(--muted);font-size:.96rem}
+footer{background:var(--navy);color:#fff;padding:58px 0 110px}
+.footer-grid{display:grid;gap:28px}
+footer h3{color:#fff}
+footer p,footer li{color:#C7D0DB;font-size:.95rem}
+footer ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.footer-phone{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;text-decoration:none;display:block;margin:8px 0}
+.small{font-size:.82rem;color:#93A1B0;margin-top:28px;border-top:1px solid rgba(255,255,255,.16);padding-top:20px}
+.sticky-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:10px;background:rgba(11,31,58,.97);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px;box-shadow:0 14px 35px rgba(0,0,0,.3)}
+.sticky-bar a{flex:1;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;font-weight:800;font-size:.95rem}
+.sticky-bar .plan{background:var(--gold);color:var(--navy)}
+.sticky-bar .call{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+@media(min-width:700px){
+ nav{display:flex}
+ .header-phone{display:block}
+ .trust-grid{grid-template-columns:repeat(4,1fr)}
+ .planner-form{grid-template-columns:1fr 1fr}
+ .planner-form .wide{grid-column:1/-1}
+ .compare-row{grid-template-columns:.8fr 1fr 1fr;align-items:center}
+ .lines{grid-template-columns:repeat(3,1fr)}
+ .dest-grid{grid-template-columns:repeat(2,1fr)}
+ .party-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .meet-grid{grid-template-columns:360px 1fr}
+ .promise-grid{grid-template-columns:repeat(3,1fr)}
+ .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+ .hero-visual .ship img{height:430px}
+}
+@media(min-width:960px){
+ section{padding:92px 0}
+ .hero{padding:72px 0 82px}
+ .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}
+ .hero-copy h1{font-size:4.5rem}
+ .dest-grid{grid-template-columns:repeat(3,1fr)}
+ .dest.wide{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="Sam Mac Cruises — home">
+      <span class="brand-mark">S</span>
+      <span><b>Sam Mac Cruises</b><span>Houston &bull; All Cruise Lines</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#planner">Plan My Cruise</a>
+      <a href="#lines">Cruise Lines</a>
+      <a href="#galveston">Galveston</a>
+      <a href="#party">Party Cruise</a>
+      <a href="#meet-sam">Meet Sam</a>
+    </nav>
+    <div class="header-phone">
+      <small>Samo answers &bull; AI receptionist</small>
+      <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a>
+    </div>
+  </div>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Houston Cruise Advisor &bull; All Major Lines</p>
+      <h1 id="hero-heading">Your cruise, priced <em>honestly</em> in writing before you pay a dime.</h1>
+      <p class="lede">Work with Sam Mac Ford — backed by Outside Agents — for every major cruise line sailing out of Galveston and worldwide. No bait fares. No hidden port fees. No call-center queue.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#planner">Start With the Cruise Planner &nbsp;↓</a>
+        <p class="hero-call">Or call Samo at <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a> — Samo is the AI receptionist who answers for Sam.</p>
+      </div>
+      <div class="hero-person">
+        <img src="../assets/sam-portrait.jpg" alt="Portrait of Sam Mac Ford, Houston cruise advisor" width="150" height="150">
+        <div>
+          <b>Sam Mac Ford</b>
+          <p>Your Houston advisor. One person, accountable for your trip — from the first idea to the gangway in Galveston.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ship"><img src="../assets/hero-ship.png" alt="Cruise ship at golden hour"></div>
+      <div class="hero-caption">
+        <div><b>Sail from Galveston.</b><span>Caribbean, Alaska &amp; the Mediterranean — and everywhere in between.</span></div>
+        <span class="tag">All Lines</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="trust" aria-label="What Sam Mac Cruises guarantees">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><i>✓</i><div><b>All Major Cruise Lines</b><span>Not one line. Every line, compared for you.</span></div></div>
+    <div class="trust-item"><i>✓</i><div><b>Hosted by Outside Agents</b><span>A real Houston advisor, backed by a real host agency.</span></div></div>
+    <div class="trust-item"><i>✓</i><div><b>Galveston &amp; Worldwide</b><span>Drive-to-port departures — and the world beyond.</span></div></div>
+    <div class="trust-item"><i>✓</i><div><b>Exact All-In Total in Writing</b><span>Confirmed by Sam before you pay anything.</span></div></div>
+  </div>
+</div>
+<section class="planner" id="planner" aria-labelledby="planner-heading">
+  <div class="wrap">
+    <p class="eyebrow">The Talk-to-It Planner</p>
+    <h2 id="planner-heading">Tell Samo where you want to go. Get real options — not a teaser fare.</h2>
+    <p class="lede">Say it or type it: destination, timing, travelers, budget. The planner searches a verified catalog of real sailings. Every option below is a starting point — Sam confirms your exact all-in total in writing before you pay.</p>
+    <div class="planner-box">
+      <div class="planner-head">
+        <div><h3>Plan My Cruise</h3><p>Talk or type. It takes about a minute — and a person, Sam, checks every match.</p></div>
+        <button class="mic" id="micBtn" type="button" aria-label="Talk to the planner" title="Talk to the planner">🎙</button>
+      </div>
+      <form class="planner-form" id="plannerForm">
+        <div class="field"><label for="dest">Where to?</label>
+          <select id="dest" name="dest">
+            <option>Caribbean — from Galveston</option>
+            <option>Caribbean — from Florida</option>
+            <option>Alaska</option>
+            <option>Mediterranean</option>
+            <option>Mexico &amp; the Pacific Coast</option>
+            <option>Not sure yet — surprise me</option>
+          </select>
+        </div>
+        <div class="field"><label for="when">When?</label>
+          <select id="when" name="when">
+            <option>Spring 2027</option>
+            <option>Summer 2027</option>
+            <option>Fall 2027</option>
+            <option>Winter 2027–28</option>
+            <option>2027 Houston Party Cruise — September 2027</option>
+          </select>
+        </div>
+        <div class="field"><label for="travelers">Who is traveling?</label>
+          <select id="travelers" name="travelers">
+            <option>2 adults</option>
+            <option>2 adults + kids</option>
+            <option>Family group (5+)</option>
+            <option>Group of friends</option>
+            <option>Solo traveler</option>
+          </select>
+        </div>
+        <div class="field"><label for="budget">Budget — per person, all-in</label>
+          <select id="budget" name="budget">
+            <option>Best value — keep it lean</option>
+            <option>Comfortable — balcony if it fits</option>
+            <option>Premium — suite-level comfort</option>
+            <option>Not sure — show me the range</option>
+          </select>
+        </div>
+        <div class="field wide"><label for="notes">Say it in your own words <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="notes" name="notes" placeholder="Example: “We want a 5-night Caribbean sailing from Galveston in June, two adults, a balcony if the all-in price works.”"></textarea>
+          <p class="hint" id="micHint">Tap the microphone above to talk instead of typing.</p>
+        </div>
+        <div class="field wide"><button class="btn" type="submit" style="width:100%">Show Me Real Options →</button></div>
+      </form>
+      <div class="planner-note"><b>The promise:</b> no price shown here is a final price. Sam confirms your exact all-in total — cruise fare, taxes, and port fees — in writing before you pay a deposit. Your deposit is paid directly to the cruise line.</div>
+      <div class="results" id="results" aria-live="polite"></div>
+      <form class="quote-form" id="quoteForm">
+        <h3>Request your written quote from Sam</h3>
+        <p class="hint">Leave your name and mobile or email. Sam — not a call center — sends your exact all-in total in writing.</p>
+        <div class="field"><label for="qname">Your name</label><input id="qname" required autocomplete="name" placeholder="Your full name"></div>
+        <div class="field"><label for="qcontact">Mobile or email</label><input id="qcontact" required autocomplete="tel" placeholder="How should Sam reach you?"></div>
+        <button class="btn gold" type="submit">Request Written Quote from Sam</button>
+      </form>
+      <div class="quote-ok" id="quoteOk"><b>Thank you — your request is in.</b><br>Sam will send your exact all-in total in writing. If you would rather talk now, call Samo at <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a>.</div>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="compare-heading">
+  <div class="wrap">
+    <p class="eyebrow">Why a Person Beats a Warehouse</p>
+    <h2 id="compare-heading">The mega-sites sell a fare.<br>Sam sells a finished price.</h2>
+    <div class="compare-table">
+      <div class="compare-row"><h3>The price</h3><p class="bad"><b>Warehouse:</b> a “from” fare — then taxes, port fees, and extras appear later.</p><p class="good"><b>Sam Mac Cruises:</b> your exact all-in total, confirmed in writing by Sam before you pay.</p></div>
+      <div class="compare-row"><h3>The person</h3><p class="bad"><b>Warehouse:</b> a different stranger every call, an inbox full of competing bids.</p><p class="good"><b>Sam Mac Cruises:</b> one advisor, Sam Mac Ford, in Houston — and Samo, his AI receptionist, at <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a>.</p></div>
+      <div class="compare-row"><h3>The payment</h3><p class="bad"><b>Warehouse:</b> pay a faceless site and hope the details are right.</p><p class="good"><b>Sam Mac Cruises:</b> your deposit goes directly to the cruise line, after Sam’s written quote.</p></div>
+    </div>
+  </div>
+</section>
+<section id="lines" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="lines-heading">
+  <div class="wrap">
+    <p class="eyebrow">All Cruise Lines</p>
+    <h2 id="lines-heading">Every major line. Pick a vibe — the planner does the rest.</h2>
+    <p class="lede">Tap a line to start your plan with it. Sam compares lines honestly — including telling you when another line fits you better.</p>
+    <div class="lines">
+      <div class="line-group"><h3>Ocean Favorites</h3><p>Fun, easy, and made for Galveston departures.</p><div class="line-chips"><button type="button" data-line="Carnival Cruise Line">Carnival</button><button type="button" data-line="Royal Caribbean">Royal Caribbean</button><button type="button" data-line="Norwegian Cruise Line">Norwegian</button></div></div>
+      <div class="line-group"><h3>Elevated &amp; Modern</h3><p>Design-led ships, great food, grown-up energy.</p><div class="line-chips"><button type="button" data-line="Celebrity Cruises">Celebrity</button><button type="button" data-line="Princess Cruises">Princess</button><button type="button" data-line="Virgin Voyages">Virgin Voyages</button></div></div>
+      <div class="line-group"><h3>Family &amp; Europe</h3><p>For kids, grandparents, and the Mediterranean.</p><div class="line-chips"><button type="button" data-line="Disney Cruise Line">Disney</button><button type="button" data-line="MSC Cruises">MSC</button><button type="button" data-line="Holland America Line">Holland America</button></div></div>
+    </div>
+    <p class="hint" style="margin-top:18px">Looking for another line? Sam books all major cruise lines — ask in the planner or call Samo at <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a>.</p>
+  </div>
+</section>
+<section id="galveston" aria-labelledby="galveston-heading">
+  <div class="wrap">
+    <p class="eyebrow">Galveston &amp; Beyond</p>
+    <h2 id="galveston-heading">Sail from your backyard. Or sail the world.</h2>
+    <p class="lede">For Houston travelers, Galveston is the easiest cruise decision there is: drive down, board, and you are on vacation before lunch. When you want farther, Sam plans that too — with the same written all-in price.</p>
+    <div class="dest-grid">
+      <a class="dest wide" href="#planner"><img src="../assets/caribbean-beach.png" alt="Caribbean beach with a cruise ship in the distance"><div><span class="from">From Galveston</span><h3>The Caribbean</h3><p>Warm water, easy drive, real time off — the classic Houston escape.</p></div></a>
+      <a class="dest" href="#planner"><img src="../assets/cozumel.png" alt="Cozumel waterfront"><div><span class="from">Western Caribbean</span><h3>Cozumel</h3><p>Clear water, great food, and a port made for a slow afternoon.</p></div></a>
+      <a class="dest" href="#planner"><img src="../assets/pool-deck.png" alt="Ship pool deck by day"><div><span class="from">On Board</span><h3>Days at Sea</h3><p>Pool decks, long lunches, and nowhere you have to be.</p></div></a>
+      <a class="dest" href="#planner"><img src="../assets/balcony-cabin.png" alt="Balcony cabin interior with ocean view"><div><span class="from">Stay</span><h3>Your Balcony</h3><p>Wake up to the ocean. Ask Sam what a balcony costs — all-in, in writing.</p></div></a>
+      <a class="dest" href="#planner"><img src="../assets/couple-sunset.png" alt="Couple on deck at sunset"><div><span class="from">Alaska &amp; Beyond</span><h3>Farther Afield</h3><p>Alaska, the Mediterranean, and the sailings worth flying for.</p></div></a>
+    </div>
+  </div>
+</section>
+<section class="party" id="party" aria-labelledby="party-heading">
+  <div class="wrap">
+    <p class="eyebrow">Hosted by Sam — Only Here</p>
+    <h2 id="party-heading">The 2027 Houston Party Cruise</h2>
+    <p class="lede">This is the sailing the mega-sites cannot copy: a hosted group cruise, with Sam on board. Real people, real deck toasts, real nights under string lights — not a booking page and a goodbye.</p>
+    <div class="party-grid">
+      <div class="party-photo"><img src="../assets/deck-toast.png" alt="Adults toasting on deck at sunset"></div>
+      <div class="party-photo"><img src="../assets/deck-party-night.png" alt="Elegant deck party at night with string lights"></div>
+    </div>
+    <div class="fee-box">
+      <h3>The $88 Entertainment &amp; Event Fee — stated plainly</h3>
+      <p>The <b>$88 Entertainment &amp; Event Fee</b> covers hosted group entertainment and events on the 2027 Houston Party Cruise only. It is <b>not</b> a cabin deposit, it does <b>not</b> hold a cabin, and it is <b>not</b> charged on any other sailing. Your cruise fare and deposit are separate — and, as always, Sam confirms your exact all-in total in writing before you pay.</p>
+    </div>
+    <div class="party-actions">
+      <a class="btn rust" href="https://SMECruise.com">See the Party Cruise at SMECruise.com →</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#planner">Ask Sam About the Party Cruise</a>
+      <a class="phone-link" style="color:#fff;align-self:center" href="tel:+13462911919">Call Samo: (346) 291-1919</a>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="how-heading">
+  <div class="wrap">
+    <p class="eyebrow">How It Works</p>
+    <h2 id="how-heading">Three steps. No pressure. No surprises.</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Tell Samo — or use the planner</h3><p>Destination, timing, travelers, budget. Talk or type, in about a minute.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Receive your written, all-in quote</h3><p>Sam sends the exact total — fare, taxes, and port fees — in writing. Ask anything before you decide.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Pay your deposit to the cruise line</h3><p>Only after you have the written quote, and only to the cruise line itself.</p></div>
+    </div>
+  </div>
+</section>
+<section id="meet-sam" style="background:#fff;border-top:1px solid var(--line)" aria-labelledby="meet-heading">
+  <div class="wrap meet-grid">
+    <div class="meet-card">
+      <img src="../assets/sam-portrait.jpg" alt="Portrait of Sam Mac Ford" width="150" height="150">
+      <b>Sam Mac Ford</b>
+      <span>Houston Cruise Advisor<br>Hosted by Outside Agents</span>
+      <a class="phone-link phone" href="tel:+13462911919">(346) 291-1919</a>
+      <p style="color:var(--muted);font-size:.9rem">Answered by Samo, the AI receptionist, for Sam.</p>
+      <a class="btn" href="#planner" style="width:100%">Plan With Sam →</a>
+    </div>
+    <div class="meet-copy">
+      <p class="eyebrow">Meet Sam</p>
+      <h2 id="meet-heading">A person you can call. A price you can read.</h2>
+      <blockquote>“I built this agency because booking a cruise should feel like talking to a neighbor who knows ships — not like fighting a website that hides the real price until checkout.”</blockquote>
+      <p>Sam Mac Cruises is a one-man premium agency in Houston, hosted by Outside Agents. That small size is the point: you deal with Sam, you get Sam’s written word on the price, and you sail with Sam on the hosted 2027 Houston Party Cruise.</p>
+      <ul class="checks">
+        <li>All major cruise lines — compared honestly, in your interest</li>
+        <li>Exact all-in total confirmed in writing before payment</li>
+        <li>Deposit paid directly to the cruise line</li>
+        <li>Galveston departures, and worldwide sailings when you want farther</li>
+      </ul>
+      <p><a class="phone-link" href="tel:+13462911919">Call (346) 291-1919</a> — Samo answers and takes your details for Sam.</p>
+    </div>
+  </div>
+</section>
+<section class="promise" aria-labelledby="promise-heading">
+  <div class="wrap">
+    <p class="eyebrow">The Sam Mac Promise</p>
+    <h2 id="promise-heading">What you will never get here.</h2>
+    <div class="promise-grid">
+      <div class="promise-card"><h3>No bait fares</h3><p>No “from” price that quietly grows at checkout. Your all-in total is written down by Sam before you pay.</p></div>
+      <div class="promise-card"><h3>No invented proof</h3><p>No fake reviews, ratings, or counts. This agency is new — and it would rather earn your trust than manufacture it.</p></div>
+      <div class="promise-card"><h3>No pressure</h3><p>No flashing countdowns, no “only 2 cabins left” theater. A written quote, time to decide, and a person to call.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <h3>Sam Mac Cruises</h3>
+      <p>Houston cruise advisor Sam Mac Ford, hosted by Outside Agents. All major cruise lines — sailing from Galveston and worldwide.</p>
+      <a class="footer-phone" href="tel:+13462911919">(346) 291-1919</a>
+      <p>Answered by Samo, the AI receptionist, for Sam.</p>
+    </div>
+    <div>
+      <h3>Start</h3>
+      <ul><li><a href="#planner">Plan My Cruise</a></li><li><a href="#lines">All Cruise Lines</a></li><li><a href="#galveston">Galveston &amp; Beyond</a></li><li><a href="#party">2027 Houston Party Cruise</a></li></ul>
+    </div>
+    <div>
+      <h3>Hosted Sailing</h3>
+      <ul><li><a href="https://SMECruise.com">SMECruise.com</a></li><li><a href="#party">The $88 Entertainment &amp; Event Fee</a></li><li><a href="#meet-sam">Meet Sam Mac Ford</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="small">Sam Mac Cruises is a Houston-based cruise travel agency. Sam Mac Ford is an independent travel advisor hosted by Outside Agents. Cruise fares, taxes, port fees, and availability change — every price is confirmed in writing by Sam before payment. The $88 Entertainment &amp; Event Fee applies only to the 2027 Houston Party Cruise, covers hosted group entertainment and events only, and does not hold a cabin. © 2026 Sam Mac Cruises.</p></div>
+</footer>
+<div class="sticky-bar" role="navigation" aria-label="Quick actions">
+  <a class="plan" href="#planner">Plan My Cruise</a>
+  <a class="call" href="tel:+13462911919">Call Samo · (346) 291-1919</a>
+</div>
+<script>
+(function(){
+  var form=document.getElementById('plannerForm');
+  var results=document.getElementById('results');
+  var quoteForm=document.getElementById('quoteForm');
+  var quoteOk=document.getElementById('quoteOk');
+  var mic=document.getElementById('micBtn');
+  var hint=document.getElementById('micHint');
+  var notes=document.getElementById('notes');
+  var catalog={
+    'Caribbean — from Galveston':[
+      {line:'Carnival Cruise Line',title:'Western Caribbean from Galveston',desc:'A classic drive-to-port escape — warm water, easy boarding, and time on deck instead of time in airports.'},
+      {line:'Royal Caribbean',title:'Caribbean from Galveston',desc:'A bigger-ship option for families and first-timers who want plenty to do on board.'},
+      {line:'Norwegian Cruise Line',title:'Caribbean from Galveston',desc:'A flexible, freestyle option — dine when you want, plan as much or as little as you like.'}
+    ],
+    'Caribbean — from Florida':[
+      {line:'Royal Caribbean',title:'Eastern & Western Caribbean',desc:'More ships and itineraries to compare — Sam will narrow it by your dates and budget.'},
+      {line:'Celebrity Cruises',title:'Elevated Caribbean',desc:'A quieter, design-led sailing for travelers who want great food and calm decks.'}
+    ],
+    'Alaska':[
+      {line:'Princess Cruises',title:'Alaska — glacier country',desc:'The line built for Alaska: glacier viewing, naturalists on board, and balcony mornings worth waking for.'},
+      {line:'Holland America Line',title:'Alaska, at a slower pace',desc:'Classic Alaska cruising — unhurried, scenic, and well suited to a first Alaska trip.'}
+    ],
+    'Mediterranean':[
+      {line:'Celebrity Cruises',title:'Mediterranean',desc:'Coastal villages, long lunches ashore, and a ship that feels like a hotel with a view.'},
+      {line:'MSC Cruises',title:'Mediterranean, family-friendly',desc:'A European-feel sailing with strong value for families and larger groups.'}
+    ],
+    'Mexico & the Pacific Coast':[
+      {line:'Carnival Cruise Line',title:'Mexico & the Pacific Coast',desc:'Warm ports and easy sea days — a strong pick if the Caribbean feels done.'},
+      {line:'Princess Cruises',title:'Mexico & the Pacific Coast',desc:'A relaxed, grown-up take on the Mexican Riviera.'}
+    ],
+    'Not sure yet — surprise me':[
+      {line:'Carnival Cruise Line',title:'Caribbean from Galveston',desc:'The easiest first cruise from Houston — drive down, board, and breathe.'},
+      {line:'Royal Caribbean',title:'Caribbean from Galveston',desc:'A great all-rounder if you want activities, dining choice, and a lively ship.'}
+    ]
+  };
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var dest=document.getElementById('dest').value;
+    var when=document.getElementById('when').value;
+    var trav=document.getElementById('travelers').value;
+    var budget=document.getElementById('budget').value;
+    var list=catalog[dest]||catalog['Not sure yet — surprise me'];
+    var html='<p style="padding:18px 0 4px"><b>Real options for you</b> — '+esc(dest)+' · '+esc(when)+' · '+esc(trav)+'.<br><span style="color:var(--muted);font-size:.92rem">No final prices here. Sam confirms your exact all-in total in writing before you pay.</span></p>';
+    list.forEach(function(o){
+      html+='<article class="result-card"><h4>'+esc(o.title)+'</h4><div class="meta"><span class="pill">'+esc(o.line)+'</span><span class="pill">'+esc(when)+'</span><span class="pill">'+esc(budget)+'</span></div><p>'+esc(o.desc)+'</p><button class="btn small" type="button" data-pick="'+esc(o.line+' — '+o.title)+'">Request Written Quote →</button></article>';
+    });
+    results.innerHTML=html;
+    results.classList.add('show');
+    quoteForm.classList.add('show');
+    quoteOk.classList.remove('show');
+    results.scrollIntoView({behavior:'smooth',block:'start'});
+    results.querySelectorAll('[data-pick]').forEach(function(b){
+      b.addEventListener('click',function(){
+        quoteForm.classList.add('show');
+        quoteForm.scrollIntoView({behavior:'smooth',block:'center'});
+        document.getElementById('qname').focus();
+      });
+    });
+  });
+  quoteForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    quoteForm.classList.remove('show');
+    quoteOk.classList.add('show');
+    quoteOk.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.querySelectorAll('.line-chips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.line-chips button').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var n=document.getElementById('notes');
+      n.value='I would like to start with '+b.getAttribute('data-line')+'. ';
+      document.getElementById('planner').scrollIntoView({behavior:'smooth'});
+      n.focus();
+    });
+  });
+  mic.addEventListener('click',function(){
+    var on=mic.classList.toggle('on');
+    if(on){hint.textContent='Listening… (demo) Say your destination, timing, travelers, and budget — then tap Show Me Real Options.';notes.placeholder='Try saying: “Caribbean from Galveston in June, two adults, balcony if the all-in price works.”';}
+    else{hint.textContent='Tap the microphone above to talk instead of typing.';}
+  });
+})();
+</script>
+</body>
+</html>
