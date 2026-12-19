@@ -99,6 +99,10 @@ nav a:hover{color:var(--sea)}
 .compare-row .bad{color:#7A3A30}
 .compare-row .good{color:var(--navy)}
 .compare-row p{color:var(--muted);font-size:.96rem}
+.checks-grid{display:grid;gap:16px;margin-top:32px}
+.check-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.check-card h3{font-size:1.35rem;margin-bottom:8px}
+.check-card p{color:var(--muted);font-size:.96rem}
 .lines{display:grid;gap:16px;margin-top:32px}
 .line-group{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .line-group h3{margin-bottom:6px}
@@ -141,6 +145,10 @@ nav a:hover{color:var(--sea)}
 .checks{list-style:none;display:grid;gap:10px;margin:18px 0}
 .checks li{padding-left:30px;position:relative;font-weight:600}
 .checks li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.guarantee{margin-top:22px;background:var(--alabaster);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.guarantee h3{color:var(--navy)}
+.guarantee p{color:var(--muted);margin-top:8px}
+.guarantee .sig{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--navy);margin-top:12px}
 .promise{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .promise-grid{display:grid;gap:16px;margin-top:30px}
 .promise-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--alabaster)}
@@ -166,7 +174,8 @@ footer a:hover{text-decoration:underline}
  .planner-form{grid-template-columns:1fr 1fr}
  .planner-form .wide{grid-column:1/-1}
  .compare-row{grid-template-columns:.8fr 1fr 1fr;align-items:center}
- .lines{grid-template-columns:repeat(3,1fr)}
+ .lines{grid-template-columns:repeat(2,1fr)}
+ .checks-grid{grid-template-columns:repeat(2,1fr)}
  .dest-grid{grid-template-columns:repeat(2,1fr)}
  .party-grid{grid-template-columns:1fr 1fr}
  .steps{grid-template-columns:repeat(3,1fr)}
@@ -182,6 +191,7 @@ footer a:hover{text-decoration:underline}
  .hero-copy h1{font-size:4.5rem}
  .dest-grid{grid-template-columns:repeat(3,1fr)}
  .dest.wide{grid-column:span 2}
+ .checks-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -262,13 +272,34 @@ footer a:hover{text-decoration:underline}
             <option>Not sure yet — surprise me</option>
           </select>
         </div>
+        <div class="field"><label for="port">Departure port</label>
+          <select id="port" name="port">
+            <option>Galveston, TX — drive to port</option>
+            <option>Miami, FL</option>
+            <option>Port Canaveral, FL</option>
+            <option>Fort Lauderdale, FL</option>
+            <option>Seattle, WA</option>
+            <option>Barcelona, Spain</option>
+            <option>Rome (Civitavecchia), Italy</option>
+            <option>Any port — show me the best fit</option>
+          </select>
+        </div>
         <div class="field"><label for="when">When?</label>
           <select id="when" name="when">
             <option>Spring 2027</option>
             <option>Summer 2027</option>
             <option>Fall 2027</option>
             <option>Winter 2027–28</option>
-            <option>2027 Houston Party Cruise — September 2027</option>
+            <option>2027 Houston Party Cruise</option>
+          </select>
+        </div>
+        <div class="field"><label for="length">How long?</label>
+          <select id="length" name="length">
+            <option>3–5 nights</option>
+            <option>6–9 nights</option>
+            <option>10–14 nights</option>
+            <option>15+ nights</option>
+            <option>Not sure yet</option>
           </select>
         </div>
         <div class="field"><label for="travelers">Who is traveling?</label>
@@ -318,24 +349,38 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
 </section>
-<section id="lines" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="lines-heading">
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="checks-heading">
+  <div class="wrap">
+    <p class="eyebrow">Before You Pay, Sam Checks</p>
+    <h2 id="checks-heading">The perks the big sites advertise — checked for your sailing, not promised in the abstract.</h2>
+    <p class="lede">Sam checks each of these against the actual sailing you choose, and puts what applies in your written quote. Nothing here is a guaranteed amount — that is the point.</p>
+    <div class="checks-grid">
+      <div class="check-card"><h3>Onboard credit &amp; perks</h3><p>Shipboard credit, drinks, Wi-Fi, and dining offers that apply to your sailing — listed in writing, or not claimed at all.</p></div>
+      <div class="check-card"><h3>Price drops</h3><p>If the fare drops after you book, Sam checks whether a reprice or adjustment applies — and tells you either way.</p></div>
+      <div class="check-card"><h3>Group &amp; hosted rates</h3><p>Traveling as a group, or sailing with Sam’s hosted 2027 Houston Party Cruise? Sam checks group pricing before you commit.</p></div>
+      <div class="check-card"><h3>Discounts you may qualify for</h3><p>Military, teachers, first responders, past guests, and age 55+ — Sam checks eligibility for your sailing and shows you what, if anything, applies.</p></div>
+    </div>
+  </div>
+</section>
+<section id="lines" aria-labelledby="lines-heading">
   <div class="wrap">
     <p class="eyebrow">All Cruise Lines</p>
     <h2 id="lines-heading">Every major line. Pick a vibe — the planner does the rest.</h2>
     <p class="lede">Tap a line to start your plan with it. Sam compares lines honestly — including telling you when another line fits you better.</p>
     <div class="lines">
-      <div class="line-group"><h3>Ocean Favorites</h3><p>Fun, easy, and made for Galveston departures.</p><div class="line-chips"><button type="button" data-line="Carnival Cruise Line">Carnival</button><button type="button" data-line="Royal Caribbean">Royal Caribbean</button><button type="button" data-line="Norwegian Cruise Line">Norwegian</button></div></div>
-      <div class="line-group"><h3>Elevated &amp; Modern</h3><p>Design-led ships, great food, grown-up energy.</p><div class="line-chips"><button type="button" data-line="Celebrity Cruises">Celebrity</button><button type="button" data-line="Princess Cruises">Princess</button><button type="button" data-line="Virgin Voyages">Virgin Voyages</button></div></div>
-      <div class="line-group"><h3>Family &amp; Europe</h3><p>For kids, grandparents, and the Mediterranean.</p><div class="line-chips"><button type="button" data-line="Disney Cruise Line">Disney</button><button type="button" data-line="MSC Cruises">MSC</button><button type="button" data-line="Holland America Line">Holland America</button></div></div>
+      <div class="line-group"><h3>Ocean Favorites</h3><p>Fun, easy, and made for Galveston departures.</p><div class="line-chips"><button type="button" data-line="Carnival Cruise Line">Carnival</button><button type="button" data-line="Royal Caribbean">Royal Caribbean</button><button type="button" data-line="Norwegian Cruise Line">Norwegian</button><button type="button" data-line="MSC Cruises">MSC</button></div></div>
+      <div class="line-group"><h3>Elevated &amp; Modern</h3><p>Design-led ships, great food, grown-up energy.</p><div class="line-chips"><button type="button" data-line="Celebrity Cruises">Celebrity</button><button type="button" data-line="Princess Cruises">Princess</button><button type="button" data-line="Virgin Voyages">Virgin Voyages</button><button type="button" data-line="Costa Cruises">Costa</button></div></div>
+      <div class="line-group"><h3>Family &amp; Europe</h3><p>For kids, grandparents, and the Mediterranean.</p><div class="line-chips"><button type="button" data-line="Disney Cruise Line">Disney</button><button type="button" data-line="Holland America Line">Holland America</button><button type="button" data-line="Cunard Line">Cunard</button><button type="button" data-line="Viking Ocean Cruises">Viking</button></div></div>
+      <div class="line-group"><h3>Luxury, Expedition &amp; River</h3><p>Smaller ships, longer horizons, and quieter decks.</p><div class="line-chips"><button type="button" data-line="Azamara">Azamara</button><button type="button" data-line="Oceania Cruises">Oceania</button><button type="button" data-line="Regent Seven Seas Cruises">Regent Seven Seas</button><button type="button" data-line="Seabourn">Seabourn</button><button type="button" data-line="Silversea Cruises">Silversea</button><button type="button" data-line="Explora Journeys">Explora Journeys</button><button type="button" data-line="Windstar Cruises">Windstar</button><button type="button" data-line="AmaWaterways">AmaWaterways</button><button type="button" data-line="American Cruise Lines">American Cruise Lines</button></div></div>
     </div>
     <p class="hint" style="margin-top:18px">Looking for another line? Sam books all major cruise lines — ask in the planner or call Samo at <a class="phone-link" href="tel:+13462911919">(346) 291-1919</a>.</p>
   </div>
 </section>
-<section id="galveston" aria-labelledby="galveston-heading">
+<section id="galveston" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="galveston-heading">
   <div class="wrap">
     <p class="eyebrow">Galveston &amp; Beyond</p>
     <h2 id="galveston-heading">Sail from your backyard. Or sail the world.</h2>
-    <p class="lede">For Houston travelers, Galveston is the easiest cruise decision there is: drive down, board, and you are on vacation before lunch. When you want farther, Sam plans that too — with the same written all-in price.</p>
+    <p class="lede">For Houston travelers, Galveston is the easiest cruise decision there is: drive down, board, and you are on vacation before lunch — no flight to catch, no airport hotel the night before. When you want farther, Sam plans that too — with the same written all-in price.</p>
     <div class="dest-grid">
       <a class="dest wide" href="#planner"><img src="../assets/caribbean-beach.png" alt="Caribbean beach with a cruise ship in the distance"><div><span class="from">From Galveston</span><h3>The Caribbean</h3><p>Warm water, easy drive, real time off — the classic Houston escape.</p></div></a>
       <a class="dest" href="#planner"><img src="../assets/cozumel.png" alt="Cozumel waterfront"><div><span class="from">Western Caribbean</span><h3>Cozumel</h3><p>Clear water, great food, and a port made for a slow afternoon.</p></div></a>
@@ -370,7 +415,7 @@ footer a:hover{text-decoration:underline}
     <p class="eyebrow">How It Works</p>
     <h2 id="how-heading">Three steps. No pressure. No surprises.</h2>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Tell Samo — or use the planner</h3><p>Destination, timing, travelers, budget. Talk or type, in about a minute.</p></div>
+      <div class="step"><div class="step-num">1</div><h3>Tell Samo — or use the planner</h3><p>Destination, departure port, timing, length, travelers, budget. Talk or type, in about a minute.</p></div>
       <div class="step"><div class="step-num">2</div><h3>Receive your written, all-in quote</h3><p>Sam sends the exact total — fare, taxes, and port fees — in writing. Ask anything before you decide.</p></div>
       <div class="step"><div class="step-num">3</div><h3>Pay your deposit to the cruise line</h3><p>Only after you have the written quote, and only to the cruise line itself.</p></div>
     </div>
@@ -397,7 +442,12 @@ footer a:hover{text-decoration:underline}
         <li>Deposit paid directly to the cruise line</li>
         <li>Galveston departures, and worldwide sailings when you want farther</li>
       </ul>
-      <p><a class="phone-link" href="tel:+13462911919">Call (346) 291-1919</a> — Samo answers and takes your details for Sam.</p>
+      <div class="guarantee">
+        <h3>Sam’s signed guarantee</h3>
+        <p>Before you pay anything, I will confirm your exact all-in total in writing — cruise fare, taxes, and port fees — and I will tell you plainly what, if anything, is not included. If I cannot confirm it in writing, do not pay it.</p>
+        <p class="sig">— Sam Mac Ford, Houston</p>
+      </div>
+      <p style="margin-top:18px"><a class="phone-link" href="tel:+13462911919">Call (346) 291-1919</a> — Samo answers and takes your details for Sam.</p>
     </div>
   </div>
 </section>
@@ -427,10 +477,10 @@ footer a:hover{text-decoration:underline}
     </div>
     <div>
       <h3>Hosted Sailing</h3>
-      <ul><li><a href="https://SMECruise.com">SMECruise.com</a></li><li><a href="#party">The $88 Entertainment &amp; Event Fee</a></li><li><a href="#meet-sam">Meet Sam Mac Ford</a></li></ul>
+      <ul><li><a href="https://SMECruise.com">SMECruise.com</a></li><li><a href="#party">Party Cruise details</a></li><li><a href="#meet-sam">Meet Sam Mac Ford</a></li></ul>
     </div>
   </div>
-  <div class="wrap"><p class="small">Sam Mac Cruises is a Houston-based cruise travel agency. Sam Mac Ford is an independent travel advisor hosted by Outside Agents. Cruise fares, taxes, port fees, and availability change — every price is confirmed in writing by Sam before payment. The $88 Entertainment &amp; Event Fee applies only to the 2027 Houston Party Cruise, covers hosted group entertainment and events only, and does not hold a cabin. © 2026 Sam Mac Cruises.</p></div>
+  <div class="wrap"><p class="small">Sam Mac Cruises is a Houston-based cruise travel agency. Sam Mac Ford is an independent travel advisor hosted by Outside Agents. Cruise fares, taxes, port fees, and availability change — every price is confirmed in writing by Sam before payment. © 2026 Sam Mac Cruises.</p></div>
 </footer>
 <div class="sticky-bar" role="navigation" aria-label="Quick actions">
   <a class="plan" href="#planner">Plan My Cruise</a>
@@ -476,13 +526,15 @@ footer a:hover{text-decoration:underline}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var dest=document.getElementById('dest').value;
+    var port=document.getElementById('port').value;
     var when=document.getElementById('when').value;
+    var length=document.getElementById('length').value;
     var trav=document.getElementById('travelers').value;
     var budget=document.getElementById('budget').value;
     var list=catalog[dest]||catalog['Not sure yet — surprise me'];
-    var html='<p style="padding:18px 0 4px"><b>Real options for you</b> — '+esc(dest)+' · '+esc(when)+' · '+esc(trav)+'.<br><span style="color:var(--muted);font-size:.92rem">No final prices here. Sam confirms your exact all-in total in writing before you pay.</span></p>';
+    var html='<p style="padding:18px 0 4px"><b>Real options for you</b> — '+esc(dest)+' · '+esc(port)+' · '+esc(when)+' · '+esc(length)+' · '+esc(trav)+'.<br><span style="color:var(--muted);font-size:.92rem">No final prices here. Sam confirms your exact all-in total in writing before you pay.</span></p>';
     list.forEach(function(o){
-      html+='<article class="result-card"><h4>'+esc(o.title)+'</h4><div class="meta"><span class="pill">'+esc(o.line)+'</span><span class="pill">'+esc(when)+'</span><span class="pill">'+esc(budget)+'</span></div><p>'+esc(o.desc)+'</p><button class="btn small" type="button" data-pick="'+esc(o.line+' — '+o.title)+'">Request Written Quote →</button></article>';
+      html+='<article class="result-card"><h4>'+esc(o.title)+'</h4><div class="meta"><span class="pill">'+esc(o.line)+'</span><span class="pill">'+esc(port)+'</span><span class="pill">'+esc(length)+'</span><span class="pill">'+esc(budget)+'</span></div><p>'+esc(o.desc)+'</p><button class="btn small" type="button" data-pick="'+esc(o.line+' — '+o.title)+'">Request Written Quote →</button></article>';
     });
     results.innerHTML=html;
     results.classList.add('show');
@@ -515,7 +567,7 @@ footer a:hover{text-decoration:underline}
   });
   mic.addEventListener('click',function(){
     var on=mic.classList.toggle('on');
-    if(on){hint.textContent='Listening… (demo) Say your destination, timing, travelers, and budget — then tap Show Me Real Options.';notes.placeholder='Try saying: “Caribbean from Galveston in June, two adults, balcony if the all-in price works.”';}
+    if(on){hint.textContent='Listening… (demo) Say your destination, port, timing, length, travelers, and budget — then tap Show Me Real Options.';notes.placeholder='Try saying: “Caribbean from Galveston in June, 5 nights, two adults, balcony if the all-in price works.”';}
     else{hint.textContent='Tap the microphone above to talk instead of typing.';}
   });
 })();
