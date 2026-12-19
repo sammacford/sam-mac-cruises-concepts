@@ -38,11 +38,9 @@ nav.mainnav a:hover{color:var(--gold)}
 .head-contact small{display:block;color:#D8E2EE;font-size:.68rem}
 .head-phone-dot{color:var(--green)}
 .hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy);padding:0}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-.hero-slide.active{opacity:1}
-.hero-slide img{width:100%;height:100%;object-fit:cover;animation:drift 12s ease-in-out infinite alternate}
+.hero-media{position:absolute;inset:0}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1.5%)}}
-.hero-slide:nth-child(even) img{animation-name:drift2}
 @keyframes drift2{from{transform:scale(1.14) translate(1%,0)}to{transform:scale(1.02) translate(0,-1%)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,38,.82) 0%,rgba(6,20,38,.25) 55%,rgba(6,20,38,.08) 100%)}
 .hero-in{position:relative;z-index:3;padding:7rem 4% 3rem;max-width:1180px;margin:0 auto;width:100%}
@@ -52,10 +50,8 @@ nav.mainnav a:hover{color:var(--gold)}
 .hero-actions{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 .hero-note{font-size:.85rem;color:#D8E2EE}.hero-note b{color:#fff}
 .hero-caption{margin-top:1.6rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#EAF0F7}
-.hero-dots{display:flex;gap:.45rem;margin-top:.6rem;align-items:center;flex-wrap:wrap}
-.hero-dots button:not(.hero-pause){width:26px;height:5px;border:0;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
-.hero-dots button.on:not(.hero-pause){background:var(--green)}
-.hero-dots .hero-pause{width:auto;height:auto}
+.hero-controls{display:flex;margin-top:.6rem;align-items:center}
+.hero-controls .hero-pause{width:auto;height:auto;margin-left:0}
 .hero-pause{margin-left:.7rem;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:.35rem .8rem;font-size:.72rem;font-weight:700;line-height:1.2;white-space:nowrap;flex:none;cursor:pointer}
 .advisor-band{background:#fff;padding:2.8rem 0 3.4rem}
 .advisor-card{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start}
@@ -138,7 +134,10 @@ nav.mainnav a:hover{color:var(--gold)}
 .inspire-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .dest-grid{display:grid;grid-template-columns:1fr;gap:1rem}
 .dest{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.dest .dest-img{overflow:hidden;height:220px}
+.dest .dest-img{overflow:hidden;height:220px;position:relative}
+.dest .dest-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ambient{position:relative;height:54vh;min-height:320px;overflow:hidden;background:var(--navy);padding:0}
+.ambient img,.ambient video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dest .dest-img img{height:100%;width:100%;object-fit:cover;animation:drift 15s ease-in-out infinite alternate}
 .dest:nth-child(2) .dest-img img{animation-delay:-3s}
 .dest:nth-child(3) .dest-img img{animation-delay:-6s}
@@ -213,7 +212,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:flex;gap:.6rem;padding:.65rem 4%;box-shadow:0 -8px 25px rgba(11,35,64,.12)}
 .sticky-bar a{flex:1;text-align:center}
 .sticky-bar .btn{width:100%;padding:.85rem .5rem}
-@media(prefers-reduced-motion:reduce){.hero-slide img,.banner img,.closing img,.deal .deal-img img,.dest .dest-img img,.why-photo img,.party-grid img,.life-card img{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-media img,.banner img,.closing img,.deal .deal-img img,.dest .dest-img img,.why-photo img,.party-grid img,.life-card img{animation:none}}
 @media(min-width:700px){
  .dest-grid{grid-template-columns:1fr 1fr}
  .planner-top{grid-template-columns:1fr 1.15fr}
@@ -259,15 +258,10 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 </header>
 <main id="top">
 <section class="hero" aria-label="Introduction">
-  <div class="hero-slide active"><img src="../assets/hero-ship.png" alt="A cruise ship at golden hour"></div>
-  <div class="hero-slide"><img src="../assets/scene-open-ocean-sunset.png" alt="Open ocean at sunset, no people"></div>
-  <div class="hero-slide"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach"></div>
-  <div class="hero-slide"><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea"></div>
-  <div class="hero-slide"><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord"></div>
-  <div class="hero-slide"><img src="../assets/scene-northern-lights.png" alt="Northern Lights over a ship deck"></div>
-  <div class="hero-slide"><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town"></div>
-  <div class="hero-slide"><img src="../assets/scene-hawaii.png" alt="Hawaii coastline"></div>
-  <div class="hero-slide"><img src="../assets/scene-panama-canal.png" alt="Panama Canal"></div>
+  <div class="hero-media">
+    <img src="../assets/hero-ship.png" alt="A cruise ship at golden hour">
+    <video autoplay muted loop playsinline poster="../assets/hero-ship.png" aria-hidden="true"><source src="../assets/video-sunset.mp4" type="video/mp4"></video>
+  </div>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <div class="hero-bar">
@@ -279,8 +273,8 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       </div>
       <p class="hero-note" style="margin-top:.9rem">Speak or type your plans. We confirm your complete price in writing before you pay. No registration to start.</p>
     </div>
-    <p class="hero-caption" id="heroCaption">Golden hour at sea</p>
-    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero destinations"></div>
+    <p class="hero-caption">Golden hour at sea</p>
+    <div class="hero-controls"><button type="button" class="hero-pause" id="heroPause">Pause motion</button></div>
   </div>
 </section>
 <section class="advisor-band" id="advisor" aria-label="Your advisor">
@@ -439,10 +433,10 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <button type="button" data-filter="ship">Life On Board</button>
     </div>
     <div class="dest-grid" id="destGrid">
-      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord" loading="lazy"></div><div class="dest-body"><h3>Alaska</h3><p>Glaciers, wildlife, and fjords — a sailing that feels like another world.</p><a href="#planner" data-dest="Alaska">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea" loading="lazy"></div><div class="dest-body"><h3>Greek Isles</h3><p>White villages, blue sea, and ancient harbors.</p><a href="#planner" data-dest="Greek Isles">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"></div><div class="dest-body"><h3>Caribbean</h3><p>Turquoise water, warm beaches, and easy sailings from ports across America.</p><a href="#planner" data-dest="Caribbean">Learn More &rarr;</a></div></article>
-      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town" loading="lazy"></div><div class="dest-body"><h3>Mediterranean Port Towns</h3><p>Harbor towns, coastal villages, and centuries of history.</p><a href="#planner" data-dest="Mediterranean Port Towns">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord" loading="lazy"><video autoplay muted loop playsinline poster="../assets/scene-alaska.png" aria-hidden="true"><source src="../assets/video-alaska.mp4" type="video/mp4"></video></div><div class="dest-body"><h3>Alaska</h3><p>Glaciers, wildlife, and fjords — a sailing that feels like another world.</p><a href="#planner" data-dest="Alaska">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea" loading="lazy"><video autoplay muted loop playsinline poster="../assets/scene-greek-isles.png" aria-hidden="true"><source src="../assets/video-greek-isles.mp4" type="video/mp4"></video></div><div class="dest-body"><h3>Greek Isles</h3><p>White villages, blue sea, and ancient harbors.</p><a href="#planner" data-dest="Greek Isles">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"><video autoplay muted loop playsinline poster="../assets/scene-caribbean.png" aria-hidden="true"><source src="../assets/video-caribbean.mp4" type="video/mp4"></video></div><div class="dest-body"><h3>Caribbean</h3><p>Turquoise water, warm beaches, and easy sailings from ports across America.</p><a href="#planner" data-dest="Caribbean">Learn More &rarr;</a></div></article>
+      <article class="dest" data-cat="culture world"><div class="dest-img"><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town" loading="lazy"><video autoplay muted loop playsinline poster="../assets/scene-mediterranean-port.png" aria-hidden="true"><source src="../assets/video-mediterranean.mp4" type="video/mp4"></video></div><div class="dest-body"><h3>Mediterranean Port Towns</h3><p>Harbor towns, coastal villages, and centuries of history.</p><a href="#planner" data-dest="Mediterranean Port Towns">Learn More &rarr;</a></div></article>
       <article class="dest" data-cat="world"><div class="dest-img"><img src="../assets/scene-northern-lights.png" alt="Northern Lights over a ship deck" loading="lazy"></div><div class="dest-body"><h3>Northern Lights</h3><p>Green light over the deck, far from city lights.</p><a href="#planner" data-dest="Northern Lights">Learn More &rarr;</a></div></article>
       <article class="dest" data-cat="beach world"><div class="dest-img"><img src="../assets/scene-hawaii.png" alt="Hawaii coastline" loading="lazy"></div><div class="dest-body"><h3>Hawaii</h3><p>Volcanic islands, tropical water, and a once-in-a-lifetime sailing.</p><a href="#planner" data-dest="Hawaii">Learn More &rarr;</a></div></article>
     </div>
@@ -451,6 +445,10 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <a class="btn" href="#planner">Plan from My Nearest Port &rarr;</a>
     </div>
   </div>
+</section>
+<section class="ambient" aria-label="Night at sea">
+  <img src="../assets/scene-northern-lights.png" alt="" loading="lazy">
+  <video autoplay muted loop playsinline poster="../assets/scene-northern-lights.png" aria-hidden="true"><source src="../assets/video-northern-lights.mp4" type="video/mp4"></video>
 </section>
 <section aria-label="Life on board" id="life-on-board" style="padding-top:0">
   <div class="wrap">
@@ -629,26 +627,12 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 </div>
 <script>
 (function(){
-  var slides=document.querySelectorAll('.hero-slide');
-  var captions=["Golden hour at sea","Open ocean at sunset","Caribbean turquoise beach","Greek isles, white and blue","Alaska glacier fjord","Northern Lights over the deck","Mediterranean port town","Hawaii coastline","Panama Canal"];
-  var dotsBox=document.getElementById('heroDots'), captionEl=document.getElementById('heroCaption');
-  var heroIndex=0, heroTimer=null, heroPaused=false;
-  slides.forEach(function(_,i){
-    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show hero scene '+(i+1));
-    if(i===0) b.className='on';
-    b.addEventListener('click',function(){showHero(i); restartHero();});
-    dotsBox.appendChild(b);
-  });
-  var pauseBtn=document.createElement('button'); pauseBtn.type='button'; pauseBtn.className='hero-pause'; pauseBtn.textContent='Pause motion';
-  pauseBtn.addEventListener('click',function(){ heroPaused=!heroPaused; pauseBtn.textContent=heroPaused?'Play motion':'Pause motion'; if(heroPaused){clearInterval(heroTimer);} else {restartHero();} });
-  dotsBox.appendChild(pauseBtn);
-  function showHero(i){
-    slides[heroIndex].classList.remove('active'); dotsBox.children[heroIndex].classList.remove('on');
-    heroIndex=i; slides[heroIndex].classList.add('active'); dotsBox.children[heroIndex].classList.add('on');
-    captionEl.textContent=captions[heroIndex];
+  var heroVideo=document.querySelector('.hero-media video');
+  var heroPause=document.getElementById('heroPause');
+  if(heroVideo && heroPause){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ heroVideo.pause(); heroPause.textContent='Play motion'; }
+    heroPause.addEventListener('click',function(){ if(heroVideo.paused){ heroVideo.play(); heroPause.textContent='Pause motion'; } else { heroVideo.pause(); heroPause.textContent='Play motion'; } });
   }
-  function restartHero(){ clearInterval(heroTimer); if(!heroPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){ heroTimer=setInterval(function(){ showHero((heroIndex+1)%slides.length); },6000); } }
-  restartHero();
   var track=document.getElementById('carouselTrack');
   function cardW(){ var c=track.querySelector('.deal'); return c ? c.offsetWidth+16 : 320; }
   document.getElementById('prevDeal').addEventListener('click',function(){ track.scrollBy({left:-cardW(),behavior:'smooth'}); });
