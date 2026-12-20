@@ -16,16 +16,16 @@ button{cursor:pointer}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h2{font-size:clamp(1.75rem,5vw,2.6rem);line-height:1.12;margin:.35rem 0 .7rem;color:var(--navy)}
 .lede{color:var(--muted);font-size:1.05rem;max-width:680px;margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* ---- CLEAN HEADER: solid band, logo left, search + menu only ---- */
-header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
+/* ---- CLEAN HEADER: transparent overlay on the hero video, logo left, search + menu only ---- */
+header{position:absolute;top:0;left:0;right:0;z-index:60;background:transparent;border-bottom:0}
 .header-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{text-decoration:none;display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:42px;height:42px;flex:0 0 42px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--navy);font-family:Georgia,serif;font-weight:700;font-size:1.25rem;background:var(--ivory)}
-.brand-name{font-size:1.22rem;line-height:1.05;color:var(--navy);white-space:nowrap}
-.brand-name b{font-weight:700}.brand-name span{display:block;font-family:system-ui,sans-serif;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-top:3px}
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-weight:700;font-size:1.25rem;background:transparent}
+.brand-name{font-size:1.22rem;line-height:1.05;color:#fff;white-space:nowrap}
+.brand-name b{font-weight:700}.brand-name span{display:block;font-family:system-ui,sans-serif;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:3px}
 .header-actions{display:flex;align-items:center;gap:6px}
-.icon-btn{width:46px;height:46px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:var(--navy)}
-.icon-btn:hover{background:var(--soft)}
+.icon-btn{width:46px;height:46px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:#fff}
+.icon-btn:hover{background:rgba(255,255,255,.18)}
 .icon-btn svg{width:24px;height:24px}
 /* menu panel */
 nav#menu{display:none;background:var(--paper);border-bottom:1px solid var(--line)}
