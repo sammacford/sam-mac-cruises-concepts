@@ -812,9 +812,11 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     var r=e.target.getAttribute('data-region');
     track.querySelectorAll('.deal').forEach(function(d){ d.style.display=(r==='all'||d.getAttribute('data-region')===r)?'':'none'; });
     /* Reset to the first card instantly (a smooth scroll was being interrupted by the
-       auto-advance timer / scroll-snap, leaving the first card half off-screen). */
+       auto-advance timer / scroll-snap, leaving the first card half off-screen), and
+       restart the auto-advance timer so it cannot scroll away mid-read. */
     track.scrollLeft=0;
     requestAnimationFrame(function(){ track.scrollLeft=0; });
+    carRestart();
   });
   /* Compare: pick up to 3 sailings, see them side by side (signature feature). */
   var compareIds=[];
@@ -896,6 +898,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     document.querySelectorAll('#dealFilters button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-region')==='all'); });
     track.querySelectorAll('.deal').forEach(function(d){ d.style.display=''; });
     track.scrollLeft=0;
+    carRestart();
   });
   document.getElementById('compareGo').addEventListener('click',function(){ renderCompare(); compareView.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   document.getElementById('diffOnly').addEventListener('change',renderCompare);
@@ -940,7 +943,12 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
     function render(){
       var s=sailingById(sel.value), n=parseInt(trav.value,10)||2;
-      cab.innerHTML=(s?s.cabins:['Interior','Ocean View','Balcony','Suite']).map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('');
+      /* Preserve the chosen cabin across the rebuild — render() runs on the cabin select's
+         own change event, and rebuilding without restoring reset it to Interior every time,
+         which is what made Balcony unselectable. */
+      var prevCab=cab.value, cabOpts=(s?s.cabins:['Interior','Ocean View','Balcony','Suite']);
+      cab.innerHTML=cabOpts.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('');
+      if(cabOpts.indexOf(prevCab)>-1) cab.value=prevCab;
       var fare=document.getElementById('estFare'), taxes=document.getElementById('estTaxes'), grat=document.getElementById('estGrat'), total=document.getElementById('estTotal'), note=document.getElementById('estNote');
       var CONF='Confirmed in your written quote';
       if(s && priceState(s)==='fresh'){
@@ -965,7 +973,9 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   function cardW(){ var c=track.querySelector('.deal'); return c ? c.offsetWidth+16 : 320; }
   document.getElementById('prevDeal').addEventListener('click',function(){ track.scrollBy({left:-cardW(),behavior:'smooth'}); });
   document.getElementById('nextDeal').addEventListener('click',function(){ track.scrollBy({left:cardW(),behavior:'smooth'}); });
-  var carTimer=setInterval(function(){ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-10){ track.scrollTo({left:0,behavior:'smooth'}); } else { track.scrollBy({left:cardW(),behavior:'smooth'}); } },4000);
+  function carAdvance(){ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-10){ track.scrollTo({left:0,behavior:'smooth'}); } else { track.scrollBy({left:cardW(),behavior:'smooth'}); } }
+  var carTimer=setInterval(carAdvance,4000);
+  function carRestart(){ clearInterval(carTimer); carTimer=setInterval(carAdvance,4000); }
   track.addEventListener('mouseenter',function(){clearInterval(carTimer);});
   document.getElementById('lineTabs').addEventListener('click',function(e){
     if(e.target.tagName!=='BUTTON') return;
