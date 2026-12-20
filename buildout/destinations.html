@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — Where Will the Ocean Take You? | Sam Mac Cruises</title>
+<meta name="description" content="Alaska, the Caribbean, the Greek Isles, the Mediterranean, the Northern Lights, and Hawaii — destinations from Sam Mac Cruises, with plain answers to 40 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071D32;--gold:#D8B56A;--gold2:#C9A86A;--ivory:#FAF8F3;--ink:#14202B;--slate:#526171;--line:#E6E0D4;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;color:var(--navy)}
+a{color:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-navy{background:var(--navy);color:#fff}.btn-sm{padding:10px 18px;min-height:44px;font-size:14px}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;background:transparent}
+.header-inner{display:flex;align-items:center;gap:20px;min-height:92px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;text-shadow:0 1px 12px rgba(7,29,50,.7)}
+.logo-mark{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center}.logo-mark svg{width:64px;height:64px;filter:drop-shadow(0 2px 8px rgba(7,29,50,.6))}
+.wordmark{display:flex;flex-direction:column;line-height:1.05}.wordmark .wm-top{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:.14em;color:#fff}.wordmark .wm-bottom{font-size:12px;font-weight:800;letter-spacing:.42em;color:var(--gold)}
+.tagline{font-size:12px;font-weight:800;letter-spacing:.18em;color:#fff;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.main-nav{display:flex;gap:24px;margin-left:auto}.main-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}.main-nav+.header-actions{margin-left:0}
+.header-phone{color:#fff;text-decoration:none;font-weight:800;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.icon-btn{background:rgba(7,29,50,.35);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer}
+.menu-panel{position:fixed;inset:92px 0 auto 0;z-index:59;background:var(--ivory);border-bottom:1px solid var(--line);padding:28px 0;display:none}
+.menu-panel.open{display:block}.menu-panel a{display:block;padding:12px 0;font-family:'Fraunces',serif;font-size:26px;color:var(--navy);text-decoration:none}
+.page-hero{background:var(--navy);color:#fff;padding:150px 0 64px}
+.page-hero h1{color:#fff;font-size:clamp(40px,5.4vw,64px)}
+.page-hero p.lede{margin:20px 0 0;font-size:19px;color:#EAF0F5;max-width:720px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.jump a{border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;text-decoration:none}
+section.dest-sec{padding:72px 0;border-bottom:1px solid var(--line)}
+.dest-sec:nth-of-type(even){background:#fff}
+.dest-grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.dest-grid2 img{width:100%;height:320px;object-fit:cover;border-radius:var(--r)}
+.dest-grid2 h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.dest-grid2 p{color:var(--slate);margin-bottom:14px}
+.facts{list-style:none;margin:0 0 18px}.facts li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts strong{color:var(--navy)}
+details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;padding:16px 18px}
+details.faq summary{cursor:pointer;font-weight:800;color:var(--navy)}
+details.faq p{color:var(--slate);margin-top:8px}
+.site-footer{background:var(--navy);color:#DCE6EC;padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.site-footer h3{color:#fff;font-size:20px;margin-bottom:12px}.site-footer a{color:#fff}.site-footer p{font-size:15px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);padding-top:22px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.main-nav{display:none}.tagline{display:none}.dest-grid2{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.header-inner{min-height:84px}.logo-mark{width:56px;height:56px;flex-basis:56px}.logo-mark svg{width:56px;height:56px}.wordmark .wm-top{font-size:19px}.header-phone{display:none}section.dest-sec{padding:48px 0}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html" aria-label="Sam Mac Cruises — home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Ship's steering wheel"><circle cx="50" cy="50" r="33" fill="none" stroke="#D8B56A" stroke-width="7"/><circle cx="50" cy="50" r="23" fill="none" stroke="#D8B56A" stroke-width="2.5" opacity=".85"/><g stroke="#D8B56A" stroke-width="6" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="6"/><line x1="50" y1="50" x2="81.1" y2="18.9"/><line x1="50" y1="50" x2="94" y2="50"/><line x1="50" y1="50" x2="81.1" y2="81.1"/><line x1="50" y1="50" x2="50" y2="94"/><line x1="50" y1="50" x2="18.9" y2="81.1"/><line x1="50" y1="50" x2="6" y2="50"/><line x1="50" y1="50" x2="18.9" y2="18.9"/></g><g fill="#D8B56A"><circle cx="50" cy="6" r="4.5"/><circle cx="81.1" cy="18.9" r="4.5"/><circle cx="94" cy="50" r="4.5"/><circle cx="81.1" cy="81.1" r="4.5"/><circle cx="50" cy="94" r="4.5"/><circle cx="18.9" cy="81.1" r="4.5"/><circle cx="6" cy="50" r="4.5"/><circle cx="18.9" cy="18.9" r="4.5"/></g><circle cx="50" cy="50" r="11" fill="#D8B56A"/><circle cx="50" cy="50" r="5" fill="#071D32"/></svg></span><span class="wordmark"><span class="wm-top">SAM MAC</span><span class="wm-bottom">CRUISES</span></span></a>
+<span class="tagline">ALL CRUISE LINES &middot; AMERICA</span>
+<nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#sailings">Featured Cruises</a><a href="destinations.html">Destinations</a><a href="party-cruise.html">Party Cruise</a></nav>
+<div class="header-actions"><a class="header-phone" href="tel:+13462911919">(346) 291-1919</a><button class="icon-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button><a class="btn btn-gold" href="index.html#planner">Plan My Cruise</a></div>
+</div></header>
+<div class="menu-panel" id="menuPanel"><div class="wrap"><a href="index.html">Home</a><a href="index.html#sailings">Featured Cruises</a><a href="destinations.html">Destinations</a><a href="party-cruise.html">2027 Houston Party Cruise</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="tel:+13462911919" style="font-family:'Manrope';font-size:16px;font-weight:800">Call (346) 291-1919 — answered by our automated receptionist</a></div></div>
+<main>
+<section class="page-hero"><div class="wrap">
+<p class="eyebrow" style="color:var(--gold)">Destinations</p>
+<h1>Where Will the Ocean Take You?</h1>
+<p class="lede">Cruise the Caribbean from Galveston, Miami, or Port Canaveral, see the glaciers of Alaska, explore the Greek Isles and the Mediterranean, watch the Northern Lights from the deck, or sail the islands of Hawaii. We confirm your total before you pay.</p>
+<div class="jump"><a href="#alaska">Alaska</a><a href="#eastern">Eastern Caribbean</a><a href="#western">Western Caribbean</a><a href="#southern">Southern Caribbean</a><a href="#greek">Greek Isles</a><a href="#med">Mediterranean</a><a href="#northern">Northern Lights</a><a href="#hawaii">Hawaii</a></div>
+</div></section>
+
+<section class="dest-sec" id="alaska"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-alaska.png" alt="Alaska glacier fjord" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> May – September</li><li><strong>Ports:</strong> Juneau, Ketchikan, Skagway, Glacier Bay</li><li><strong>Sail from:</strong> Seattle, Vancouver, Seward, Whittier</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan an Alaska Cruise &rarr;</a></div>
+<div><p class="eyebrow">Alaska</p><h2>The Last Frontier</h2><p>Alaska is the sailing people describe as another world — calving glaciers, whale sightings from the deck, and fjords that run for miles.</p>
+<details class="faq"><summary>Do I need a passport for Alaska?</summary><p>Closed-loop sailings from a US port may not require one, but some Alaska itineraries stop in Canada, where a passport is the safe answer. We confirm the requirement for your exact sailing before you book.</p></details>
+<details class="faq"><summary>Inside Passage or Gulf of Alaska?</summary><p>Inside Passage roundtrips are the classic first Alaska cruise. One-way Gulf sailings add a land tour to Denali. We compare both in your written quote.</p></details>
+<details class="faq"><summary>What should I pack for Alaska?</summary><p>Layers and a waterproof shell — Alaska weather changes by the hour, even in July.</p></details>
+<details class="faq"><summary>Is a balcony worth it in Alaska?</summary><p>Alaska is the one destination where we lean balcony: the scenery is the show, and it runs all day.</p></details>
+<details class="faq"><summary>Do Alaska sailings sell out?</summary><p>The season is short — the best cabins on peak July sailings go early. Ask us as soon as your dates are close to set.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="eastern"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> Year-round</li><li><strong>Ports:</strong> St. Thomas, St. Maarten, San Juan</li><li><strong>Sail from:</strong> Miami, Port Canaveral, Fort Lauderdale</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan an Eastern Caribbean Cruise &rarr;</a></div>
+<div><p class="eyebrow">Eastern Caribbean</p><h2>The classic island hop</h2><p>East for the classic island hop, West for Cozumel and Roatán, South for the ABC islands below the hurricane belt.</p>
+<details class="faq"><summary>East or West first?</summary><p>East is the classic: more beach-and-shopping ports, shorter distances between them.</p></details>
+<details class="faq"><summary>What is a private island?</summary><p>Most big lines have one — a beach day run by the cruise line, with lunch included and your ship as the backdrop.</p></details>
+<details class="faq"><summary>How many sea days on a 7-night Eastern?</summary><p>Typically two on a 7-night Eastern sailing. We'll show you the exact day-by-day in your quote.</p></details>
+<details class="faq"><summary>What about hurricane season?</summary><p>Ships reroute around storms; itineraries can change for safety. We explain the line's policy before you book.</p></details>
+<details class="faq"><summary>Can I sail Eastern from Galveston?</summary><p>Some longer sailings do. Most Eastern itineraries sail from Florida — we'll compare both for you.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="western"><div class="wrap dest-grid2">
+<div><img src="../assets/cozumel.png" alt="Western Caribbean coast" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> Year-round</li><li><strong>Ports:</strong> Cozumel, Roatán, Costa Maya</li><li><strong>Sail from:</strong> Galveston, Tampa, New Orleans, Miami</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Western Caribbean Cruise &rarr;</a></div>
+<div><p class="eyebrow">Western Caribbean</p><h2>The easy one from Texas</h2><p>West for Cozumel and Roatán — the easiest Caribbean sailing from Texas, and the most short sailings of any region.</p>
+<details class="faq"><summary>What's the easiest Caribbean cruise for Texans?</summary><p>Galveston. You can drive to the port, park, and be on deck by afternoon — no flight needed.</p></details>
+<details class="faq"><summary>What is Cozumel known for?</summary><p>Reef snorkeling and diving, and easygoing beach clubs a short taxi ride from the pier.</p></details>
+<details class="faq"><summary>Can I do a short 4- or 5-night Western?</summary><p>Yes — Western Caribbean runs the most short sailings of any region, mostly from Galveston and Tampa.</p></details>
+<details class="faq"><summary>Do I need a passport for Mexico and Honduras?</summary><p>Closed-loop US sailings have document options, but a passport is always the smooth answer. We confirm for your sailing.</p></details>
+<details class="faq"><summary>Is there a hosted Western sailing?</summary><p>Yes — the 2027 Houston Party Cruise sails Galveston to Cozumel.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="southern"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-open-ocean-sunset.png" alt="Southern Caribbean beach" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> Year-round</li><li><strong>Ports:</strong> Aruba, Bonaire, Curaçao</li><li><strong>Sail from:</strong> Miami, San Juan, Fort Lauderdale</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Southern Caribbean Cruise &rarr;</a></div>
+<div><p class="eyebrow">Southern Caribbean</p><h2>The ABC islands</h2><p>South for the ABC islands below the hurricane belt — Aruba, Bonaire, and Curaçao, on longer sailings with more sea days.</p>
+<details class="faq"><summary>What does ABC stand for?</summary><p>Aruba, Bonaire, and Curaçao — three Dutch Caribbean islands south of the hurricane belt.</p></details>
+<details class="faq"><summary>Why are Southern sailings longer?</summary><p>The islands sit further south, so the sailing takes more days — usually 8 to 11 nights, with more sea days.</p></details>
+<details class="faq"><summary>Is Aruba good for families?</summary><p>Yes — calm beaches, easy excursions, and a very walkable port area.</p></details>
+<details class="faq"><summary>What is Bonaire known for?</summary><p>Diving and snorkeling — Bonaire's reef starts right off the shore.</p></details>
+<details class="faq"><summary>Can I combine Southern with Eastern?</summary><p>Some 10- and 11-night sailings do exactly that. Ask us to compare both.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="greek"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-greek-isles.png" alt="Greek isles, white buildings and blue sea" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> May – October</li><li><strong>Ports:</strong> Santorini, Mykonos, Rhodes</li><li><strong>Sail from:</strong> Athens, Rome, Venice</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Greek Isles Cruise &rarr;</a></div>
+<div><p class="eyebrow">Greek Isles</p><h2>White villages, blue sea</h2><p>White villages, blue sea, and ancient harbors — the Greek Isles are the Mediterranean at its most photogenic.</p>
+<details class="faq"><summary>Which Greek islands will we visit?</summary><p>Santorini and Mykonos lead most itineraries, with Rhodes, Crete, and Corfu on longer sailings.</p></details>
+<details class="faq"><summary>Do Greek sailings tender?</summary><p>Santorini often does — you go ashore by tender boat. We explain the day before you book.</p></details>
+<details class="faq"><summary>When is the best time for the Greek Isles?</summary><p>May, June, September, and October — warm water, smaller crowds, and lower fares than July.</p></details>
+<details class="faq"><summary>Can I add days in Athens?</summary><p>Yes — a night or two in Athens before or after is the most common add-on we arrange.</p></details>
+<details class="faq"><summary>Do I need a passport?</summary><p>Yes — Greece is in Europe, and a passport is required. We confirm the requirement for your exact sailing.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="med"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-mediterranean-port.png" alt="Mediterranean port town" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> April – October</li><li><strong>Ports:</strong> Barcelona, Rome, Naples, Marseille</li><li><strong>Sail from:</strong> Barcelona, Rome, Athens, Venice</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Mediterranean Cruise &rarr;</a></div>
+<div><p class="eyebrow">Mediterranean</p><h2>Harbor towns and history</h2><p>Harbor towns, coastal villages, and centuries of history — the Mediterranean is the cruise for travelers who want to see a lot, well.</p>
+<details class="faq"><summary>Western or Eastern Mediterranean?</summary><p>Western is Spain, France, and Italy. Eastern is Greece, Croatia, and Turkey. Both are worth it — tell us what you want to see.</p></details>
+<details class="faq"><summary>How long should a Mediterranean cruise be?</summary><p>Seven nights is the classic; ten to twelve nights lets you see both sides without rushing.</p></details>
+<details class="faq"><summary>Do I need a passport and visa?</summary><p>A passport, yes. Most US travelers do not need a visa for short tourist visits — we confirm for your sailing.</p></details>
+<details class="faq"><summary>Are shore excursions included?</summary><p>Usually not on big ships; luxury lines often include them. Your quote lists what is included.</p></details>
+<details class="faq"><summary>Can I fly into one port and out of another?</summary><p>Yes — open-jaw flights are common for Mediterranean sailings, and we can help you plan them.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="northern"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-northern-lights.png" alt="Northern Lights over a ship deck" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> September – March</li><li><strong>Ports:</strong> Tromsø, Bergen, Reykjavík</li><li><strong>Sail from:</strong> Southampton, Bergen, Reykjavík</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Northern Lights Cruise &rarr;</a></div>
+<div><p class="eyebrow">Northern Lights</p><h2>Green light over the deck</h2><p>Green light over the deck, far from city lights — the Northern Lights are the cruise for travelers who want to see something rare.</p>
+<details class="faq"><summary>When is the best time to see the Northern Lights?</summary><p>September through March, on the darkest nights, far from city lights.</p></details>
+<details class="faq"><summary>Are the Northern Lights guaranteed?</summary><p>No — they are a natural phenomenon, and no line can guarantee them. We choose sailings and dates that give you the best chance.</p></details>
+<details class="faq"><summary>Will it be cold?</summary><p>Yes — pack for winter, with layers and a waterproof shell. The ship is warm; the deck is not.</p></details>
+<details class="faq"><summary>Can I see the lights from the ship?</summary><p>Yes — the ship sails away from city lights, and the deck is the best seat in the house.</p></details>
+<details class="faq"><summary>Do Northern Lights sailings combine with Norway's fjords?</summary><p>Yes — many sailings pair the lights with fjords, Bergen, and Tromsø.</p></details>
+</div></div></section>
+
+<section class="dest-sec" id="hawaii"><div class="wrap dest-grid2">
+<div><img src="../assets/scene-hawaii.png" alt="Hawaii coastline" loading="lazy"><ul class="facts" style="margin-top:20px"><li><strong>Best months:</strong> Year-round</li><li><strong>Ports:</strong> Honolulu, Maui, Kauaʻi, Hilo, Kona</li><li><strong>Sail from:</strong> Honolulu, Los Angeles, Vancouver</li></ul><a class="btn btn-gold btn-sm" href="index.html#planner">Plan a Hawaii Cruise &rarr;</a></div>
+<div><p class="eyebrow">Hawaii</p><h2>Four islands, one unpacking</h2><p>Volcanic islands, tropical water, and a once-in-a-lifetime sailing — Hawaii by cruise means four islands without four flights.</p>
+<details class="faq"><summary>Why cruise Hawaii instead of island-hopping by plane?</summary><p>One unpacking, four islands, and overnight stays in port on the classic inter-island route.</p></details>
+<details class="faq"><summary>Which ship sails Hawaii year-round?</summary><p>One US-flagged ship runs the inter-island route weekly; other lines visit seasonally on repositioning sailings. We compare both.</p></details>
+<details class="faq"><summary>Do I need a passport?</summary><p>Honolulu roundtrips that stay in Hawaii don't require one for US citizens; crossings that touch Canada or Mexico can differ. We confirm for your sailing.</p></details>
+<details class="faq"><summary>Whale season?</summary><p>Humpbacks winter in Hawaii, roughly December through April — Maui is the famous viewing ground.</p></details>
+<details class="faq"><summary>Can I add hotel nights in Honolulu?</summary><p>Yes — Waikiki before or after is the most common add-on we arrange.</p></details>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div><p><strong style="color:#fff">Sam Mac Cruises</strong> · Any cruise line. One agency. Your total, confirmed.</p><p style="margin-top:10px">Booked through Outside Agents, our host agency. Serving travelers across America.</p><p style="margin-top:10px">Call <a href="tel:+13462911919">(346) 291-1919</a> — answered by our automated receptionist. Our team follows up.</p></div>
+<div><h3>Plan Your Cruise</h3><p><a href="index.html">Home</a><br><a href="index.html#sailings">Featured Cruises</a><br><a href="party-cruise.html">2027 Houston Party Cruise</a></p></div>
+<div><h3>Destinations</h3><p>Alaska · Caribbean · Greek Isles · Mediterranean · Northern Lights · Hawaii. We confirm your total before you pay.</p></div>
+</div><div class="footer-bottom"><span>Every price is confirmed in writing by Sam Mac Cruises before payment.</span><span>&copy; 2026 Sam Mac Cruises. All Rights Reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a></span></div></div></footer>
+<script>
+(function(){var b=document.getElementById('menuBtn'),p=document.getElementById('menuPanel');
+b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});
+Array.prototype.slice.call(p.querySelectorAll('a')).forEach(function(a){a.addEventListener('click',function(){p.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+})();
+</script>
+</body>
+</html>

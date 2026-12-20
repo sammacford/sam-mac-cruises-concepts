@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Mac Cruises — The sea, beautifully planned.</title>
+<meta name="description" content="Sam Mac Cruises — The sea, beautifully planned. All cruise lines, for travelers across America. Your total confirmed in writing before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071D32;--deep:#0A2540;--gold:#D8B56A;--gold2:#C9A86A;--ivory:#FAF8F3;--cream:#F7F3EA;--ink:#14202B;--slate:#526171;--line:#E6E0D4;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;color:var(--navy);letter-spacing:-.01em}
+a{color:inherit}.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#E3C37E}
+.btn-navy{background:var(--navy);color:#fff}.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn-sm{padding:10px 18px;min-height:44px;font-size:14px}
+/* header: transparent, floats over content, no band */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;background:transparent}
+.header-inner{display:flex;align-items:center;gap:20px;min-height:92px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;text-shadow:0 1px 12px rgba(7,29,50,.7)}
+.logo-mark{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center}
+.logo-mark svg{width:64px;height:64px;filter:drop-shadow(0 2px 8px rgba(7,29,50,.6))}
+.wordmark{display:flex;flex-direction:column;line-height:1.05}
+.wordmark .wm-top{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:.14em;color:#fff}
+.wordmark .wm-bottom{font-size:12px;font-weight:800;letter-spacing:.42em;color:var(--gold)}
+.tagline{font-size:12px;font-weight:800;letter-spacing:.18em;color:#fff;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.main-nav{display:flex;gap:24px;margin-left:auto}
+.main-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}.main-nav+.header-actions{margin-left:0}
+.header-phone{color:#fff;text-decoration:none;font-weight:800;text-shadow:0 1px 10px rgba(7,29,50,.8);white-space:nowrap}
+.icon-btn{background:rgba(7,29,50,.35);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer}
+.menu-panel{position:fixed;inset:92px 0 auto 0;z-index:59;background:var(--ivory);border-bottom:1px solid var(--line);padding:28px 0;display:none}
+.menu-panel.open{display:block}.menu-panel a{display:block;padding:12px 0;font-family:'Fraunces',serif;font-size:26px;color:var(--navy);text-decoration:none}
+.menu-panel .mp-phone{display:block;margin-top:10px;font-weight:800;color:var(--navy)}
+.search-dialog{position:fixed;inset:0;z-index:70;background:rgba(7,29,50,.75);display:none;align-items:flex-start;justify-content:center;padding:120px 20px 20px}
+.search-dialog.open{display:flex}.search-box{background:var(--ivory);border-radius:var(--r);max-width:640px;width:100%;padding:28px}
+.search-box input{width:100%;padding:15px 16px;border:1px solid #CBD5DE;border-radius:12px;font:inherit;font-size:17px}
+.search-results{margin-top:14px}.search-results a{display:block;padding:10px 4px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+/* hero: real video, 12 clips, crossfade only when ready */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:100svh;display:flex;align-items:flex-end}
+.hero-videos{position:absolute;inset:0}.hero-videos video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.hero-videos video.is-active{opacity:1}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,29,50,.85) 0%,rgba(7,29,50,.55) 42%,rgba(7,29,50,.08) 75%),linear-gradient(0deg,rgba(7,29,50,.78),transparent 55%)}
+.hero-content{position:relative;z-index:2;padding:140px 0 56px;max-width:700px}
+.hero h1{color:#fff;font-size:clamp(44px,6.2vw,76px)}
+.hero h1 span{display:block}
+.hero p.lede{margin:22px 0 28px;font-size:19px;color:#F2F5F7;max-width:560px;text-shadow:0 1px 10px rgba(7,29,50,.6)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-note{margin-top:18px;font-size:14px;color:#DCE6EC}
+.hero-meta{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding-bottom:26px;flex-wrap:wrap}
+.clip-label{background:rgba(7,29,50,.55);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.06em}
+.hero-meta button{background:rgba(7,29,50,.55);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.hero-dots{display:flex;gap:8px;flex-wrap:wrap}.hero-dots button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(7,29,50,.4);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.hero-dots button[aria-current="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.cred{background:var(--navy);color:#EAF0F5;text-align:center;padding:16px 24px;font-size:14px;font-weight:600}
+.cred strong{color:var(--gold)}
+section.block{padding:96px 0}.section-head{max-width:760px;margin-bottom:40px}
+.section-head h2{font-size:clamp(30px,3.6vw,44px);margin:12px 0 14px}.section-head p{color:var(--slate);font-size:17px}
+/* planner */
+.planner{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.planner-card{max-width:1080px;margin:0 auto;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r);padding:36px}
+.planner-card h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}.planner-card>p{color:var(--slate);margin-bottom:24px}
+.field{margin-bottom:18px}.field label{display:block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.field input,.field select{width:100%;padding:15px 16px;border:1px solid #CBD5DE;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+.chips button{border:1px solid #CBD5DE;background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed="true"]{border-color:var(--gold);background:#FFF8E7}
+.honest{margin-top:16px;padding:14px 16px;border-radius:12px;background:#FFF3D6;color:#5C430A;font-weight:700;display:none}
+.planner-results{margin-top:24px;display:none}.planner-results h3{margin-bottom:12px}
+.mini-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;margin-bottom:12px}
+.mini-card strong{color:var(--navy)}
+/* sailings */
+.sailings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card-media{height:210px;object-fit:cover;width:100%}
+.card-media.c1{background:linear-gradient(135deg,#2E7D8A,#123652)}.card-media.c2{background:linear-gradient(135deg,#C98A3A,#123652)}.card-media.c3{background:linear-gradient(135deg,#3A7D8A,#0E7C86)}.card-media.c4{background:linear-gradient(135deg,#C97A4A,#123652)}
+.card-body{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:24px}.card-body p{color:var(--slate)}
+.card-meta{font-size:14px;font-weight:700;color:var(--navy)}
+.card-actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:8px}
+.link-arrow{font-weight:800;color:var(--navy);text-decoration:none}
+.compare-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:55;background:var(--navy);color:#fff;border-radius:999px;padding:10px 12px 10px 20px;display:none;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(7,29,50,.4);max-width:calc(100vw - 24px);flex-wrap:wrap}
+.compare-tray.show{display:flex}
+.compare-table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;font-size:14px}
+.compare-table th{background:var(--cream);color:var(--navy)}
+/* life on board / lines / estimator */
+.life-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.life-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.life-card h3{font-size:22px;margin-bottom:10px}.life-card p{color:var(--slate)}
+.lines-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.lines-tabs button{border:1px solid #CBD5DE;background:#fff;border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.lines-tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lines-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.line-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.line-card h3{font-size:18px}.line-card p{color:var(--slate);font-size:14px;margin-top:6px}
+.est-card{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px}
+.est-rows{margin:20px 0;border-top:1px solid var(--line)}
+.est-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.est-row span:last-child{font-weight:800;color:var(--navy);text-align:right}
+.est-note{font-size:14px;color:var(--slate)}
+/* party band, destinations, faq, footer */
+.party{background:var(--navy);color:#fff}.party h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin:12px 0 14px}.party p{color:#DCE6EC;max-width:680px}.party .btn{margin-top:24px}
+.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dest{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.dest img{height:170px;width:100%;object-fit:cover}
+.dest-body{padding:20px}.dest-body h3{font-size:20px;margin-bottom:6px}.dest-body p{color:var(--slate);font-size:14px;margin-bottom:10px}
+details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;padding:18px 20px}
+details.faq summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:16px}
+details.faq p{color:var(--slate);margin-top:10px}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.promise{border-top:2px solid var(--gold);padding-top:18px}.promise h3{font-size:21px;margin-bottom:8px}.promise p{color:var(--slate)}
+.site-footer{background:var(--navy);color:#DCE6EC;padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.site-footer h3{color:#fff;font-size:20px;margin-bottom:12px}.site-footer a{color:#fff}.site-footer p{font-size:15px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);padding-top:22px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.newsletter{display:flex;gap:10px;margin-top:14px}.newsletter input{flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit}
+.newsletter input::placeholder{color:#B9C6D1}
+@media (max-width:1000px){.main-nav{display:none}.tagline{display:none}.dest-grid{grid-template-columns:repeat(2,1fr)}.lines-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+.header-inner{min-height:84px;gap:12px}.logo-mark{width:56px;height:56px;flex-basis:56px}.logo-mark svg{width:56px;height:56px}
+.wordmark .wm-top{font-size:19px}.wordmark .wm-bottom{font-size:10px;letter-spacing:.36em}
+.header-phone{display:none}.header-actions .btn{padding:10px 16px;font-size:14px}
+.hero{min-height:100svh}.hero-content{padding:130px 0 44px}.hero p.lede{font-size:17px}
+.sailings-grid,.life-grid,.dest-grid,.promise-grid{grid-template-columns:1fr}
+.grid2{grid-template-columns:1fr}.planner-card,.est-card{padding:24px}
+section.block{padding:64px 0}.footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hero-videos video{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html" aria-label="Sam Mac Cruises — home">
+<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Ship's steering wheel"><circle cx="50" cy="50" r="33" fill="none" stroke="#D8B56A" stroke-width="7"/><circle cx="50" cy="50" r="23" fill="none" stroke="#D8B56A" stroke-width="2.5" opacity=".85"/><g stroke="#D8B56A" stroke-width="6" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="6"/><line x1="50" y1="50" x2="81.1" y2="18.9"/><line x1="50" y1="50" x2="94" y2="50"/><line x1="50" y1="50" x2="81.1" y2="81.1"/><line x1="50" y1="50" x2="50" y2="94"/><line x1="50" y1="50" x2="18.9" y2="81.1"/><line x1="50" y1="50" x2="6" y2="50"/><line x1="50" y1="50" x2="18.9" y2="18.9"/></g><g fill="#D8B56A"><circle cx="50" cy="6" r="4.5"/><circle cx="81.1" cy="18.9" r="4.5"/><circle cx="94" cy="50" r="4.5"/><circle cx="81.1" cy="81.1" r="4.5"/><circle cx="50" cy="94" r="4.5"/><circle cx="18.9" cy="81.1" r="4.5"/><circle cx="6" cy="50" r="4.5"/><circle cx="18.9" cy="18.9" r="4.5"/></g><circle cx="50" cy="50" r="11" fill="#D8B56A"/><circle cx="50" cy="50" r="5" fill="#071D32"/></svg></span>
+<span class="wordmark"><span class="wm-top">SAM MAC</span><span class="wm-bottom">CRUISES</span></span></a>
+<span class="tagline">ALL CRUISE LINES &middot; AMERICA</span>
+<nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="#sailings">Featured Cruises</a><a href="destinations.html">Destinations</a><a href="party-cruise.html">Party Cruise</a><a href="#planner">Start Planning</a></nav>
+<div class="header-actions"><a class="header-phone" href="tel:+13462911919">(346) 291-1919</a><button class="icon-btn" type="button" id="searchBtn" aria-label="Search">⌕</button><button class="icon-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button><a class="btn btn-gold" href="#planner">Plan My Cruise</a></div>
+</div></header>
+<div class="menu-panel" id="menuPanel"><div class="wrap">
+<a href="index.html">Home</a><a href="#sailings">Featured Cruises</a><a href="destinations.html">Destinations</a><a href="party-cruise.html">2027 Houston Party Cruise</a><a href="#lines">Cruise Lines</a><a href="#estimator">Price Estimator</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a>
+<a class="mp-phone" href="tel:+13462911919">Call (346) 291-1919 — answered by our automated receptionist</a>
+</div></div>
+<div class="search-dialog" id="searchDialog" role="dialog" aria-label="Search the site"><div class="search-box">
+<label for="searchInput" style="font-weight:800;color:var(--navy)">Search sailings, destinations, and cruise lines</label>
+<input id="searchInput" type="search" placeholder="Try: Caribbean, Alaska, Celebrity, Cozumel…" autocomplete="off">
+<div class="search-results" id="searchResults"></div>
+<button class="btn btn-navy btn-sm" type="button" id="searchClose" style="margin-top:14px">Close search</button>
+</div></div>
+<main>
+<section class="hero" aria-label="Cruise highlights">
+<div class="hero-videos" id="heroVideos">
+<video class="is-active" src="../assets/video-people-atrium-dance.mp4" poster="../assets/video-atrium-poster.jpg" data-title="Dancing under the atrium lights" muted loop playsinline preload="auto"></video>
+<video src="../assets/video-scenery-rotterdam-drone.mp4" data-title="Under way, open water ahead" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-scenery-crown-aerial.mp4" data-title="Every deck, seen from above" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-scenery-crown-stern.mp4" data-title="Watching the wake roll out" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-people-dining.mp4" data-title="Dinner with your people" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-sunset.mp4" data-title="Golden hour at sea" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-caribbean.mp4" data-title="Turquoise water, warm beaches" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-alaska.mp4" data-title="Glaciers and fjords up close" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-regent-couple.mp4" data-title="Slow afternoons on deck" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-azamara-arrival.mp4" data-title="Coming in at golden hour" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-regent-explorer.mp4" data-title="Sailing the open sea" muted loop playsinline preload="metadata"></video>
+<video src="../assets/video-explora-pool.mp4" data-title="Pool days, ocean views" muted loop playsinline preload="metadata"></video>
+</div>
+<div class="hero-scrim" aria-hidden="true"></div>
+<div class="wrap" style="position:relative;z-index:2;width:100%">
+<div class="hero-content">
+<h1><span>The sea,</span><span>beautifully planned.</span></h1>
+<p class="lede">Wherever in America you call home, and wherever in the world you want to sail, we will help you find the right cruise — and confirm your complete price before you pay.</p>
+<div class="hero-actions"><a class="btn btn-gold" href="#planner">Plan My Cruise &rarr;</a><a class="btn btn-outline" href="#sailings">See Featured Cruises</a></div>
+<p class="hero-note">Speak or type your plans. We confirm your complete price before you pay. No registration to start.</p>
+</div>
+<div class="hero-meta"><span class="clip-label" id="clipLabel">Clip 1 of 12 — Dancing under the atrium lights</span><button type="button" id="pauseHero" aria-pressed="false">Pause motion</button>
+<div class="hero-dots" id="heroDots" role="group" aria-label="Choose a hero clip"></div>
+</div></div>
+</section>
+<div class="cred">Booked through <strong>Outside Agents</strong>, our host agency &middot; $1 billion in 2025 travel sales &middot; Tied for No. 26, Travel Weekly 2026 Power List</div>
+
+<section class="block planner" id="planner" aria-labelledby="planner-heading"><div class="wrap"><div class="planner-card">
+<p class="eyebrow">Sam Mac Planner</p><h2 id="planner-heading">Tell us where you want to go.</h2>
+<p>Describe your ideal cruise in one sentence. You can type or speak. We confirm your complete price before you pay.</p>
+<form id="plannerForm">
+<div class="field"><label for="planText">Your cruise plans</label><input id="planText" type="text" placeholder="A Caribbean cruise in June for four people, leaving from Florida…" autocomplete="off"></div>
+<div class="chips" aria-label="Try one">
+<button type="button" data-plan="I am looking for a Caribbean cruise in June with my family of four, about $3000 total.">Caribbean getaway</button>
+<button type="button" data-plan="I would like an Alaska cruise, 7 nights, balcony, 2 travelers.">Alaska adventure</button>
+<button type="button" data-plan="I would like a cruise from my nearest port, flexible dates.">Cruise from my nearest port</button>
+<button type="button" data-plan="Help me choose a cruise. I am flexible on destination and dates.">Help me choose</button>
+</div>
+<div class="grid2">
+<div class="field"><label for="port">Departure port</label><select id="port"><option>Departure: Any port</option><option>Departure: A port near me</option><option>Departure: Galveston, TX</option><option>Departure: Miami, FL</option><option>Departure: Port Canaveral, FL</option><option>Departure: Seattle, WA</option><option>Departure: New York, NY</option></select></div>
+<div class="field"><label for="month">Sailing month</label><select id="month"><option>Month: Flexible</option><option>Month: January 2027</option><option>Month: March 2027</option><option>Month: May 2027</option><option>Month: September 2027</option><option>Month: This year</option><option>Month: Next year</option></select></div>
+<div class="field"><label for="length">Cruise length</label><select id="length"><option>Length: Any length</option><option>Length: 3–5 nights</option><option>Length: 6–9 nights</option><option>Length: 10+ nights</option></select></div>
+<div class="field"><label for="line">Cruise line</label><select id="line"><option>Line: Any cruise line</option><option>Line: Carnival</option><option>Line: Royal Caribbean</option><option>Line: Norwegian</option><option>Line: Celebrity</option><option>Line: Princess</option></select></div>
+</div>
+<button class="btn btn-gold" type="submit">Find my cruise</button>
+<p style="margin-top:14px;font-size:14px;color:var(--slate)">Prefer to talk? Call <a href="tel:+13462911919">(346) 291-1919</a> — answered by our automated receptionist. Our team follows up on every request.</p>
+<div class="honest" id="plannerHonest" role="status">Thanks — online requests open soon. Call (346) 291-1919 and we'll take care of you.</div>
+<div class="planner-results" id="plannerResults" aria-live="polite"></div>
+</form></div></div></section>
+
+<section class="block" id="sailings" aria-labelledby="sailings-heading"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Featured cruises</p><h2 id="sailings-heading">Featured cruises and vacation offers from Sam Mac Cruises.</h2><p>Real sailings on four-star-and-up ships, checked on the cruise lines' own sites on December 19, 2026. We confirm your total before you pay. Prices are never listed here — your price is confirmed in your written quote.</p></div>
+<div class="sailings-grid" id="sailingsGrid"></div>
+<div id="compareArea"></div>
+</div></section>
+
+<section class="block" id="life" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="life-heading"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Life On Board</p><h2 id="life-heading">What life on board is really like.</h2><p>Straight answers before you book — what is included, how the days flow, and what costs extra.</p></div>
+<div class="life-grid">
+<div class="life-card"><h3>What's included</h3><p>Your fare covers your cabin, most dining, shows and live music, pools and the deck, kids' clubs, the gym, and your port stops. The cruise line's own site lists every extra, and we confirm it with you before you book.</p></div>
+<div class="life-card"><h3>Onboard rhythm</h3><p>Sea days are slow by design — breakfast on the balcony, a swim, a show after dinner. Port days are full by design — you are off the ship early and back before sailing. We show you the day-by-day before you book.</p></div>
+<div class="life-card"><h3>Food and drink</h3><p>Main dining rooms and the buffet are included on most sailings. Specialty restaurants, premium drinks, and some coffee bars cost extra. We list what is included on your ship in your written quote.</p></div>
+<div class="life-card"><h3>Travel details</h3><p>Documents, gratuities, Wi-Fi, and shore excursions are the questions most travelers ask first. We confirm the requirement for your exact sailing — passport, gratuity policy, and what is included — before you pay.</p></div>
+</div></div></section>
+
+<section class="block" id="lines" aria-labelledby="lines-heading"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Cruise lines</p><h2 id="lines-heading">29 cruise lines. One agency.</h2><p>From the biggest ships at sea to river and expedition sailings — we compare lines, ships, and cabins for your trip.</p></div>
+<div class="lines-tabs" role="tablist" aria-label="Cruise line groups">
+<button role="tab" aria-selected="true" data-tab="ocean">Ocean Cruise Lines</button>
+<button role="tab" aria-selected="false" data-tab="luxury">Luxury Cruise Lines</button>
+<button role="tab" aria-selected="false" data-tab="river">River Cruise Lines</button>
+<button role="tab" aria-selected="false" data-tab="specialty">Specialty &amp; Expedition</button>
+</div>
+<div class="lines-grid" id="linesGrid"></div>
+</div></section>
+
+<section class="block" id="estimator" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" aria-labelledby="est-heading"><div class="wrap">
+<div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><p class="eyebrow" style="text-align:center">Price estimator</p><h2 id="est-heading">See what a written quote looks like.</h2><p>This is an example of the written quote you receive before you pay. No price is shown here — a deposit is never shown as a price.</p></div>
+<div class="est-card">
+<div class="grid2">
+<div class="field"><label for="estSailing">Sailing</label><select id="estSailing"></select></div>
+<div class="field"><label for="estTravelers">Travelers</label><select id="estTravelers"><option>2 travelers</option><option>1 traveler</option><option>3 travelers</option><option>4 travelers</option><option>5+ travelers</option></select></div>
+<div class="field"><label for="estCabin">Cabin</label><select id="estCabin"><option>Interior</option><option>Ocean View</option><option>Balcony</option><option>Suite</option></select></div>
+<div class="field"><label for="estDate">Date</label><select id="estDate"><option>As listed for this sailing</option><option>Flexible dates</option></select></div>
+</div>
+<div class="est-rows" id="estRows"></div>
+<p class="est-note">Your written quote confirms the cruise fare, required taxes and fees, gratuities, and what is included — before you approve it. The deposit is set in your written quote; it is never shown here as a price.</p>
+<button class="btn btn-gold" type="button" id="estRequest" style="margin-top:18px">Request this quote</button>
+<div class="honest" id="estHonest" role="status">Thanks — online requests open soon. Call (346) 291-1919 and we'll take care of you.</div>
+</div></div></section>
+
+<section class="block party" aria-labelledby="party-heading"><div class="wrap">
+<p class="eyebrow" style="color:var(--gold)">Hosted by Sam Mac Cruises</p>
+<h2 id="party-heading">Come sail with us. 2027 Houston Party Cruise</h2>
+<p>Thursday, September 16 – Monday, September 20, 2027 · Galveston, Texas → Cozumel, Mexico → Galveston, Texas. A hosted cruise experience — our hosts are on board with you. $88 Entertainment &amp; Event Fee, for the 2027 Houston Party Cruise only. It covers the hosted entertainment and private events; cruise fare is separate.</p>
+<a class="btn btn-gold" href="party-cruise.html">Explore the Houston Party Cruise</a>
+<p style="margin-top:16px">Want the details first? Call <a href="tel:+13462911919">(346) 291-1919</a> — our automated receptionist will take your request.</p>
+</div></section>
+
+<section class="block" id="destinations" aria-labelledby="destinations-heading"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Find your next cruise</p><h2 id="destinations-heading">Trending destinations, around the world.</h2><p>Galveston, Miami, Port Canaveral, Seattle, New York, Los Angeles — and ports worldwide. We find the sailing that fits you.</p></div>
+<div class="dest-grid" id="destGrid"></div>
+<p style="margin-top:24px"><a class="link-arrow" href="destinations.html">See all destinations and 40 destination questions &rarr;</a></p>
+</div></section>
+
+<section class="block" id="faq" style="background:#fff;border-top:1px solid var(--line)" aria-labelledby="faq-heading"><div class="wrap" style="max-width:880px">
+<div class="section-head"><p class="eyebrow">Good to know</p><h2 id="faq-heading">Questions, answered plainly.</h2></div>
+<div id="faqList"></div>
+</div></section>
+
+<section class="block" aria-labelledby="promise-heading"><div class="wrap">
+<div class="section-head"><p class="eyebrow">Our written price promise</p><h2 id="promise-heading">The price you see is the price you approve.</h2><p>Before you pay, we give you the complete price of your cruise in writing. You will know what you are paying for — fare, taxes and fees, and what is included — before you approve it.</p></div>
+<div class="promise-grid">
+<div class="promise"><h3>Clear pricing</h3><p>Review your cruise fare, required charges, selected extras, and payment schedule together.</p></div>
+<div class="promise"><h3>Your approval comes first</h3><p>Review your final quote and approve the details before payment.</p></div>
+<div class="promise"><h3>Help with your reservation</h3><p>Use your booking reference to request assistance, ask questions, or review your next steps.</p></div>
+</div>
+<div style="margin-top:48px;background:var(--navy);color:#fff;border-radius:var(--r);padding:36px">
+<h2 style="color:#fff">How booking works</h2>
+<p style="color:#DCE6EC;margin-top:10px">1. Tell us your plans — type or speak. &nbsp;2. We send your cruise options to the contact information you provide. &nbsp;3. Review your cruise fare, required charges, selected extras, and payment schedule together. &nbsp;4. Approve your written quote, then complete the booking through the normal process.</p>
+<p style="color:#DCE6EC;margin-top:14px"><strong style="color:var(--gold)">How we get paid:</strong> The cruise lines pay the agency commission after you sail. You pay no extra for our service beyond the written total in your quote. &middot; <strong style="color:var(--gold)">Booking fees:</strong> Our agency charges no service fees for cruise bookings. Any fee is shown in your written quote first. &middot; <strong style="color:var(--gold)">When is a cabin reserved?</strong> When we confirm availability and you approve your written quote. A fee for a hosted-cruise event does not hold a cabin.</p>
+<p style="margin-top:18px"><a class="btn btn-gold" href="#planner">Get started — Plan My Cruise</a> &nbsp; <a class="btn btn-outline" href="tel:+13462911919">Call (346) 291-1919</a></p>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><div class="footer-brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img" aria-label="Ship's steering wheel" style="width:48px;height:48px"><circle cx="50" cy="50" r="33" fill="none" stroke="#D8B56A" stroke-width="7"/><circle cx="50" cy="50" r="23" fill="none" stroke="#D8B56A" stroke-width="2.5" opacity=".85"/><g stroke="#D8B56A" stroke-width="6" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="6"/><line x1="50" y1="50" x2="81.1" y2="18.9"/><line x1="50" y1="50" x2="94" y2="50"/><line x1="50" y1="50" x2="81.1" y2="81.1"/><line x1="50" y1="50" x2="50" y2="94"/><line x1="50" y1="50" x2="18.9" y2="81.1"/><line x1="50" y1="50" x2="6" y2="50"/><line x1="50" y1="50" x2="18.9" y2="18.9"/></g><g fill="#D8B56A"><circle cx="50" cy="6" r="4.5"/><circle cx="81.1" cy="18.9" r="4.5"/><circle cx="94" cy="50" r="4.5"/><circle cx="81.1" cy="81.1" r="4.5"/><circle cx="50" cy="94" r="4.5"/><circle cx="18.9" cy="81.1" r="4.5"/><circle cx="6" cy="50" r="4.5"/><circle cx="18.9" cy="18.9" r="4.5"/></g><circle cx="50" cy="50" r="11" fill="#D8B56A"/><circle cx="50" cy="50" r="5" fill="#071D32"/></svg></span><span class="wordmark"><span class="wm-top">SAM MAC</span><span class="wm-bottom">CRUISES</span></span></div>
+<p>Any cruise line. One agency. Your total, confirmed.</p>
+<p style="margin-top:10px">Call <a href="tel:+13462911919">(346) 291-1919</a> — answered by our automated receptionist. Host agency: Outside Agents. Serving travelers across America.</p></div>
+<div><h3>Plan Your Cruise</h3><p>Tell us about the cruise you want — or just talk to the planner above. We confirm every price before you pay.</p><p style="margin-top:12px"><a href="#planner">Plan My Cruise</a><br><a href="#sailings">Featured Cruises</a><br><a href="destinations.html">Destinations</a><br><a href="party-cruise.html">2027 Houston Party Cruise</a></p></div>
+<div><h3>Stay Inspired by Email</h3><p>Cruise ideas and destination notes from Sam Mac Cruises, once in a while. Unsubscribe anytime.</p>
+<form class="newsletter" id="newsForm"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="Email address" required><button class="btn btn-gold" type="submit">Subscribe</button></form>
+<p id="newsHonest" style="display:none;margin-top:10px;font-weight:700;color:var(--gold)">Thanks — online requests open soon. Call (346) 291-1919 and we'll take care of you.</p></div>
+</div>
+<div class="footer-bottom"><span>Every price is confirmed in writing by Sam Mac Cruises before payment.</span><span>&copy; 2026 Sam Mac Cruises. All Rights Reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms &amp; Conditions</a></span></div>
+<p style="margin-top:14px;font-size:12px;color:#9FB0BE">Hero clips: cruise footage via Pexels under Creative Commons. Destination images: ../assets/scene-*.png.</p>
+</div></footer>
+<div class="compare-tray" id="compareTray"><span id="compareCount">Compare (0)</span><button class="btn btn-gold btn-sm" type="button" id="compareView">View comparison</button><button class="btn btn-outline btn-sm" type="button" id="compareClear">Clear</button></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* menu + search */
+var menuBtn=$('#menuBtn'),menuPanel=$('#menuPanel');
+menuBtn.addEventListener('click',function(){var o=menuPanel.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));});
+$$('#menuPanel a').forEach(function(a){a.addEventListener('click',function(){menuPanel.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});});
+var dlg=$('#searchDialog');
+$('#searchBtn').addEventListener('click',function(){dlg.classList.add('open');$('#searchInput').focus();});
+$('#searchClose').addEventListener('click',function(){dlg.classList.remove('open');});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.classList.remove('open');});
+/* data */
+var SAILINGS=[
+{id:1,ship:'Celebrity Beyond',region:'Eastern Caribbean',nights:7,port:'Fort Lauderdale',dates:'March 14–21, 2027',stops:'Puerto Plata, Charlotte Amalie (St. Thomas), St. Kitts',line:'Celebrity Cruises',cabins:'Interior, Ocean View, Balcony, Suite',img:'c1',alt:'Caribbean turquoise beach'},
+{id:2,ship:'Icon of the Seas',region:'Eastern Caribbean',nights:7,port:'Miami',dates:'January 16–23, 2027',stops:'Philipsburg (St. Maarten), Charlotte Amalie (St. Thomas), Perfect Day at CocoCay',line:'Royal Caribbean',cabins:'Interior, Ocean View, Balcony, Suite',img:'c2',alt:'Bahamas turquoise water'},
+{id:3,ship:'Icon of the Seas',region:'Western Caribbean',nights:7,port:'Miami',dates:'May 22–29, 2027',stops:'Puerto Costa Maya, Roatán, Cozumel, Perfect Day at CocoCay',line:'Royal Caribbean',cabins:'Interior, Ocean View, Balcony, Suite',img:'c3',alt:'Cozumel waterfront, Mexico'},
+{id:4,ship:'Celebrity Beyond',region:'Southern Caribbean',nights:8,port:'Miami',dates:'Departs September 25, 2027',stops:'Aruba, Bonaire, Curaçao',line:'Celebrity Cruises',cabins:'Interior, Ocean View, Balcony, Suite',img:'c4',alt:'Open ocean at sunset'}];
+var DESTS=[
+{name:'Alaska',img:'../assets/scene-alaska.png',alt:'Alaska glacier fjord',blurb:'Glaciers, wildlife, and fjords — a sailing that feels like another world.'},
+{name:'Eastern Caribbean',img:'../assets/scene-caribbean.png',alt:'Caribbean turquoise beach',blurb:'The classic island hop — beach-and-shopping ports, close together.'},
+{name:'Western Caribbean',img:'../assets/cozumel.png',alt:'Western Caribbean coast',blurb:'Cozumel, Roatán, and Costa Maya — easy from Galveston.'},
+{name:'Southern Caribbean',img:'../assets/scene-open-ocean-sunset.png',alt:'Southern Caribbean beach',blurb:'Aruba, Bonaire, and Curaçao — below the hurricane belt.'},
+{name:'Greek Isles',img:'../assets/scene-greek-isles.png',alt:'Greek isles, white buildings and blue sea',blurb:'White villages, blue sea, and ancient harbors.'},
+{name:'Mediterranean',img:'../assets/scene-mediterranean-port.png',alt:'Mediterranean port town',blurb:'Harbor towns, coastal villages, and centuries of history.'},
+{name:'Northern Lights',img:'../assets/scene-northern-lights.png',alt:'Northern Lights over a ship deck',blurb:'Green light over the deck, far from city lights.'},
+{name:'Hawaii',img:'../assets/scene-hawaii.png',alt:'Hawaii coastline',blurb:'Volcanic islands, tropical water, and a once-in-a-lifetime sailing.'}];
+var LINES={ocean:[['Carnival','Big ships, big energy, and the most sailings from US ports.'],['Royal Caribbean','The biggest ships at sea — Icon, Oasis, and Perfect Day at CocoCay.'],['Norwegian','Freestyle cruising — eat when you want, dress how you like.'],['Celebrity','Modern luxury at sea — Edge-class ships and the Retreat.'],['Princess','Classic cruising, done well — Alaska and the Mediterranean.'],['Disney','Family cruising with Disney shows, characters, and Castaway Cay.'],['MSC','European style, big ships, and Yacht Club suites.'],['Holland America','Classic ships, great food, and long Alaska seasons.'],['Virgin Voyages','Adults-only ships — no kids, no buffets, no formal nights.'],['Costa','Italian cruising — big ships, big energy, Mediterranean heart.'],['Margaritaville at Sea','Short, easy sailings from Florida — island state of mind.'],['American Cruise Lines','Small ships on American rivers and coasts.']],
+luxury:[['Cunard','Transatlantic crossings and white-glove service.'],['Azamara','Small ships, long stays in port, and destination immersion.'],['Oceania','The finest cuisine at sea, on mid-size ships.'],['Regent Seven Seas','All-inclusive luxury — suites, excursions, and air.'],['Seabourn','Ultra-luxury, all-suite ships with an intimate feel.'],['Silversea','All-inclusive luxury from expedition to classic sailings.'],['Crystal','Award-winning service on elegant mid-size ships.'],['Explora Journeys','A new luxury line — ocean state of mind, European style.']],
+river:[['Viking','River and ocean — destination-focused, adults-oriented.'],['AmaWaterways','River cruising with great food and active excursions.'],['Avalon Waterways','Panorama suites and river cruising across Europe.']],
+specialty:[['Windstar','Small sailing ships — yachts, not cruise ships.'],['PONANT','French expedition ships — polar and tropical voyages.'],['Paul Gauguin','Tahiti and French Polynesia, small-ship style.'],['SeaDream','Small luxury yachts — the yachting experience.'],['Star Clippers','Tall ships — sailing the old way, in comfort.'],['Atlas Ocean Voyages','Expedition yachts — Antarctica and beyond.']]};
+var FAQS=[['Are you new?','Yes. Our bookings go through Outside Agents, and you approve your total in writing before paying.'],['Can I book any cruise line?','Yes. Sam Mac Cruises sells all cruise lines, and we compare lines, ships, and cabins for your trip.'],['Where can I sail from?','From ports across America and around the world — including Galveston, Miami, Port Canaveral, Seattle, New York, and Los Angeles.'],['How will I know the full cost?','We confirm your complete price before you pay — fare, required taxes and fees, gratuities, and what is included.'],['Who answers when I call?','Our automated receptionist answers and takes your request — so you can start planning any time, and our team follows up.'],['When is a cabin officially reserved?','When we confirm availability and you approve your written quote, then complete the booking through the normal process. A fee for a hosted-cruise event does not hold a cabin.'],['Is the Houston Party Cruise separate?','It is a hosted sailing within Sam Mac Cruises — the 2027 Houston Party Cruise, hosted by our team. You can also book any other cruise through us, hosted or not.'],['How does Sam Mac Cruises get paid?','The cruise lines pay the agency commission after you sail. You pay no extra for our service beyond the written total in your quote.'],['Can you help after I book?','You come back to us — the same team that planned and confirmed your cruise.']];
+/* hero: 12 real videos, crossfade only when the next clip can play */
+var videos=$$('#heroVideos video'),label=$('#clipLabel'),dotsWrap=$('#heroDots'),pauseBtn=$('#pauseHero'),cur=0,paused=false,timer=null;
+videos.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Clip '+(i+1)+' of 12 — '+v.getAttribute('data-title'));b.setAttribute('aria-current',i===0?'true':'false');b.addEventListener('click',function(){show(i);restart();});dotsWrap.appendChild(b);});
+var dots=$$('#heroDots button');
+function show(n){
+  var next=videos[n];var go=function(){videos.forEach(function(v,k){v.classList.toggle('is-active',k===n);if(k===n){v.play().catch(function(){});}else{v.pause();}});dots.forEach(function(d,k){d.setAttribute('aria-current',k===n?'true':'false');});label.textContent='Clip '+(n+1)+' of 12 — '+next.getAttribute('data-title');cur=n;};
+  if(next.readyState>=3){go();}else{next.addEventListener('canplay',function h(){next.removeEventListener('canplay',h);go();});next.load();}
+}
+function restart(){clearInterval(timer);if(!paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){show((cur+1)%videos.length);},7000);}}
+pauseBtn.addEventListener('click',function(){paused=!paused;pauseBtn.setAttribute('aria-pressed',String(paused));pauseBtn.textContent=paused?'Resume motion':'Pause motion';if(paused){clearInterval(timer);videos[cur].pause();}else{videos[cur].play().catch(function(){});restart();}});
+videos[0].play().catch(function(){});
+/* preload the next clip so the crossfade never goes black */
+videos.forEach(function(v,i){v.addEventListener('ended',function(){show((i+1)%videos.length);});});
+setInterval(function(){var n=(cur+1)%videos.length;if(videos[n].preload==='metadata'){videos[n].preload='auto';videos[n].load();}},3000);
+restart();
+/* sailings + compare */
+var compare=[];
+function sailingCard(s){
+  return '<article class="card"><div class="card-media '+s.img+'" role="img" aria-label="'+s.alt+'"></div><div class="card-body"><h3>'+s.ship+' — '+s.region+'</h3><p class="card-meta">'+s.nights+' nights · Roundtrip from '+s.port+' · '+s.dates+'</p><p>'+s.stops+'. '+s.line+' · Cabins: '+s.cabins+'.</p><p>Checked December 19, 2026 — we confirm your total before you pay.</p><div class="card-actions"><a class="link-arrow" href="#planner" data-ask="'+s.id+'">Ask About This Sailing &rarr;</a><button class="btn btn-navy btn-sm" type="button" data-compare="'+s.id+'">+ Compare</button></div></div></article>';
+}
+$('#sailingsGrid').innerHTML=SAILINGS.map(sailingCard).join('');
+function renderCompare(){
+  var tray=$('#compareTray');$('#compareCount').textContent='Compare ('+compare.length+')';tray.classList.toggle('show',compare.length>0);
+  $$('#sailingsGrid [data-compare]').forEach(function(b){var id=+b.getAttribute('data-compare');b.textContent=compare.indexOf(id)>=0?'✓ In compare':' + Compare';});
+}
+document.addEventListener('click',function(e){
+  var cb=e.target.closest('[data-compare]');if(cb){var id=+cb.getAttribute('data-compare');var i=compare.indexOf(id);if(i>=0){compare.splice(i,1);}else{if(compare.length>=3){alert('Compare holds up to 3 sailings. Remove one first.');return;}compare.push(id);}renderCompare();return;}
+  var ab=e.target.closest('[data-ask]');if(ab){var s=SAILINGS.filter(function(x){return x.id===+ab.getAttribute('data-ask');})[0];$('#planText').value='I would like to ask about the '+s.ship+' — '+s.region+', '+s.dates+', '+s.nights+' nights from '+s.port+'.';$('#planner').scrollIntoView({behavior:'smooth'});}
+});
+$('#compareClear').addEventListener('click',function(){compare=[];renderCompare();$('#compareArea').innerHTML='';});
+$('#compareView').addEventListener('click',function(){
+  if(compare.length<2){alert('Add at least 2 sailings to compare.');return;}
+  var sel=SAILINGS.filter(function(s){return compare.indexOf(s.id)>=0;});
+  var rows=[['Ship',function(s){return s.ship;}],['Region',function(s){return s.region;}],['Nights',function(s){return String(s.nights);} ],['Departs from',function(s){return s.port;}],['Dates',function(s){return s.dates;}],['Ports',function(s){return s.stops;}],['Cruise line',function(s){return s.line;}],['Cabins',function(s){return s.cabins;}]];
+  var html='<h3 style="margin-top:32px">Compare — differences only</h3><table class="compare-table"><thead><tr><th></th>'+sel.map(function(s){return '<th>'+s.ship+' — '+s.region+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){var vals=sel.map(r[1]);var allSame=vals.every(function(v){return v===vals[0];});if(allSame)return;html+='<tr><th>'+r[0]+'</th>'+vals.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr>';});
+  html+='</tbody></table><p class="est-note" style="margin-top:10px">Prices are never shown here. Each sailing’s price is confirmed in your written quote. Rows that are the same for every sailing are hidden.</p>';
+  $('#compareArea').innerHTML=html;$('#compareArea').scrollIntoView({behavior:'smooth'});
+});
+/* planner */
+$$('.chips button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');$('#planText').value=b.getAttribute('data-plan');$('#planText').focus();});});
+$('#plannerForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var text=($('#planText').value||'').toLowerCase(),month=$('#month').value;
+  var matches=SAILINGS.filter(function(s){
+    var hay=(s.region+' '+s.ship+' '+s.line+' '+s.stops).toLowerCase();
+    if(text.indexOf('alaska')>=0)return false;
+    if(text.indexOf('greek')>=0||text.indexOf('mediterranean')>=0||text.indexOf('northern')>=0||text.indexOf('hawaii')>=0)return false;
+    if(text.indexOf('western')>=0)return s.region==='Western Caribbean';
+    if(text.indexOf('southern')>=0)return s.region==='Southern Caribbean';
+    if(text.indexOf('eastern')>=0)return s.region==='Eastern Caribbean';
+    if(text.indexOf('caribbean')>=0)return s.region.indexOf('Caribbean')>=0;
+    return true;
+  });
+  if(month.indexOf('January')>=0)matches=matches.filter(function(s){return s.dates.indexOf('January')>=0;});
+  if(month.indexOf('March')>=0)matches=matches.filter(function(s){return s.dates.indexOf('March')>=0;});
+  if(month.indexOf('May')>=0)matches=matches.filter(function(s){return s.dates.indexOf('May')>=0;});
+  if(month.indexOf('September')>=0)matches=matches.filter(function(s){return s.dates.indexOf('September')>=0;});
+  var box=$('#plannerResults');
+  if(!matches.length){box.innerHTML='<h3>No featured sailing matches that exactly.</h3><div class="mini-card"><p>We can still find it — we sell all cruise lines, and we compare lines, ships, and cabins for your trip. Call <a href="tel:+13462911919">(346) 291-1919</a> and we will take care of you.</p></div>';}
+  else{box.innerHTML='<h3>Your matching sailings</h3>'+matches.map(function(s){return '<div class="mini-card"><strong>'+s.ship+' — '+s.region+'</strong><br>'+s.nights+' nights · Roundtrip from '+s.port+' · '+s.dates+'<br>'+s.stops+'. '+s.line+'.<br><span style="color:var(--slate)">Price confirmed in your written quote — before you pay.</span></div>';}).join('');}
+  box.style.display='block';$('#plannerHonest').style.display='block';
+});
+/* lines tabs */
+function renderLines(key){
+  $('#linesGrid').innerHTML=LINES[key].map(function(l){return '<div class="line-card"><h3>'+l[0]+'</h3><p>'+l[1]+'</p></div>';}).join('');
+  $$('.lines-tabs button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===key?'true':'false');});
+}
+$$('.lines-tabs button').forEach(function(b){b.addEventListener('click',function(){renderLines(b.getAttribute('data-tab'));});});
+renderLines('ocean');
+/* destinations preview + search index */
+$('#destGrid').innerHTML=DESTS.map(function(d){return '<article class="dest"><img src="'+d.img+'" alt="'+d.alt+'" loading="lazy"><div class="dest-body"><h3>'+d.name+'</h3><p>'+d.blurb+'</p><a class="link-arrow" href="destinations.html">Learn More &rarr;</a></div></article>';}).join('');
+$('#faqList').innerHTML=FAQS.map(function(f){return '<details class="faq"><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('');
+var SEARCH=[].concat(SAILINGS.map(function(s){return {t:s.ship+' — '+s.region,href:'#sailings'};}),DESTS.map(function(d){return {t:d.name+' cruises',href:'destinations.html'};}),Object.keys(LINES).map(function(k){return {t:'Cruise lines — '+k,href:'#lines'};}),[{t:'2027 Houston Party Cruise — Galveston to Cozumel',href:'party-cruise.html'},{t:'Price estimator',href:'#estimator'},{t:'FAQ',href:'#faq'}]);
+$('#searchInput').addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase();var box=$('#searchResults');
+  if(!q){box.innerHTML='';return;}
+  var hits=SEARCH.filter(function(x){return x.t.toLowerCase().indexOf(q)>=0;});
+  box.innerHTML=hits.length?hits.map(function(h){return '<a href="'+h.href+'">'+h.t+'</a>';}).join(''):'<p style="padding:10px 4px;color:var(--slate)">No matches — try “Caribbean”, “Alaska”, or “Celebrity”. Or call (346) 291-1919.</p>';
+  $$('#searchResults a').forEach(function(a){a.addEventListener('click',function(){dlg.classList.remove('open');});});
+});
+/* estimator */
+var estSel=$('#estSailing');estSel.innerHTML=SAILINGS.map(function(s){return '<option value="'+s.id+'">'+s.ship+' — '+s.region+' · '+s.dates+'</option>';}).join('');
+function renderEst(){
+  var s=SAILINGS.filter(function(x){return x.id===+estSel.value;})[0]||SAILINGS[0];
+  $('#estRows').innerHTML='<div class="est-row"><span>Sailing</span><span>'+s.ship+' — '+s.region+', '+s.nights+' nights from '+s.port+'</span></div><div class="est-row"><span>Travelers / Cabin</span><span>'+$('#estTravelers').value+' · '+$('#estCabin').value+'</span></div><div class="est-row"><span>Cruise Fare</span><span>Confirmed in your written quote</span></div><div class="est-row"><span>Taxes &amp; Fees</span><span>Confirmed in your written quote</span></div><div class="est-row"><span>Gratuities</span><span>Confirmed in your written quote</span></div><div class="est-row"><span>Deposit</span><span>Set in your written quote — never shown here as a price</span></div><div class="est-row"><span>Total</span><span>Confirmed in your written quote</span></div>';
+}
+['estSailing','estTravelers','estCabin','estDate'].forEach(function(id){document.getElementById(id).addEventListener('change',renderEst);});
+renderEst();
+$('#estRequest').addEventListener('click',function(){$('#estHonest').style.display='block';});
+$('#newsForm').addEventListener('submit',function(e){e.preventDefault();$('#newsHonest').style.display='block';});
+})();
+</script>
+</body>
+</html>
