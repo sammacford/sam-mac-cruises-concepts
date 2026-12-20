@@ -74,6 +74,8 @@ nav.mainnav a:hover{color:var(--gold)}
 .planner-card{background:var(--ivory);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .planner-top{display:grid;grid-template-columns:1fr}
 .chat{padding:1.4rem 1.2rem;background:#F3EFE6}
+.context-chip{display:none;background:var(--navy);color:#fff;border-radius:999px;padding:.45rem .5rem .45rem .9rem;font-size:.85rem;font-weight:600;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.context-chip button{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:24px;height:24px;border-radius:50%;font-size:1rem;line-height:1;cursor:pointer;flex:none}
 .chat-log{display:flex;flex-direction:column;gap:.65rem;min-height:210px;margin-bottom:1rem}
 .msg{max-width:88%;padding:.75rem .9rem;border-radius:16px;font-size:.95rem;line-height:1.5}
 .msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
@@ -357,6 +359,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
         <div class="planner-top">
           <div class="chat" aria-label="Planner conversation">
             <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+            <div class="context-chip" id="contextChip"><span id="contextChipText"></span><button type="button" id="contextChipClear" aria-label="Clear this context">&times;</button></div>
             <div class="chat-log" id="chatLog">
               <div class="msg bot"><small>Sam Mac Planner</small>Welcome to Sam Mac Cruises. This is our automated cruise planner. Tell us where you&rsquo;d like to go, and we&rsquo;ll help you find options that fit.</div>
               <div class="msg bot"><small>Sam Mac Planner</small>Try one sentence — destination, month, travelers, and budget. For example: “I&rsquo;m looking for a Caribbean cruise in June with my family of four, about $3000 total.”</div>
@@ -571,7 +574,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
         <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">Where:</b> Sails roundtrip from Galveston, Texas, with a port day in Cozumel, Mexico.</p>
         <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">On board:</b> Private parties and hosted events with our hosts and the group, covered by the Entertainment &amp; Event Fee in the box above. That fee does not hold a cabin — your cabin is held through the normal booking process, after we confirm availability and you approve your written price.</p>
         <p style="color:var(--muted);margin-top:.4rem"><b style="color:var(--navy)">Next step:</b> Tell us you want this sailing, and we&rsquo;ll confirm availability and your complete price before you pay anything.</p>
-        <p style="margin-top:.8rem"><a class="btn" href="#planner" data-plan="2027 Houston Party Cruise, sailing from Galveston to Cozumel, September 16-20, 2027">Request this sailing &rarr;</a></p>
+        <p style="margin-top:.8rem"><a class="btn" href="#planner" data-plan="2027 Houston Party Cruise, sailing from Galveston to Cozumel, September 16-20, 2027" data-context="2027 Houston Party Cruise · September 16–20, 2027 · Galveston to Cozumel">Request this sailing &rarr;</a></p>
       </div>
       <p style="margin-top:.7rem;font-size:.9rem;color:var(--muted)">Want the details first? Call <a href="tel:+13462911919" style="font-weight:800;color:var(--navy)">(346) 291-1919</a> — our automated receptionist will take your request.</p>
     </div>
@@ -783,7 +786,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     else if(ps==='suppressed') priceHtml='<span class="price-tag">Price being refreshed \u2014 last checked '+fmtDate(s.checked)+'. We confirm your total before you pay.</span>';
     else priceHtml='<span class="price-tag">Checked '+fmtDate(s.checked)+' \u2014 we confirm your total before you pay</span>';
     var perks=s.perks&&s.perks.length?'<p class="deal-meta">'+s.perks.slice(0,2).map(esc).join(' \u00b7 ')+'</p>':'';
-    return '<article class="deal" data-region="'+esc(s.region)+'"><div class="deal-img"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"></div><div class="deal-body"><h3>'+esc(s.ship)+' \u2014 '+esc(s.region)+'</h3><p>'+s.nights+' nights, roundtrip from '+esc(s.from)+'. '+esc(s.dateLabel)+'. '+s.ports.map(esc).join(', ')+'.</p><p class="deal-meta">'+esc(s.line)+' \u00b7 Cabins: '+s.cabins.map(esc).join(', ')+'</p>'+perks+priceHtml+'<p style="margin-top:.6rem"><a href="#planner" data-plan="'+esc(planText(s))+'">Ask About This Sailing &rarr;</a> <button type="button" class="compare-btn" data-compare="'+s.id+'">+ Compare</button></p></div></article>';
+    return '<article class="deal" data-region="'+esc(s.region)+'"><div class="deal-img"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"></div><div class="deal-body"><h3>'+esc(s.ship)+' \u2014 '+esc(s.region)+'</h3><p>'+s.nights+' nights, roundtrip from '+esc(s.from)+'. '+esc(s.dateLabel)+'. '+s.ports.map(esc).join(', ')+'.</p><p class="deal-meta">'+esc(s.line)+' \u00b7 Cabins: '+s.cabins.map(esc).join(', ')+'</p>'+perks+priceHtml+'<p style="margin-top:.6rem"><a href="#planner" data-plan="'+esc(planText(s))+'" data-sailing="'+s.id+'">Ask About This Sailing &rarr;</a> <button type="button" class="compare-btn" data-compare="'+s.id+'">+ Compare</button></p></div></article>';
   }
   var track=document.getElementById('carouselTrack');
   track.innerHTML=SAILINGS.map(dealCard).join('');
@@ -846,6 +849,39 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   }
   document.getElementById('compareGo').addEventListener('click',function(){ renderCompare(); compareView.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   document.getElementById('diffOnly').addEventListener('change',renderCompare);
+  /* Context chip: every sailing / destination / party CTA carries its context into the planner,
+     visibly, and into the request summary — no visitor lands in a blank flow (Gemini spec #2). */
+  var contextText='';
+  function showChip(text){
+    contextText=text||'';
+    var chip=document.getElementById('contextChip');
+    if(!chip) return;
+    document.getElementById('contextChipText').textContent=contextText;
+    chip.style.display=contextText?'flex':'none';
+  }
+  var chipClear=document.getElementById('contextChipClear');
+  if(chipClear) chipClear.addEventListener('click',function(){ showChip(''); });
+  /* The planner returns REAL sailings from the same data list when a request matches one. */
+  function matchSailings(){
+    var dest=(typeof trip!=='undefined'&&trip.destination?trip.destination:'').toLowerCase(), out=[];
+    SAILINGS.forEach(function(s){
+      var ports=s.ports.join(' ').toLowerCase(), hit=false;
+      if(dest && s.region.toLowerCase()===dest) hit=true;
+      else if(dest==='caribbean' && /caribbean/.test(s.region.toLowerCase())) hit=true;
+      else if(/cozumel|mexico/.test(dest) && ports.indexOf('cozumel')>-1) hit=true;
+      else if(/bahama/.test(dest) && /cococay|bahama/.test(ports)) hit=true;
+      if(hit) out.push(s);
+    });
+    if(typeof trip!=='undefined'&&trip.when){
+      var wm=MONTHS.map(function(m){return m.toLowerCase();}).indexOf(trip.when.toLowerCase());
+      if(wm>-1){ var f=out.filter(function(s){ return parseInt(s.sailDate.split('-')[1],10)-1===wm; }); if(f.length) out=f; }
+    }
+    return out.slice(0,3);
+  }
+  function matchHtml(s){
+    var tag=priceState(s)==='fresh' ? '$'+Number(s.priceForTwo).toLocaleString('en-US')+' total for two \u00b7 checked '+fmtDate(s.checked) : 'Checked '+fmtDate(s.checked)+' \u2014 total confirmed before you pay';
+    return '<div class="match"><b>'+esc(s.ship)+' \u2014 '+esc(s.region)+'</b><span>'+esc(s.dateLabel)+' \u00b7 '+s.nights+' nights from '+esc(s.from)+' \u00b7 '+s.ports.map(esc).join(', ')+'</span><span class="price-tag">'+esc(tag)+'</span></div>';
+  }
   function cardW(){ var c=track.querySelector('.deal'); return c ? c.offsetWidth+16 : 320; }
   document.getElementById('prevDeal').addEventListener('click',function(){ track.scrollBy({left:-cardW(),behavior:'smooth'}); });
   document.getElementById('nextDeal').addEventListener('click',function(){ track.scrollBy({left:cardW(),behavior:'smooth'}); });
@@ -930,6 +966,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     if(tm){ var n=wordToNum(tm[1]); if(n&&n<=20) trip.travelers=n+" travelers"; }
     else if(/my wife and i|my husband and i|just the two of us|the two of us/.test(text)) trip.travelers="2 travelers";
     else if(/\bcouple\b/.test(text)) trip.travelers="2 travelers";
+    SAILINGS.forEach(function(s){ if(text.indexOf(s.ship.toLowerCase())>-1){ trip.destination=s.region; showChip('Asking about: '+s.ship+' \u00b7 '+s.dateLabel+' \u00b7 from '+s.from); } });
     var done=0;["destination","when","travelers","budget"].forEach(function(k){if(trip[k])done++;});
     bar.style.width=(25+done*18.75)+"%";
     return trip;
@@ -950,11 +987,13 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       if(trip.destination==="Mexico · Cozumel") chosen.push(IDEAS[2]);
       chosen.push(IDEAS[3]);
     }
-    summaryEl.innerHTML="<b>Here is what we understood:</b><br>Destination: "+esc(trip.destination||"Not given")+"<br>Departure port: "+esc(trip.port||"Not given")+"<br>Length: "+esc(trip.nights||"Not given")+"<br>Month: "+esc(trip.when||"Not given")+"<br>Travelers: "+esc(trip.travelers||"Not given")+"<br>Budget: "+esc(trip.budget||"Not given")+"<br><br>We will check availability and confirm the exact all-in total. You approve it before any payment.";
+    summaryEl.innerHTML="<b>Here is what we understood:</b><br>"+(contextText?("<b>Context:</b> "+esc(contextText)+"<br>"):"")+"Destination: "+esc(trip.destination||"Not given")+"<br>Departure port: "+esc(trip.port||"Not given")+"<br>Length: "+esc(trip.nights||"Not given")+"<br>Month: "+esc(trip.when||"Not given")+"<br>Travelers: "+esc(trip.travelers||"Not given")+"<br>Budget: "+esc(trip.budget||"Not given")+"<br><br>We will check availability and confirm the exact all-in total. You approve it before any payment.";
+    var matches=matchSailings();
+    var realHtml=matches.length?('<p style="font-weight:800;color:var(--navy);margin:.4rem 0 .2rem">Real featured sailings that fit:</p>'+matches.map(matchHtml).join('')):(trip.destination?'<div class="match"><b>No featured sailing matches that yet</b><span>Our featured list is short on purpose. Our team will check the full calendar across every cruise line for you \u2014 no guessing, no invented sailing.</span></div>':'');
     if(!trip.destination){
       list.innerHTML='<div class="match"><b>No trip idea yet</b><span>I don\u2019t have a trip idea for that destination yet, so I won\u2019t guess one. Your request below goes straight to our team, who will check it for you.</span><span class="price-tag">Reviewed by our team — no invented sailing</span></div>';
     } else {
-      list.innerHTML=chosen.map(function(c){
+      list.innerHTML=realHtml+chosen.map(function(c){
         return '<div class="match"><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span><span class="price-tag">Price: confirmed by Sam Mac Cruises before you pay</span></div>';
       }).join('');
     }
@@ -986,11 +1025,15 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   document.getElementById('destGrid').addEventListener('click',function(e){
     var a=e.target.closest('a[data-dest]'); if(!a) return;
     e.preventDefault();
+    showChip('Destination: '+a.getAttribute('data-dest'));
     document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-dest'); form.requestSubmit();
   });
   document.querySelectorAll('a[data-plan]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
+      var sid=a.getAttribute('data-sailing');
+      if(sid){ var s=sailingById(sid); if(s) showChip('Asking about: '+s.ship+' \u00b7 '+s.dateLabel+' \u00b7 from '+s.from); }
+      else if(a.getAttribute('data-context')){ showChip(a.getAttribute('data-context')); }
       document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-plan'); form.requestSubmit();
     });
   });
