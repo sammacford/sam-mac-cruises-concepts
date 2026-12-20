@@ -195,19 +195,24 @@ nav.mainnav a:hover{color:var(--gold)}
 .life-card p{color:var(--muted);font-size:.93rem}
 .promise{background:var(--navy);color:#fff}
 .promise-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+.promise-grid>*{min-width:0}
 .promise h2{font-size:clamp(2rem,7vw,3rem)}.promise h2 em{color:var(--gold);font-style:italic}
 .promise p{color:#D7E0EC}
 .promise blockquote{border-left:3px solid var(--gold);padding-left:1rem;margin:1.4rem 0;font-size:1.25rem;font-weight:700;line-height:1.45}
 .sign{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
 .sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .sign b{display:block;color:#fff}.sign span{color:#B9C6D8;font-size:.88rem}
-.quote-card{background:#fff;color:var(--ink);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow)}
+.quote-card{background:#fff;color:var(--ink);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow);min-width:0;max-width:100%}
 .quote-card h3{font-size:1.3rem;color:var(--navy);margin-bottom:.2rem}
 .quote-card p{font-size:.86rem;color:var(--muted);margin-bottom:1rem}
-.quote-card table{width:100%;border-collapse:collapse;font-size:.92rem}
-.quote-card td{padding:.6rem 0;border-bottom:1px solid var(--line)}
-.quote-card td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.quote-card label{min-width:0}
+.quote-card select{max-width:100%}
+.quote-card table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+.quote-card td{padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.quote-card td:first-child{width:55%}
+.quote-card td:last-child{text-align:right;font-weight:700;color:var(--navy)}
 .quote-card tr.total td{border-bottom:0;font-size:1.05rem;padding-top:.85rem}
+@media(max-width:700px){.quote-card{padding:1.05rem}.quote-card table{font-size:.88rem}}
 .quote-card tr.total td:last-child{color:var(--teal)}
 .party-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:center}
 .party-photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
