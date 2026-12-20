@@ -123,9 +123,11 @@ nav.mainnav a:hover{color:var(--gold)}
 .compare-tray.show{display:flex}
 .compare-tray b{color:var(--navy)}
 .compare-tray .tray-names{color:var(--muted);font-size:.92rem}
-.compare-view{display:none;margin-top:1.2rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;overflow-x:auto}
+.compare-view{display:none;margin-top:1.2rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;overflow-x:auto;max-width:100%}
 .compare-view.show{display:block}
+#compareTable{overflow-x:auto;max-width:100%}
 .compare-view table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+@media(max-width:700px){.compare-view{padding:.8rem}.compare-view table{min-width:0;table-layout:fixed;font-size:.85rem}.compare-view th,.compare-view td{padding:.45rem .4rem;overflow-wrap:anywhere}.compare-view td:first-child{white-space:normal;width:21%}}
 .compare-view th,.compare-view td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .compare-view th{color:var(--navy);font-family:Fraunces,Georgia,serif;font-size:1.02rem}
 .compare-view td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
@@ -811,6 +813,9 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     compareTray.classList.toggle('show',compareIds.length>0);
     trayNames.textContent=compareIds.map(function(id){ var s=sailingById(id); return s?s.ship+' ('+s.dateLabel+')':''; }).join('  vs  ');
     if(!compareIds.length) compareView.classList.remove('show');
+    /* An open side-by-side table must never go stale: any tray change re-renders it
+       (or closes it when fewer than two sailings remain). */
+    else if(compareView.classList.contains('show')){ if(compareIds.length>=2) renderCompare(); else compareView.classList.remove('show'); }
   }
   track.addEventListener('click',function(e){
     var b=e.target.closest('[data-compare]'); if(!b) return;
