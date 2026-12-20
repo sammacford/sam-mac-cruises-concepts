@@ -40,6 +40,10 @@ nav.mainnav a:hover{color:var(--gold)}
 .hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy);padding:0}
 .hero-media{position:absolute;inset:0}
 .hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{transition:opacity 1s ease}
+.hero-media video.is-front{z-index:2}
+.hero-media video.is-back{z-index:1}
+.hero-media video.is-out{opacity:0}
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1.5%)}}
 @keyframes drift2{from{transform:scale(1.14) translate(1%,0)}to{transform:scale(1.02) translate(0,-1%)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,38,.82) 0%,rgba(6,20,38,.25) 55%,rgba(6,20,38,.08) 100%)}
@@ -260,7 +264,8 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 <section class="hero" aria-label="Introduction">
   <div class="hero-media">
     <img src="../assets/hero-ship.png" alt="A cruise ship at golden hour">
-    <video autoplay muted loop playsinline poster="../assets/hero-ship.png" aria-hidden="true"><source src="../assets/video-sunset.mp4" type="video/mp4"></video>
+    <video id="heroVidA" class="is-front" autoplay muted playsinline preload="auto" poster="../assets/video-sunset-poster.jpg" src="../assets/video-sunset.mp4" aria-hidden="true"></video>
+    <video id="heroVidB" class="is-back" muted playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-in">
@@ -627,11 +632,56 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 </div>
 <script>
 (function(){
-  var heroVideo=document.querySelector('.hero-media video');
+  /* Hero playlist: two stacked videos crossfade through six scenes in order,
+     so the hero flows from one action scene into the next and never visibly
+     restarts a single clip. The next clip is preloaded only when the current
+     one is about two seconds from ending. */
+  var heroClips=['../assets/video-sunset.mp4','../assets/video-caribbean.mp4','../assets/video-alaska.mp4','../assets/video-mediterranean.mp4','../assets/video-greek-isles.mp4','../assets/video-northern-lights.mp4'];
+  var heroVids=[document.getElementById('heroVidA'),document.getElementById('heroVidB')];
   var heroPause=document.getElementById('heroPause');
-  if(heroVideo && heroPause){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ heroVideo.pause(); heroPause.textContent='Play motion'; }
-    heroPause.addEventListener('click',function(){ if(heroVideo.paused){ heroVideo.play(); heroPause.textContent='Pause motion'; } else { heroVideo.pause(); heroPause.textContent='Play motion'; } });
+  var heroCur=0, heroFront=0, heroPaused=false, heroFading=false;
+  var heroReduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function heroBack(){ return heroVids[1-heroFront]; }
+  function heroLoadNext(){
+    var back=heroBack(), n=(heroCur+1)%heroClips.length;
+    if(back.getAttribute('data-clip')!==String(n)){ back.src=heroClips[n]; back.setAttribute('data-clip',n); back.preload='auto'; back.load(); }
+  }
+  function heroAdvance(){
+    if(heroPaused||heroFading) return;
+    heroFading=true;
+    var front=heroVids[heroFront], back=heroBack(), n=(heroCur+1)%heroClips.length;
+    if(back.getAttribute('data-clip')!==String(n)){ back.src=heroClips[n]; back.setAttribute('data-clip',n); back.preload='auto'; back.load(); }
+    try{ back.currentTime=0; }catch(e){}
+    var faded=false;
+    var doFade=function(){
+      if(faded) return; faded=true;
+      front.classList.add('is-out');
+      setTimeout(function(){
+        front.classList.remove('is-out'); front.classList.remove('is-front'); front.classList.add('is-back');
+        back.classList.remove('is-back'); back.classList.add('is-front');
+        front.pause(); try{ front.currentTime=0; }catch(e){}
+        front.removeAttribute('data-clip');
+        heroFront=1-heroFront; heroCur=n; heroFading=false;
+      },1050);
+    };
+    var p=back.play();
+    if(p&&p.catch){ p.catch(function(){}); }
+    if(back.readyState>=3){ doFade(); } else { back.addEventListener('canplay',doFade); setTimeout(doFade,600); }
+  }
+  heroVids.forEach(function(v){
+    v.addEventListener('timeupdate',function(){
+      if(heroPaused||heroFading) return;
+      if(v===heroVids[heroFront] && v.duration && v.duration-v.currentTime<=2.05){ heroLoadNext(); }
+    });
+    v.addEventListener('ended',function(){ if(v===heroVids[heroFront]){ heroAdvance(); } });
+  });
+  if(heroPause){
+    if(heroReduce){ heroVids[0].pause(); heroPaused=true; heroPause.textContent='Play motion'; }
+    heroPause.addEventListener('click',function(){
+      var front=heroVids[heroFront];
+      if(heroPaused){ heroPaused=false; var pr=front.play(); if(pr&&pr.catch){ pr.catch(function(){}); } heroPause.textContent='Pause motion'; }
+      else { heroPaused=true; front.pause(); heroBack().pause(); heroPause.textContent='Play motion'; }
+    });
   }
   var track=document.getElementById('carouselTrack');
   function cardW(){ var c=track.querySelector('.deal'); return c ? c.offsetWidth+16 : 320; }
