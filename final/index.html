@@ -109,6 +109,10 @@ nav.mainnav a:hover{color:var(--gold)}
 .why h3{font-size:1.25rem;color:var(--navy);margin-bottom:.3rem}
 .why p{color:var(--muted);font-size:.96rem}
 .featured{background:var(--ivory)}
+.filters-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.filters-pills button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.55rem .95rem;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--navy)}
+.filters-pills button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.deal .deal-meta{font-size:.85rem;font-weight:600;color:var(--navy);margin-top:.35rem}
 .carousel{position:relative}
 .carousel-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar{display:none}
@@ -407,12 +411,14 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <h2>Featured cruises and vacation offers from Sam Mac Cruises.</h2>
       <p>Real sailings on four-star-and-up ships, checked on the cruise lines&rsquo; own sites on December 19, 2026. We book every line — these are the sailings featured right now, and any perk that applies is confirmed in your written quote, never invented here.</p>
     </div>
+    <div class="filters-pills" id="dealFilters" role="group" aria-label="Filter featured cruises by region">
+      <button type="button" class="on" data-region="all">All sailings</button>
+      <button type="button" data-region="Eastern Caribbean">Eastern Caribbean</button>
+      <button type="button" data-region="Western Caribbean">Western Caribbean</button>
+      <button type="button" data-region="Southern Caribbean">Southern Caribbean</button>
+    </div>
     <div class="carousel">
       <div class="carousel-track" id="carouselTrack">
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-caribbean.png" alt="Caribbean turquoise beach" loading="lazy"></div><div class="deal-body"><h3>Celebrity Beyond — Eastern Caribbean</h3><p>7 nights, roundtrip from Fort Lauderdale. March 14&ndash;21, 2027. Puerto Plata, Charlotte Amalie (St. Thomas), and Basseterre (St. Kitts).</p><a href="#planner" data-plan="Celebrity Beyond, 7 nights, Eastern Caribbean from Fort Lauderdale, March 14, 2027 — St. Thomas, St. Kitts and Puerto Plata">Ask About This Sailing &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-bahamas.png" alt="Bahamas turquoise water" loading="lazy"></div><div class="deal-body"><h3>Icon of the Seas — Eastern Caribbean</h3><p>7 nights, roundtrip from Miami. January 16&ndash;23, 2027. Philipsburg (St. Maarten), Charlotte Amalie (St. Thomas), and Perfect Day at CocoCay, Bahamas.</p><a href="#planner" data-plan="Icon of the Seas, 7 nights, Eastern Caribbean from Miami, January 16, 2027 — St. Maarten, St. Thomas and Perfect Day at CocoCay">Ask About This Sailing &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/cozumel.png" alt="Cozumel waterfront, Mexico — turquoise Caribbean water and a wooden pier" loading="lazy"></div><div class="deal-body"><h3>Icon of the Seas — Western Caribbean</h3><p>7 nights, roundtrip from Miami. May 22&ndash;29, 2027. Puerto Costa Maya, Roat&aacute;n, Cozumel, and Perfect Day at CocoCay, Bahamas.</p><a href="#planner" data-plan="Icon of the Seas, 7 nights, Western Caribbean from Miami, May 22, 2027 — Costa Maya, Roatan, Cozumel and Perfect Day at CocoCay">Ask About This Sailing &rarr;</a></div></article>
-        <article class="deal"><div class="deal-img"><img src="../assets/scene-open-ocean-sunset.png" alt="Open ocean at sunset" loading="lazy"></div><div class="deal-body"><h3>Celebrity Beyond — Southern Caribbean</h3><p>8 nights, roundtrip from Miami. Departs September 25, 2027. Aruba, Bonaire, and Cura&ccedil;ao.</p><a href="#planner" data-plan="Celebrity Beyond, 8 nights, Southern Caribbean from Miami, September 25, 2027 — Aruba, Bonaire and Curacao">Ask About This Sailing &rarr;</a></div></article>
       </div>
       <div class="carousel-nav">
         <button type="button" id="prevDeal" aria-label="Previous offers">&larr;</button>
@@ -727,7 +733,45 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       heroIcon();
     });
   }
+  /* ONE sailings data list — featured cards, the planner, and comparison all read from here, never separate copies.
+     Prices enter this list ONLY when verified on a cruise line / host source; until then priceForTwo stays null
+     and the card shows the checked date and the written-quote promise instead of a number. Never invent a price. */
+  var SAILINGS=[
+    {id:'beyond-eastern-2027-03',line:'Celebrity Cruises',ship:'Celebrity Beyond',region:'Eastern Caribbean',nights:7,sailDate:'2027-03-14',dateLabel:'March 14\u201321, 2027',from:'Fort Lauderdale',ports:['Puerto Plata','Charlotte Amalie (St. Thomas)','Basseterre (St. Kitts)'],cabins:['Interior','Ocean View','Balcony','Suite'],img:'../assets/scene-caribbean.png',alt:'Caribbean turquoise beach',priceForTwo:null,gratuities:null,perks:[],offerEnd:null,checked:'2026-12-19',source:'Celebrity Cruises site'},
+    {id:'icon-eastern-2027-01',line:'Royal Caribbean',ship:'Icon of the Seas',region:'Eastern Caribbean',nights:7,sailDate:'2027-01-16',dateLabel:'January 16\u201323, 2027',from:'Miami',ports:['Philipsburg (St. Maarten)','Charlotte Amalie (St. Thomas)','Perfect Day at CocoCay'],cabins:['Interior','Ocean View','Balcony','Suite'],img:'../assets/scene-bahamas.png',alt:'Bahamas turquoise water',priceForTwo:null,gratuities:null,perks:[],offerEnd:null,checked:'2026-12-19',source:'Royal Caribbean site'},
+    {id:'icon-western-2027-05',line:'Royal Caribbean',ship:'Icon of the Seas',region:'Western Caribbean',nights:7,sailDate:'2027-05-22',dateLabel:'May 22\u201329, 2027',from:'Miami',ports:['Puerto Costa Maya','Roat\u00e1n','Cozumel','Perfect Day at CocoCay'],cabins:['Interior','Ocean View','Balcony','Suite'],img:'../assets/cozumel.png',alt:'Cozumel waterfront, Mexico \u2014 turquoise Caribbean water and a wooden pier',priceForTwo:null,gratuities:null,perks:[],offerEnd:null,checked:'2026-12-19',source:'Royal Caribbean site'},
+    {id:'beyond-southern-2027-09',line:'Celebrity Cruises',ship:'Celebrity Beyond',region:'Southern Caribbean',nights:8,sailDate:'2027-09-25',dateLabel:'Departs September 25, 2027',from:'Miami',ports:['Aruba','Bonaire','Cura\u00e7ao'],cabins:['Interior','Ocean View','Balcony','Suite'],img:'../assets/scene-open-ocean-sunset.png',alt:'Open ocean at sunset',priceForTwo:null,gratuities:null,perks:[],offerEnd:null,checked:'2026-12-19',source:'Celebrity Cruises site'}
+  ];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function fmtDate(iso){ var p=String(iso).split('-'); return MONTHS[parseInt(p[1],10)-1]+' '+parseInt(p[2],10)+', '+p[0]; }
+  /* Price freshness (Sam Mac Cruises ruling): a price is shown only while fresh — suppressed once unrefreshed
+     past 24 hours, hidden absolutely past 7 days. A deposit is never presented as a price. */
+  function priceState(s){
+    if(s.priceForTwo==null) return 'none';
+    var ageH=(Date.now()-new Date(s.checked+'T12:00:00').getTime())/36e5;
+    if(ageH>24*7) return 'hidden';
+    if(ageH>24) return 'suppressed';
+    return 'fresh';
+  }
+  function planText(s){ return s.ship+', '+s.nights+' nights, '+s.region+' from '+s.from+', '+s.dateLabel+' \u2014 '+s.ports.join(', '); }
+  function dealCard(s){
+    var ps=priceState(s), priceHtml;
+    if(ps==='fresh') priceHtml='<span class="price-tag">$'+Number(s.priceForTwo).toLocaleString('en-US')+' total for two \u00b7 Checked '+fmtDate(s.checked)+'</span>';
+    else if(ps==='suppressed') priceHtml='<span class="price-tag">Price being refreshed \u2014 last checked '+fmtDate(s.checked)+'. We confirm your total before you pay.</span>';
+    else priceHtml='<span class="price-tag">Checked '+fmtDate(s.checked)+' \u2014 we confirm your total before you pay</span>';
+    var perks=s.perks&&s.perks.length?'<p class="deal-meta">'+s.perks.slice(0,2).map(esc).join(' \u00b7 ')+'</p>':'';
+    return '<article class="deal" data-region="'+esc(s.region)+'"><div class="deal-img"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"></div><div class="deal-body"><h3>'+esc(s.ship)+' \u2014 '+esc(s.region)+'</h3><p>'+s.nights+' nights, roundtrip from '+esc(s.from)+'. '+esc(s.dateLabel)+'. '+s.ports.map(esc).join(', ')+'.</p><p class="deal-meta">'+esc(s.line)+' \u00b7 Cabins: '+s.cabins.map(esc).join(', ')+'</p>'+perks+priceHtml+'<p style="margin-top:.6rem"><a href="#planner" data-plan="'+esc(planText(s))+'">Ask About This Sailing &rarr;</a></p></div></article>';
+  }
   var track=document.getElementById('carouselTrack');
+  track.innerHTML=SAILINGS.map(dealCard).join('');
+  document.getElementById('dealFilters').addEventListener('click',function(e){
+    if(e.target.tagName!=='BUTTON') return;
+    document.querySelectorAll('#dealFilters button').forEach(function(b){b.classList.remove('on');});
+    e.target.classList.add('on');
+    var r=e.target.getAttribute('data-region');
+    track.querySelectorAll('.deal').forEach(function(d){ d.style.display=(r==='all'||d.getAttribute('data-region')===r)?'':'none'; });
+    track.scrollTo({left:0,behavior:'smooth'});
+  });
   function cardW(){ var c=track.querySelector('.deal'); return c ? c.offsetWidth+16 : 320; }
   document.getElementById('prevDeal').addEventListener('click',function(){ track.scrollBy({left:-cardW(),behavior:'smooth'}); });
   document.getElementById('nextDeal').addEventListener('click',function(){ track.scrollBy({left:cardW(),behavior:'smooth'}); });
