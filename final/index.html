@@ -53,7 +53,8 @@ nav.mainnav a:hover{color:var(--gold)}
 .hero p.lede{max-width:560px;margin:1rem 0 1.5rem;font-size:1.08rem;color:#EAF0F7}
 .hero-actions{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 .hero-note{font-size:.85rem;color:#D8E2EE}.hero-note b{color:#fff}
-.hero-caption{margin-top:1.6rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#EAF0F7}
+.hero-caption{display:inline-block;margin-top:1.6rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#EAF0F7;background:rgba(6,20,38,.55);padding:.4rem .8rem;border-radius:99px;transition:opacity .45s ease}
+.hero-caption.cap-out{opacity:0}
 .hero-controls{display:flex;margin-top:.6rem;align-items:center}
 .hero-controls .hero-pause{width:auto;height:auto;margin-left:0}
 .hero-pause{margin-left:.7rem;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:.35rem .8rem;font-size:.72rem;font-weight:700;line-height:1.2;white-space:nowrap;flex:none;cursor:pointer}
@@ -264,7 +265,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 <section class="hero" aria-label="Introduction">
   <div class="hero-media">
     <img src="../assets/hero-ship.png" alt="A cruise ship at golden hour">
-    <video id="heroVidA" class="is-front" autoplay muted playsinline preload="auto" poster="../assets/video-sunset-poster.jpg" src="../assets/video-sunset.mp4" aria-hidden="true"></video>
+    <video id="heroVidA" class="is-front" autoplay muted playsinline preload="auto" poster="../assets/video-people-poster.jpg" src="../assets/video-people-deck-sunset.mp4" aria-hidden="true"></video>
     <video id="heroVidB" class="is-back" muted playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="hero-shade"></div>
@@ -278,7 +279,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       </div>
       <p class="hero-note" style="margin-top:.9rem">Speak or type your plans. We confirm your complete price in writing before you pay. No registration to start.</p>
     </div>
-    <p class="hero-caption">Golden hour at sea</p>
+    <p class="hero-caption" id="heroCaption">Good friends, open water</p>
     <div class="hero-controls"><button type="button" class="hero-pause" id="heroPause">Pause motion</button></div>
   </div>
 </section>
@@ -632,11 +633,14 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 </div>
 <script>
 (function(){
-  /* Hero playlist: two stacked videos crossfade through six scenes in order,
-     so the hero flows from one action scene into the next and never visibly
-     restarts a single clip. The next clip is preloaded only when the current
-     one is about two seconds from ending. */
-  var heroClips=['../assets/video-sunset.mp4','../assets/video-caribbean.mp4','../assets/video-alaska.mp4','../assets/video-mediterranean.mp4','../assets/video-greek-isles.mp4','../assets/video-northern-lights.mp4'];
+  /* Hero playlist: two stacked videos crossfade through ten scenes in order,
+     people first with scenery blended between, so the hero flows from one
+     scene into the next and never visibly restarts a single clip. The next
+     clip is preloaded only when the current one is about two seconds from
+     ending. The bottom-band caption changes with each scene. */
+  var heroClips=['../assets/video-people-deck-sunset.mp4','../assets/video-sunset.mp4','../assets/video-people-dining.mp4','../assets/video-caribbean.mp4','../assets/video-people-deck-party.mp4','../assets/video-alaska.mp4','../assets/video-people-deck-sunset-alt.mp4','../assets/video-greek-isles.mp4','../assets/video-people-dining-b.mp4','../assets/video-sunset.mp4'];
+  var heroCaptions=['Good friends, open water','Golden hour at sea','Dinner with your people','Turquoise water, warm beaches',"The party doesn't stop",'Glaciers and fjords up close',"Here's to the good life",'White villages, blue sea','Good food, better company','Golden hour at sea'];
+  var heroCaption=document.getElementById('heroCaption');
   var heroVids=[document.getElementById('heroVidA'),document.getElementById('heroVidB')];
   var heroPause=document.getElementById('heroPause');
   var heroCur=0, heroFront=0, heroPaused=false, heroFading=false;
@@ -649,6 +653,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   function heroAdvance(){
     if(heroPaused||heroFading) return;
     heroFading=true;
+    if(heroCaption){ heroCaption.classList.add('cap-out'); }
     var front=heroVids[heroFront], back=heroBack(), n=(heroCur+1)%heroClips.length;
     if(back.getAttribute('data-clip')!==String(n)){ back.src=heroClips[n]; back.setAttribute('data-clip',n); back.preload='auto'; back.load(); }
     try{ back.currentTime=0; }catch(e){}
@@ -662,6 +667,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
         front.pause(); try{ front.currentTime=0; }catch(e){}
         front.removeAttribute('data-clip');
         heroFront=1-heroFront; heroCur=n; heroFading=false;
+        if(heroCaption){ heroCaption.textContent=heroCaptions[n]; heroCaption.classList.remove('cap-out'); }
       },1050);
     };
     var p=back.play();
