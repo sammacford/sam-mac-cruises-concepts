@@ -885,8 +885,9 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   /* Context chip: every sailing / destination / party CTA carries its context into the planner,
      visibly, and into the request summary — no visitor lands in a blank flow (Gemini spec #2). */
   var contextText='';
-  function showChip(text){
+  function showChip(text,fromCTA){
     contextText=text||'';
+    if(fromCTA) ctaContext=true;
     var chip=document.getElementById('contextChip');
     if(!chip) return;
     document.getElementById('contextChipText').textContent=contextText;
@@ -907,7 +908,9 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     });
     if(typeof trip!=='undefined'&&trip.when){
       var wm=MONTHS.map(function(m){return m.toLowerCase();}).indexOf(trip.when.toLowerCase());
-      if(wm>-1){ var f=out.filter(function(s){ return parseInt(s.sailDate.split('-')[1],10)-1===wm; }); if(f.length) out=f; }
+      /* A named month is a hard filter: if no featured sailing sails that month, the honest
+         answer is an empty list (showIdeas says so plainly) — never other months dressed as a fit. */
+      if(wm>-1){ out=out.filter(function(s){ return parseInt(s.sailDate.split('-')[1],10)-1===wm; }); }
     }
     return out.slice(0,3);
   }
@@ -994,6 +997,11 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   ];
   var log=document.getElementById('chatLog'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput'), result=document.getElementById('plannerResult'), list=document.getElementById('matchList'), summaryEl=document.getElementById('tripSummary'), bar=document.getElementById('progressBar'), mic=document.getElementById('micBtn'), voiceNote=document.getElementById('voiceNote');
   var trip={destination:"",port:"",nights:"",when:"",travelers:"",budget:""};
+  /* Once a request completes (showIdeas), the NEXT message starts a fresh trip: values typed in
+     the new request override everything stored, and nothing stale (month, budget, destination,
+     context chip) leaks across requests. ctaContext marks a chip set by the CTA click that is
+     submitting this very message, so that one survives the reset. */
+  var tripDone=false, ctaContext=false;
   var prompts=[
     "When would you like to sail? A month, a season, or specific dates all work.",
     "How many travelers, and who is coming along?",
@@ -1056,7 +1064,11 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     }
     summaryEl.innerHTML="<b>Here is what we understood:</b><br>"+(contextText?("<b>Context:</b> "+esc(contextText)+"<br>"):"")+"Destination: "+esc(trip.destination||"Not given")+"<br>Departure port: "+esc(trip.port||"Not given")+"<br>Length: "+esc(trip.nights||"Not given")+"<br>Month: "+esc(trip.when||"Not given")+"<br>Travelers: "+esc(trip.travelers||"Not given")+"<br>Budget: "+esc(trip.budget||"Not given")+"<br><br>We will check availability and confirm the exact all-in total. You approve it before any payment.";
     var matches=matchSailings();
-    var realHtml=matches.length?('<p style="font-weight:800;color:var(--navy);margin:.4rem 0 .2rem">Real featured sailings that fit:</p>'+matches.map(matchHtml).join('')):(trip.destination?'<div class="match"><b>No featured sailing matches that yet</b><span>Our featured list is short on purpose. Our team will check the full calendar across every cruise line for you \u2014 no guessing, no invented sailing.</span></div>':'');
+    var monthAsked=MONTHS.indexOf(trip.when)>-1;
+    var noMatchHtml=monthAsked
+      ? '<div class="match"><b>No featured sailing in '+esc(trip.when)+'</b><span>None of our featured sailings sails in '+esc(trip.when)+', so we won\u2019t present a different month as a fit. Our team will check the full calendar across every cruise line for '+esc(trip.when)+' \u2014 no guessing, no invented sailing.</span></div>'
+      : '<div class="match"><b>No featured sailing matches that yet</b><span>Our featured list is short on purpose. Our team will check the full calendar across every cruise line for you \u2014 no guessing, no invented sailing.</span></div>';
+    var realHtml=matches.length?('<p style="font-weight:800;color:var(--navy);margin:.4rem 0 .2rem">Real featured sailings that fit:</p>'+matches.map(matchHtml).join('')):(trip.destination?noMatchHtml:'');
     if(!trip.destination){
       list.innerHTML='<div class="match"><b>No trip idea yet</b><span>I don\u2019t have a trip idea for that destination yet, so I won\u2019t guess one. Your request below goes straight to our team, who will check it for you.</span><span class="price-tag">Reviewed by our team — no invented sailing</span></div>';
     } else {
@@ -1065,6 +1077,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       }).join('');
     }
     result.style.display='block';
+    tripDone=true;
   }
   function handleRequest(v){
     addMsg(v,'user'); parseTrip(v);
@@ -1072,7 +1085,10 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     if(missing){ botReply(missing); }
     else { botReply(prompts[3]); showIdeas(); result.scrollIntoView({behavior:'smooth',block:'nearest'}); }
   }
-  form.addEventListener('submit',function(e){ e.preventDefault(); var v=input.value.trim(); if(!v) return; input.value=''; handleRequest(v); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); var v=input.value.trim(); if(!v) return; input.value='';
+    if(tripDone){ trip={destination:"",port:"",nights:"",when:"",travelers:"",budget:""}; tripDone=false; bar.style.width="25%"; result.style.display='none'; if(!ctaContext) showChip(''); }
+    ctaContext=false;
+    handleRequest(v); });
   document.getElementById('chips').addEventListener('click',function(e){
     if(e.target.classList.contains('chip')){ input.value=e.target.textContent; form.requestSubmit(); }
   });
@@ -1092,15 +1108,15 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   document.getElementById('destGrid').addEventListener('click',function(e){
     var a=e.target.closest('a[data-dest]'); if(!a) return;
     e.preventDefault();
-    showChip('Destination: '+a.getAttribute('data-dest'));
+    showChip('Destination: '+a.getAttribute('data-dest'),true);
     document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-dest'); form.requestSubmit();
   });
   document.querySelectorAll('a[data-plan]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault();
       var sid=a.getAttribute('data-sailing');
-      if(sid){ var s=sailingById(sid); if(s) showChip('Asking about: '+s.ship+' \u00b7 '+s.dateLabel+' \u00b7 from '+s.from); }
-      else if(a.getAttribute('data-context')){ showChip(a.getAttribute('data-context')); }
+      if(sid){ var s=sailingById(sid); if(s) showChip('Asking about: '+s.ship+' \u00b7 '+s.dateLabel+' \u00b7 from '+s.from,true); }
+      else if(a.getAttribute('data-context')){ showChip(a.getAttribute('data-context'),true); }
       document.getElementById('planner').scrollIntoView({behavior:'smooth'}); input.value=a.getAttribute('data-plan'); form.requestSubmit();
     });
   });
