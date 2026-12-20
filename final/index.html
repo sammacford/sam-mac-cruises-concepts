@@ -482,9 +482,25 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <p class="eyebrow">Every Major Cruise Line</p>
       <h2>Every major cruise line. One agency that compares them all.</h2>
     </div>
-    <ul class="line-list">
-      <li>Carnival</li><li>Royal Caribbean</li><li>Norwegian</li><li>Celebrity</li><li>Princess</li><li>Disney</li><li>MSC</li><li>Holland America</li><li>Virgin Voyages</li><li>Cunard</li><li>Azamara</li><li>Oceania</li><li>Regent Seven Seas</li><li>Seabourn</li><li>Silversea</li><li>Crystal</li><li>Viking</li><li>Windstar</li><li>Explora Journeys</li><li>Atlas Ocean Voyages</li><li>American Cruise Lines</li><li>AmaWaterways</li><li>Avalon Waterways</li><li>Costa</li><li>PONANT</li><li>Paul Gauguin</li><li>Margaritaville at Sea</li><li>SeaDream</li><li>Star Clippers</li><li>And every other line</li>
+    <div class="inspire-tabs" id="lineTabs" role="group" aria-label="Cruise lines by type">
+      <button class="on" type="button" data-group="ocean">Ocean Lines</button>
+      <button type="button" data-group="luxury">Luxury</button>
+      <button type="button" data-group="river">River Cruises</button>
+      <button type="button" data-group="specialty">Specialty &amp; Expedition</button>
+    </div>
+    <ul class="line-list" data-line-group="ocean">
+      <li>Carnival</li><li>Royal Caribbean</li><li>Norwegian</li><li>Celebrity</li><li>Princess</li><li>Disney</li><li>MSC</li><li>Holland America</li><li>Virgin Voyages</li><li>Costa</li><li>Margaritaville at Sea</li><li>American Cruise Lines</li>
     </ul>
+    <ul class="line-list" data-line-group="luxury" style="display:none">
+      <li>Cunard</li><li>Azamara</li><li>Oceania</li><li>Regent Seven Seas</li><li>Seabourn</li><li>Silversea</li><li>Crystal</li><li>Explora Journeys</li>
+    </ul>
+    <ul class="line-list" data-line-group="river" style="display:none">
+      <li>Viking</li><li>AmaWaterways</li><li>Avalon Waterways</li>
+    </ul>
+    <ul class="line-list" data-line-group="specialty" style="display:none">
+      <li>Windstar</li><li>PONANT</li><li>Paul Gauguin</li><li>SeaDream</li><li>Star Clippers</li><li>Atlas Ocean Voyages</li>
+    </ul>
+    <p style="margin-top:1rem;color:var(--muted)">And every other line — if a ship sails it, we can book it and compare it for you.</p>
   </div>
 </section>
 <section id="destinations" aria-label="Find your next cruise">
@@ -889,6 +905,13 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
   document.getElementById('nextDeal').addEventListener('click',function(){ track.scrollBy({left:cardW(),behavior:'smooth'}); });
   var carTimer=setInterval(function(){ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-10){ track.scrollTo({left:0,behavior:'smooth'}); } else { track.scrollBy({left:cardW(),behavior:'smooth'}); } },4000);
   track.addEventListener('mouseenter',function(){clearInterval(carTimer);});
+  document.getElementById('lineTabs').addEventListener('click',function(e){
+    if(e.target.tagName!=='BUTTON') return;
+    document.querySelectorAll('#lineTabs button').forEach(function(b){b.classList.remove('on');});
+    e.target.classList.add('on');
+    var g=e.target.getAttribute('data-group');
+    document.querySelectorAll('[data-line-group]').forEach(function(ul){ ul.style.display=ul.getAttribute('data-line-group')===g?'':'none'; });
+  });
   document.getElementById('inspireTabs').addEventListener('click',function(e){
     if(e.target.tagName!=='BUTTON') return;
     document.querySelectorAll('#inspireTabs button').forEach(function(b){b.classList.remove('on');});
