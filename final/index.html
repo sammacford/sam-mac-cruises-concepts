@@ -264,6 +264,13 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;color:#fff;font-weight:700;padding:.65rem .8rem;border-radius:9px}
 .mobile-menu a:hover{background:#123652;color:var(--gold)}
+@media(max-width:959px){
+ /* The fixed Call / Plan My Cruise bar (~76px) must never be the thing hiding the
+    heading or control a tap lands on: anchor jumps and scrollIntoView stop above it. */
+ html{scroll-padding-bottom:104px}
+ .compare-tray,.compare-view,.sailing-detail,.planner-result,.quote-card,.fee-box{scroll-margin-bottom:104px}
+ section{scroll-margin-bottom:88px}
+}
 @media(max-width:1023px){
  .topbar{flex-wrap:wrap}
  .menu-btn{display:inline-flex;margin-left:auto}
