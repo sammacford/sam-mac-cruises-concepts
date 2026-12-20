@@ -337,7 +337,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 <section class="hero" aria-label="Introduction">
   <div class="hero-media">
     <img src="../assets/hero-ship.png" alt="A cruise ship at golden hour">
-    <video id="heroVidA" class="is-front" autoplay muted playsinline preload="auto" poster="../assets/video-sunset-poster.jpg" src="../assets/video-sunset.mp4" aria-hidden="true"></video>
+    <video id="heroVidA" class="is-front" autoplay muted playsinline preload="auto" poster="../assets/video-atrium-poster.jpg" src="../assets/video-people-atrium-dance.mp4" aria-hidden="true"></video>
     <video id="heroVidB" class="is-back" muted playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="hero-shade"></div>
@@ -351,7 +351,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       </div>
       <p class="hero-note" style="margin-top:.9rem">Speak or type your plans. We confirm your complete price before you pay. No registration to start.</p>
     </div>
-    <p class="hero-caption" id="heroCaption">Golden hour at sea</p>
+    <p class="hero-caption" id="heroCaption">Dancing under the atrium lights</p>
     <div class="hero-controls"><button type="button" class="hero-pause" id="heroPause" aria-label="Pause motion"><svg class="ic-pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="2.5" y="2" width="4" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="4" height="12" rx="1" fill="currentColor"/></svg><svg class="ic-play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" style="display:none"><path d="M4 2.2v11.6c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L5.8 1.2C5 .7 4 1.3 4 2.2z" fill="currentColor"/></svg></button></div>
   </div>
 </section>
@@ -703,6 +703,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
         <p style="margin-top:1rem">© 2026 Sam Mac Cruises. All Rights Reserved.<br><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
       </div>
     </div>
+    <p style="margin-top:1.5rem;font-size:.78rem">Hero film credits — luxury-line footage used under Creative Commons Attribution (CC BY): &ldquo;Upgrade Your Horizon with Regent Seven Seas Cruises&rdquo; via tvlleaders (YouTube); the Seven Seas Explorer film via Global Anchor Cruises (YouTube); &ldquo;Explora II Ship Tour&rdquo; (pool-deck segment) via YouTube. All footage belongs to its creators.</p>
   </div>
 </footer>
 <div class="sticky-bar" role="navigation" aria-label="Quick actions">
@@ -716,8 +717,8 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
      scene into the next and never visibly restarts a single clip. The next
      clip is preloaded only when the current one is about two seconds from
      ending. The bottom-band caption changes with each scene. */
-  var heroClips=['../assets/video-sunset.mp4','../assets/video-people-dining.mp4','../assets/video-caribbean.mp4','../assets/video-alaska.mp4','../assets/video-people-dining-b.mp4','../assets/video-greek-isles.mp4','../assets/video-mediterranean.mp4','../assets/video-sunset.mp4'];
-  var heroCaptions=['Golden hour at sea','Dinner with your people','Turquoise water, warm beaches','Glaciers and fjords up close','Good food, better company','White villages, blue sea','Ports worth waking up for','Golden hour at sea'];
+  var heroClips=['../assets/video-people-atrium-dance.mp4','../assets/video-scenery-rotterdam-drone.mp4','../assets/video-scenery-crown-aerial.mp4','../assets/video-scenery-crown-stern.mp4','../assets/video-people-dining.mp4','../assets/video-sunset.mp4','../assets/video-caribbean.mp4','../assets/video-alaska.mp4','../assets/video-regent-couple.mp4','../assets/video-regent-explorer.mp4','../assets/video-explora-pool.mp4'];
+  var heroCaptions=['Dancing under the atrium lights','Under way, open water ahead','Every deck, seen from above','Watching the wake roll out','Dinner with your people','Golden hour at sea','Turquoise water, warm beaches','Glaciers and fjords up close','Slow afternoons on deck','Sailing the open sea','Pool days, ocean views'];
   var heroCaption=document.getElementById('heroCaption');
   var heroVids=[document.getElementById('heroVidA'),document.getElementById('heroVidB')];
   var heroPause=document.getElementById('heroPause');
