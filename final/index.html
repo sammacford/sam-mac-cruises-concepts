@@ -128,6 +128,15 @@ nav.mainnav a:hover{color:var(--gold)}
 .compare-view th{color:var(--navy);font-family:Fraunces,Georgia,serif;font-size:1.02rem}
 .compare-view td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
 .compare-view label{font-size:.88rem;font-weight:600;color:var(--navy);display:inline-flex;gap:.4rem;align-items:center;margin-bottom:.6rem;cursor:pointer}
+.carousel-track.show-all{flex-wrap:wrap;overflow-x:visible}
+.sailing-detail{display:none;margin-top:1.2rem;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.sailing-detail.show{display:block}
+.sailing-detail img{width:100%;height:260px;object-fit:cover}
+.sailing-detail .sd-body{padding:1.3rem}
+.sailing-detail h3{font-size:1.6rem;color:var(--navy);margin-bottom:.3rem}
+.sailing-detail h4{color:var(--navy);margin:.9rem 0 .3rem;font-size:1.05rem}
+.sailing-detail p,.sailing-detail li{color:var(--muted);font-size:.95rem}
+.sailing-detail ol{margin-left:1.2rem}
 .carousel{position:relative}
 .carousel-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;scrollbar-width:none}
 .carousel-track::-webkit-scrollbar{display:none}
@@ -421,7 +430,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <div class="carousel-nav">
         <button type="button" id="prevDeal" aria-label="Previous offers">&larr;</button>
         <button type="button" id="nextDeal" aria-label="Next offers">&rarr;</button>
-        <a href="#planner" style="font-weight:800;color:var(--teal)">See All Featured Cruises &rarr;</a>
+        <a href="#featured" id="seeAllBtn" style="font-weight:800;color:var(--teal)">See All Featured Cruises &rarr;</a>
       </div>
       <p style="margin-top:1.1rem;font-weight:800;font-size:1.05rem;color:var(--navy)">We confirm your total before you pay.</p>
     </div>
@@ -429,6 +438,20 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <b>Compare sailings</b><span class="tray-names" id="trayNames"></span>
       <button type="button" class="btn btn-navy" id="compareGo" style="padding:.6rem 1.1rem">See side by side</button>
       <button type="button" class="compare-btn" id="compareClear">Clear</button>
+    </div>
+    <div class="sailing-detail" id="sailingDetail">
+      <img id="sdImg" src="" alt="">
+      <div class="sd-body">
+        <h3 id="sdTitle"></h3>
+        <p id="sdMeta"></p>
+        <h4>Your ports, in order</h4>
+        <ol id="sdPorts"></ol>
+        <h4>Cabins on this sailing</h4>
+        <p id="sdCabins"></p>
+        <h4>What&rsquo;s included, deposit &amp; cancellation</h4>
+        <p>Your written quote lists exactly what is included for your sailing — fare, required taxes and fees, gratuities where they apply, and only the extras you choose. Deposit and cancellation terms for your cabin are confirmed in that quote before you pay anything; we never present a deposit as your price.</p>
+        <p style="margin-top:1rem"><a class="btn" href="#planner" id="sdQuote" data-plan="">Request My Written Quote &rarr;</a> <button type="button" class="compare-btn" id="sdClose">Close details</button></p>
+      </div>
     </div>
     <div class="compare-view" id="compareView">
       <label><input type="checkbox" id="diffOnly"> Show only the differences</label>
@@ -761,7 +784,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     else if(ps==='suppressed') priceHtml='<span class="price-tag">Price being refreshed \u2014 last checked '+fmtDate(s.checked)+'. We confirm your total before you pay.</span>';
     else priceHtml='<span class="price-tag">Checked '+fmtDate(s.checked)+' \u2014 we confirm your total before you pay</span>';
     var perks=s.perks&&s.perks.length?'<p class="deal-meta">'+s.perks.slice(0,2).map(esc).join(' \u00b7 ')+'</p>':'';
-    return '<article class="deal" data-region="'+esc(s.region)+'"><div class="deal-img"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"></div><div class="deal-body"><h3>'+esc(s.ship)+' \u2014 '+esc(s.region)+'</h3><p>'+s.nights+' nights, roundtrip from '+esc(s.from)+'. '+esc(s.dateLabel)+'. '+s.ports.map(esc).join(', ')+'.</p><p class="deal-meta">'+esc(s.line)+' \u00b7 Cabins: '+s.cabins.map(esc).join(', ')+'</p>'+perks+priceHtml+'<p style="margin-top:.6rem"><a href="#planner" data-plan="'+esc(planText(s))+'" data-sailing="'+s.id+'">Ask About This Sailing &rarr;</a> <button type="button" class="compare-btn" data-compare="'+s.id+'">+ Compare</button></p></div></article>';
+    return '<article class="deal" data-region="'+esc(s.region)+'"><div class="deal-img"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy"></div><div class="deal-body"><h3><a href="#sailingDetail" data-detail="'+s.id+'" style="color:inherit">'+esc(s.ship)+' \u2014 '+esc(s.region)+'</a></h3><p>'+s.nights+' nights, roundtrip from '+esc(s.from)+'. '+esc(s.dateLabel)+'. '+s.ports.map(esc).join(', ')+'.</p><p class="deal-meta">'+esc(s.line)+' \u00b7 Cabins: '+s.cabins.map(esc).join(', ')+'</p>'+perks+priceHtml+'<p style="margin-top:.6rem"><a href="#planner" data-plan="'+esc(planText(s))+'" data-sailing="'+s.id+'">Ask About This Sailing &rarr;</a> <button type="button" class="compare-btn" data-compare="'+s.id+'">+ Compare</button></p></div></article>';
   }
   var track=document.getElementById('carouselTrack');
   track.innerHTML=SAILINGS.map(dealCard).join('');
@@ -822,6 +845,34 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     document.getElementById('compareTable').innerHTML=html;
     compareView.classList.add('show');
   }
+  /* Per-sailing detail view + See All grid (both read the same SAILINGS list). */
+  var sd=document.getElementById('sailingDetail');
+  function openDetail(s){
+    document.getElementById('sdImg').src=s.img;
+    document.getElementById('sdImg').alt=s.alt;
+    document.getElementById('sdTitle').textContent=s.ship+' \u2014 '+s.region;
+    document.getElementById('sdMeta').textContent=s.line+' \u00b7 '+s.nights+' nights \u00b7 '+s.dateLabel+' \u00b7 Roundtrip from '+s.from+' \u00b7 Checked '+fmtDate(s.checked)+' on '+s.source;
+    document.getElementById('sdPorts').innerHTML='<li>Depart '+esc(s.from)+'</li>'+s.ports.map(function(pt){return '<li>'+esc(pt)+'</li>';}).join('')+'<li>Return to '+esc(s.from)+'</li>';
+    document.getElementById('sdCabins').textContent=s.cabins.join(', ')+' \u2014 compared side by side in your written quote.';
+    var q=document.getElementById('sdQuote');
+    q.setAttribute('data-plan',planText(s));
+    q.setAttribute('data-sailing',s.id);
+    sd.classList.add('show');
+    sd.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  track.addEventListener('click',function(e){
+    var a=e.target.closest('[data-detail]'); if(!a) return;
+    e.preventDefault();
+    var s=sailingById(a.getAttribute('data-detail')); if(s) openDetail(s);
+  });
+  document.getElementById('sdClose').addEventListener('click',function(){ sd.classList.remove('show'); });
+  document.getElementById('seeAllBtn').addEventListener('click',function(e){
+    e.preventDefault();
+    var on=track.classList.toggle('show-all');
+    this.innerHTML=on?'Show Fewer Sailings &uarr;':'See All Featured Cruises &rarr;';
+    document.querySelectorAll('#dealFilters button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-region')==='all'); });
+    track.querySelectorAll('.deal').forEach(function(d){ d.style.display=''; });
+  });
   document.getElementById('compareGo').addEventListener('click',function(){ renderCompare(); compareView.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   document.getElementById('diffOnly').addEventListener('change',renderCompare);
   /* Context chip: every sailing / destination / party CTA carries its context into the planner,
