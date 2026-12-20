@@ -11,8 +11,8 @@
 <style>
 :root{--navy:#0B2340;--ivory:#FBF9F4;--gold:#D6AF64;--green:#69B84A;--teal:#176B72;--ink:#17233A;--muted:#5B6577;--line:#E7DFD2;--shadow:0 18px 45px rgba(11,35,64,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em}
@@ -180,7 +180,8 @@ nav.mainnav a:hover{color:var(--gold)}
 .quote-card tr.total td{border-bottom:0;font-size:1.05rem;padding-top:.85rem}
 .quote-card tr.total td:last-child{color:var(--teal)}
 .party-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:center}
-.party-grid img{border-radius:20px;box-shadow:var(--shadow);height:280px;width:100%;object-fit:cover;animation:drift 18s ease-in-out infinite alternate}
+.party-photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.party-grid img{height:280px;width:100%;max-width:100%;object-fit:cover;animation:drift 18s ease-in-out infinite alternate}
 .fee-box{background:#FFF6DE;border:1.5px solid var(--gold);border-radius:14px;padding:1rem;margin:1.1rem 0;font-size:.95rem}
 .fee-box b{color:var(--navy)}
 .meet{background:#fff}
@@ -219,6 +220,19 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:flex;gap:.6rem;padding:.65rem 4%;box-shadow:0 -8px 25px rgba(11,35,64,.12)}
 .sticky-bar a{flex:1;text-align:center}
 .sticky-bar .btn{width:100%;padding:.85rem .5rem}
+.menu-btn{display:none;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:.5rem .8rem;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;align-items:center;gap:.45rem}
+.mobile-menu{display:none;position:absolute;top:100%;right:4%;z-index:70;background:var(--navy);border:1px solid #33415C;border-radius:14px;box-shadow:var(--shadow);padding:.6rem;min-width:220px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:#fff;font-weight:700;padding:.65rem .8rem;border-radius:9px}
+.mobile-menu a:hover{background:#122F52;color:var(--gold)}
+@media(max-width:1023px){
+ .topbar{flex-wrap:wrap}
+ .menu-btn{display:inline-flex;margin-left:auto}
+ nav.mainnav{display:none}
+}
+@media(min-width:1024px){
+ nav.mainnav{display:flex}
+}
 @media(prefers-reduced-motion:reduce){.hero-media img,.banner img,.closing img,.deal .deal-img img,.dest .dest-img img,.why-photo img,.party-grid img,.life-card img{animation:none}}
 @media(min-width:700px){
  .dest-grid{grid-template-columns:1fr 1fr}
@@ -236,7 +250,6 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
  .advisor-card{grid-template-columns:.9fr 1.1fr}
 }
 @media(min-width:960px){
- nav.mainnav{display:flex}
  .hero-actions{flex-direction:row;align-items:center}
  .dest-grid{grid-template-columns:repeat(3,1fr)}
  .steps{grid-template-columns:repeat(4,1fr)}
@@ -261,7 +274,16 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
       <a href="tel:+13462911919"><span class="head-phone-dot">●</span> (346) 291-1919</a>
       <small>Answered by Samo, our AI receptionist</small>
     </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">&#9776; Menu</button>
   </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#featured">Sailings</a>
+    <a href="#party">Party Cruise</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#meet-sam">About</a>
+    <a href="tel:+13462911919">Call (346) 291-1919</a>
+  </nav>
 </header>
 <main id="top">
 <section class="hero" aria-label="Introduction">
@@ -504,7 +526,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
 </section>
 <section id="party" aria-label="2027 Houston Party Cruise">
   <div class="wrap party-grid">
-    <img src="../assets/deck-party-night.png" alt="Elegant deck party at night with string lights" loading="lazy">
+    <div class="party-photo"><img src="../assets/deck-party-night.png" alt="Elegant deck party at night with string lights" loading="lazy"></div>
     <div>
       <p class="eyebrow">Hosted by Sam Mac Cruises</p>
       <h2 style="font-size:clamp(1.9rem,6vw,2.8rem);margin:.45rem 0 .7rem">Come sail with us.<br>2027 Houston Party Cruise</h2>
@@ -556,7 +578,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     </div>
   </div>
 </section>
-<section aria-label="How booking works">
+<section id="how-it-works" aria-label="How booking works">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">How Booking Works</p>
@@ -874,6 +896,16 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     document.getElementById('inspireDone').style.display='block';
     this.style.display='none';
   });
+  var menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+  if(menuBtn&&mobileMenu){
+    menuBtn.addEventListener('click',function(){
+      var open=mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    mobileMenu.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){ mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    });
+  }
 })();
 </script>
 </body>
