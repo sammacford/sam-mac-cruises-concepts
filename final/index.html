@@ -803,7 +803,10 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     e.target.classList.add('on');
     var r=e.target.getAttribute('data-region');
     track.querySelectorAll('.deal').forEach(function(d){ d.style.display=(r==='all'||d.getAttribute('data-region')===r)?'':'none'; });
-    track.scrollTo({left:0,behavior:'smooth'});
+    /* Reset to the first card instantly (a smooth scroll was being interrupted by the
+       auto-advance timer / scroll-snap, leaving the first card half off-screen). */
+    track.scrollLeft=0;
+    requestAnimationFrame(function(){ track.scrollLeft=0; });
   });
   /* Compare: pick up to 3 sailings, see them side by side (signature feature). */
   var compareIds=[];
@@ -884,6 +887,7 @@ footer input{width:100%;border-radius:10px;border:1px solid #33415C;background:#
     this.innerHTML=on?'Show Fewer Sailings &uarr;':'See All Featured Cruises &rarr;';
     document.querySelectorAll('#dealFilters button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-region')==='all'); });
     track.querySelectorAll('.deal').forEach(function(d){ d.style.display=''; });
+    track.scrollLeft=0;
   });
   document.getElementById('compareGo').addEventListener('click',function(){ renderCompare(); compareView.scrollIntoView({behavior:'smooth',block:'nearest'}); });
   document.getElementById('diffOnly').addEventListener('change',renderCompare);
