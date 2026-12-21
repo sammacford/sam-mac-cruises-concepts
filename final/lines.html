@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cruise Lines — Sam Mac Cruises</title>
+<meta name="description" content="Every cruise line we book, from big family ships to small luxury yachts — Ocean, Luxury, River and Specialty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);}
+  h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;color:var(--navy);}
+  .btn{display:inline-block;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px;cursor:pointer;border:0;font-family:inherit;}
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:#e3c37e;}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-2);}
+
+/* HEADER — transparent over hero, solid navy after scroll */
+header.site{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
+header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px}
+header.site.scrolled{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.35)}
+header.site.menu-open{background:var(--navy)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 0 auto}
+.logo svg{width:58px;height:58px;flex:0 0 auto}
+.logo .wm{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:24px;line-height:1.05;color:#fff;white-space:nowrap}
+.logo .wm small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.302em;color:var(--gold);font-weight:800}
+.logo svg.wm{width:auto;height:58px}
+.wm-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.06em;fill:#fff}
+.wm-tag{font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.35em;fill:#D8B56A}
+nav.main{display:flex;gap:22px;margin-left:18px}
+nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
+.menu-btn .hamb+.hamb{margin-top:4px}
+.mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
+
+  .page-hero{background:var(--navy);color:#fff;padding:148px 0 64px;}
+  .page-hero .eyebrow{color:var(--gold);}
+  .page-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-.01em;margin-top:14px;}
+  .page-hero p{margin-top:16px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.85);max-width:640px;}
+
+  main{padding:56px 0 72px;}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .filter-btn{font-family:inherit;font-size:14px;font-weight:800;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;}
+  .filter-btn[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .line-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;}
+  .line-card .cat{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);}
+  .line-card h3{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.2;color:var(--navy);}
+  .line-card p{font-size:15px;color:var(--muted);flex:1;}
+  .line-card .btn{padding:10px 16px;font-size:14px;align-self:flex-start;}
+  .line-note{margin-top:28px;font-size:14.5px;color:var(--muted);max-width:760px;}
+  .call-band{margin-top:56px;background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center;}
+  .call-band h2{color:#fff;font-size:clamp(26px,3.4vw,36px);}
+  .call-band p{color:rgba(255,255,255,.85);margin:12px auto 22px;max-width:560px;}
+  .call-band a.tel{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--gold);}
+
+  /* ============ FOOTER — shared footer ============ */
+  .site-footer{background:var(--navy);color:#fff;padding:56px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{display:flex;align-items:flex-start;gap:12px;}
+  .footer-brand svg{width:44px;height:44px;flex-shrink:0;}
+  .footer-brand .name{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.12em;line-height:1.1;}
+  .footer-brand .tag{font-size:9px;font-weight:800;letter-spacing:.26em;color:var(--gold);margin-top:4px;}
+  .footer-brand p{margin-top:12px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8);}
+  .site-footer h3{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .site-footer .col a{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.88);padding:5px 0;}
+  .site-footer .col a:hover{color:var(--gold);}
+  .footer-call{margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:15px;font-weight:700;}
+  .footer-call a{color:var(--gold);}
+  .footer-note{margin-top:20px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.65);}
+  .footer-note .cred{display:block;margin-bottom:8px;color:rgba(255,255,255,.8);font-weight:700;}
+  /* ============ /FOOTER ============ */
+
+  @media(max-width:900px){
+    nav.main{display:none}
+    .menu-btn{display:block}
+    .hdr-cta .phone{display:none}
+    .logo svg{width:48px;height:48px}
+    .logo .wm{font-size:20px}
+    .logo .wm small{letter-spacing:.157em}
+    .logo svg.wm{height:48px}
+    .logo{gap:6px}
+    header.site .bar{gap:6px;padding:12px 6px}
+    .menu-btn{padding:8px 8px}
+    }
+  @media (max-width:1020px){.line-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
+  @media (max-width:768px){
+    .menu-btn{display:block;margin-left:auto;}
+    .page-hero{padding:118px 0 48px;}
+    main{padding:40px 0 56px;}
+    .line-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+    .site-footer{padding:44px 0 28px;}
+    .call-band{padding:36px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER START -->
+<header class="site" id="siteHeader">
+  <div class="bar">
+    <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
+      <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises — All Cruise Lines · America"><text class="wm-name" x="0" y="24" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text><text class="wm-tag" x="0" y="41" textLength="255" lengthAdjust="spacingAndGlyphs">ALL CRUISE LINES · AMERICA</text></svg>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html" aria-current="page">Cruise Lines</a><a href="faq.html">FAQ</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html" aria-current="page">Cruise Lines</a><a href="faq.html">FAQ</a>
+    <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+  </div>
+</header>
+<!-- HEADER END -->
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Cruise Lines</p>
+    <h1>29 cruise lines. One agency.</h1>
+    <p>Every major cruise line, in one place. Pick a style below, and we match you with a real sailing at a real fare — with your total confirmed in writing before you pay.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="filters" id="filters" role="group" aria-label="Filter cruise lines">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All lines</button>
+      <button type="button" class="filter-btn" data-filter="ocean" aria-pressed="false">Ocean</button>
+      <button type="button" class="filter-btn" data-filter="luxury" aria-pressed="false">Luxury</button>
+      <button type="button" class="filter-btn" data-filter="river" aria-pressed="false">River</button>
+      <button type="button" class="filter-btn" data-filter="specialty" aria-pressed="false">Specialty</button>
+    </div>
+
+    <div class="line-grid" id="lineGrid">
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Carnival Cruise Line</h3><p>Big, fun, family-friendly ships sailing from US ports, including Galveston.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Royal Caribbean</h3><p>Big ships with lots to do, for families and first-time cruisers.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Norwegian Cruise Line</h3><p>Freestyle cruising with flexible dining and lots of choice.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Celebrity Cruises</h3><p>Modern ships with a premium feel and strong food and service.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Princess Cruises</h3><p>Classic cruising with a relaxed pace and good itineraries.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Disney Cruise Line</h3><p>Family cruising built around Disney characters and shows.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>MSC Cruises</h3><p>European-style ships with good value and family deals.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Holland America Line</h3><p>Classic mid-size ships, good for longer sailings and Alaska.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Virgin Voyages</h3><p>Adults-only ships with a modern, casual style.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Costa Cruises</h3><p>Italian-style cruising in the Mediterranean and beyond.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Margaritaville at Sea</h3><p>Short, casual Bahamas getaways from Florida.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>American Cruise Lines</h3><p>Small US river and coastal ships, close to home.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Cunard</h3><p>Classic ocean liners and transatlantic crossings.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Azamara</h3><p>Smaller ships with longer stays in port.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Oceania Cruises</h3><p>Food-focused ships with longer, port-rich itineraries.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Regent Seven Seas Cruises</h3><p>All-inclusive luxury with suites and included excursions.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Seabourn</h3><p>Small, all-inclusive luxury ships with a yacht feel.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Silversea</h3><p>All-inclusive luxury, from classic ships to expedition sailings.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Crystal</h3><p>Classic luxury ships with generous space and service.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Explora Journeys</h3><p>New luxury ships with a relaxed, resort feel.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+
+      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>Viking</h3><p>River cruises through Europe&rsquo;s rivers, with ocean ships too.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>AmaWaterways</h3><p>River cruises with active options like biking and hiking.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>Avalon Waterways</h3><p>River cruises with open-air balconies and local flavor.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Windstar Cruises</h3><p>Small ships and sailing yachts to smaller ports.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>PONANT</h3><p>French expedition ships to remote places, including polar regions.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Paul Gauguin Cruises</h3><p>Small ships sailing French Polynesia year-round.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>SeaDream Yacht Club</h3><p>Small yachts with a casual, open-deck style.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Star Clippers</h3><p>Tall ships that sail under wind power.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Atlas Ocean Voyages</h3><p>Expedition ships to Antarctica and the polar regions.</p><a class="btn btn-navy" href="plan.html">Plan a cruise</a></article>
+    </div>
+
+    <p class="line-note">If you do not see a line here, call (346) 291-1919 and ask — we book across the cruise lines, and we confirm your total in writing before you pay.</p>
+
+    <div class="call-band">
+      <h2>Not sure which line fits?</h2>
+      <p>Tell us the trip and we match the line to you — not the other way around.</p>
+      <a class="tel" href="tel:+13462911919">(346) 291-1919</a>
+      <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html">Plan My Cruise</a></p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><g fill="none" stroke="#D8B56A" stroke-width="3.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><path d="M32 10v44M10 32h44M16.4 16.4l31.2 31.2M47.6 16.4L16.4 47.6"/></g><g stroke="#D8B56A" stroke-width="3.5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12.2 12.2l5.6 5.6M46.2 46.2l5.6 5.6M51.8 12.2l-5.6 5.6M17.8 46.2l-5.6 5.6"/></g><circle cx="32" cy="32" r="5" fill="#D8B56A"/><circle cx="32" cy="32" r="2.4" fill="#071D32"/></svg>
+        <div>
+          <p class="name">SAM MAC CRUISES</p>
+          <p class="tag">ALL CRUISE LINES &middot; AMERICA</p>
+          <p>The sea, beautifully planned.<br>All cruise lines. America.</p>
+        </div>
+      </div>
+      <div class="col">
+        <h3>Plan</h3>
+        <a href="plan.html">Plan My Cruise</a>
+        <a href="deals.html">Deals</a>
+        <a href="sailings.html">Featured Sailings</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="lines.html">Cruise Lines</a>
+      </div>
+      <div class="col">
+        <h3>Help</h3>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="col">
+        <h3>Call us</h3>
+        <a href="tel:+13462911919">Call (346) 291-1919 &middot; 24/7 Automated Desk</a>
+        <p style="font-size:14px;color:rgba(255,255,255,.8);margin-top:8px;">We confirm your total in writing before you pay.</p>
+      </div>
+    </div>
+    <p class="footer-call">Call <a href="tel:+13462911919">(346) 291-1919 &middot; 24/7 Automated Desk</a></p>
+    <p class="footer-note"><span class="cred">Booked through Outside Agents, our host agency.</span>&copy; 2026 Sam Mac Cruises. Fares on this site are per person, double occupancy, taxes and fees included, verified December 20, 2026. Live cabin availability and your exact total are confirmed in writing before you pay.</p>
+  </div>
+</footer>
+<!-- FOOTER END -->
+
+<script>
+(function () {
+  var header = document.getElementById('siteHeader');
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function onScroll() {
+    if (window.scrollY > 40) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    header.classList.toggle('menu-open', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      header.classList.remove('menu-open');
+    });
+  });
+
+  var filterBtns = document.querySelectorAll('#filters .filter-btn');
+  var cards = document.querySelectorAll('#lineGrid .line-card');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function (card) {
+        card.style.display = (f === 'all' || card.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
