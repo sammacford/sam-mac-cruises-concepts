@@ -34,6 +34,7 @@
 /* HEADER — transparent over hero, solid navy after scroll */
 header.site{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
 header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px}
+header.site .hdr-tag{max-width:1180px;margin:0 auto;padding:0 20px 10px;font-size:13px;font-weight:800;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
 header.site.scrolled{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.35)}
 header.site.menu-open{background:var(--navy)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 0 auto}
@@ -222,6 +223,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
+  <div class="hdr-tag">ALL CRUISE LINES &middot; AMERICA</div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
@@ -236,7 +238,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <div class="scrim" aria-hidden="true"></div>
     <p class="clip-caption" id="clipCaption" aria-live="polite">Clip 1 of 12: Dancing under the atrium lights</p>
     <div class="hero-inner">
-      <p class="kicker">ALL CRUISE LINES &middot; AMERICA</p>
       <h1>The sea, beautifully planned.</h1>
       <p class="sub">Real sailings, real prices, and your total confirmed in writing before you pay.</p>
       <div class="hero-cta">
