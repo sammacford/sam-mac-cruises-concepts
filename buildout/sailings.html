@@ -135,12 +135,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
   header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
   header.site .hdr-cta{gap:6px}
-  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+  header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
+  header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
 }
 @media(max-width:400px){
-  header.site .hdr-cta .phone{white-space:normal;text-align:center}
-  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
-  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 
 body:has(#compareBar:not([hidden])){padding-bottom:var(--tray-height,56px)}
@@ -184,7 +183,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
   <div class="wrap">
     <p class="eyebrow">Sailings</p>
     <h1>Featured sailings.</h1>
-    <p>Hand-picked sailings across the Caribbean, the Bahamas, Alaska, the Mediterranean, the Greek Isles, and Canada &amp; New England — every fare checked on the cruise line's own site for its exact date.</p>
+    <p>Date-verified sailings across six core regions — fares checked directly against cruise-line inventory on December 20, 2026.</p>
   </div>
 </section>
 
@@ -201,7 +200,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $955 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="beyond-eastern-mar14">Compare</button>
           </div>
         </div>
@@ -216,7 +215,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $1,683 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="icon-eastern-jan16">Compare</button>
           </div>
         </div>
@@ -231,7 +230,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $1,440 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=icon-western-may1">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=icon-western-may1#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="icon-western-may1">Compare</button>
           </div>
         </div>
@@ -246,7 +245,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $954 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=beyond-southern-sep25">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=beyond-southern-sep25#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="beyond-southern-sep25">Compare</button>
           </div>
         </div>
@@ -261,7 +260,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $899 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=xcel-western-dec12">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=xcel-western-dec12#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="xcel-western-dec12">Compare</button>
           </div>
         </div>
@@ -276,7 +275,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $981 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="edge-alaska-sep10">Compare</button>
           </div>
         </div>
@@ -291,7 +290,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $1,596 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=legend-med-sep19">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=legend-med-sep19#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="legend-med-sep19">Compare</button>
           </div>
         </div>
@@ -306,7 +305,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $1,184 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=odyssey-greek-sep12">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=odyssey-greek-sep12#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="odyssey-greek-sep12">Compare</button>
           </div>
         </div>
@@ -321,7 +320,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $880 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=independence-canada-sep30">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=independence-canada-sep30#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="independence-canada-sep30">Compare</button>
           </div>
         </div>
@@ -336,7 +335,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $849 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=jubilee-western-may23">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=jubilee-western-may23#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="jubilee-western-may23">Compare</button>
           </div>
         </div>
@@ -351,7 +350,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $665 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=seascape-western-jul18">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=seascape-western-jul18#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="seascape-western-jul18">Compare</button>
           </div>
         </div>
@@ -366,7 +365,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $1,164 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=wish-bahamian-feb22">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=wish-bahamian-feb22#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="wish-bahamian-feb22">Compare</button>
           </div>
         </div>
@@ -381,7 +380,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
           <p class="price">From $484 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
-            <a class="btn btn-navy" href="plan.html?sailing=princess-eastern-feb27">Plan this sailing</a>
+            <a class="btn btn-navy" href="plan.html?sailing=princess-eastern-feb27#quote">Plan this sailing</a>
             <button type="button" class="btn btn-outline-dark" data-compare="princess-eastern-feb27">Compare</button>
           </div>
         </div>
@@ -393,7 +392,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
 
     <div class="call-band">
       <h2>See one you like?</h2>
-      <p>Call and we hold it for you — and confirm your complete price in writing before you pay.</p>
+      <p>Call (346) 291-1919 with the sailing and dates — we verify live cabin hold terms and send your complete written total before payment.</p>
       <a class="tel" href="tel:+13462911919">(346) 291-1919</a>
       <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html">Plan My Cruise</a></p>
     </div>

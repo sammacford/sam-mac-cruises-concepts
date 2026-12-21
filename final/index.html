@@ -192,12 +192,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
   header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
   header.site .hdr-cta{gap:6px}
-  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+  header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
+  header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
 }
 @media(max-width:400px){
-  header.site .hdr-cta .phone{white-space:normal;text-align:center}
-  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
-  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 .photoCredits{max-width:1180px;margin:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:10px 24px;color:#435566;font:12px/1.5 Manrope,system-ui,sans-serif}
 .photoCredits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -250,7 +249,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 
   <section class="welcome">
     <div class="wrap">
-      <p class="lede">One agency, every cruise line, and a written total before you pay a dollar.</p>
+      <p class="lede">Every major cruise line. One written total before you pay.</p>
       <p class="body">Tell us where you want to sail and when, and we match you with real sailings at real fares — checked against the cruise lines&rsquo; own sites. No guessing, no surprise charges, no pressure. When you are ready, call and we hold it for you.</p>
       <p class="cred-strip">Booked through Outside Agents, our host agency &middot; $1 billion in 2025 travel sales &middot; Tied for No. 26, <a href="https://www.travelweekly.com/Power-List-2026/Outside-Agents" target="_blank" rel="noopener">Travel Weekly 2026 Power List</a></p>
     </div>
@@ -270,7 +269,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
             <p class="meta">Celebrity Cruises &middot; Eastern Caribbean<br>Departs Fort Lauderdale &middot; Mar 14 – Mar 21, 2027<br>Puerto Plata &middot; St. Thomas &middot; St. Kitts</p>
             <p class="price">From $955 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
-            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14">Plan this sailing</a></div>
+            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14#quote">Plan this sailing</a></div>
           </div>
         </article>
         <article class="card">
@@ -280,7 +279,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
             <p class="meta">Royal Caribbean &middot; Eastern Caribbean<br>Departs Miami &middot; Jan 16 – Jan 23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
             <p class="price">From $1,683 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
-            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16">Plan this sailing</a></div>
+            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16#quote">Plan this sailing</a></div>
           </div>
         </article>
         <article class="card">
@@ -290,7 +289,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
             <p class="meta">Royal Caribbean &middot; Western Caribbean<br>Departs Miami &middot; May 1 – May 8, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
             <p class="price">From $1,440 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
-            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-western-may1">Plan this sailing</a></div>
+            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-western-may1#quote">Plan this sailing</a></div>
           </div>
         </article>
         <article class="card">
@@ -300,7 +299,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
             <p class="meta">Celebrity Cruises &middot; Alaska<br>Departs Seattle &middot; Sep 10 – Sep 17, 2027<br>Dawes Glacier &middot; Juneau &middot; Skagway &middot; Ketchikan</p>
             <p class="price">From $981 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
-            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10">Plan this sailing</a></div>
+            <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10#quote">Plan this sailing</a></div>
           </div>
         </article>
       </div>
@@ -408,7 +407,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <div class="section-head"><div><p class="eyebrow">How Booking Works</p><h2>Simple, and in writing.</h2></div></div>
       <div class="steps">
         <div class="step"><p class="num">STEP 1</p><h3>Tell us the trip</h3><p>Use the planner on the Plan My Cruise page, or call (346) 291-1919.</p></div>
-        <div class="step"><p class="num">STEP 2</p><h3>We match your sailing and send a written quote.</h3><p>Ship, cabin, dates, and your exact total &mdash; in writing.</p></div>
+        <div class="step"><p class="num">STEP 2</p><h3>We verify live inventory and send an itemized written quote within one business day.</h3><p>Ship, cabin, dates, and your exact total &mdash; in writing.</p></div>
         <div class="step"><p class="num">STEP 3</p><h3>You approve the total</h3><p>Nothing is charged until you have the written total and say yes.</p></div>
         <div class="step"><p class="num">STEP 4</p><h3>You sail</h3><p>We stay on call until you are home again.</p></div>
       </div>
@@ -425,7 +424,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <div class="wrap">
       <div class="call-band">
         <h2>Ready to plan your cruise?</h2>
-        <p>Call any time &mdash; our automated desk answers around the clock, and a person follows up on every request that needs one.</p>
+        <p>Call 24/7 for immediate routing, or request a written hold — an advisor confirms availability and total pricing in writing.</p>
         <a class="tel" href="tel:+13462911919">(346) 291-1919</a>
         <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html">Plan My Cruise</a></p>
       </div>

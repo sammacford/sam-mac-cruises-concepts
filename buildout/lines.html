@@ -126,12 +126,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
   header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
   header.site .hdr-cta{gap:6px}
-  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+  header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
+  header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
 }
 @media(max-width:400px){
-  header.site .hdr-cta .phone{white-space:normal;text-align:center}
-  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
-  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 </style>
 </head>
@@ -163,7 +162,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="wrap">
     <p class="eyebrow">Cruise Lines</p>
     <h1>29 cruise lines. One agency.</h1>
-    <p>Every major cruise line, in one place. Pick a style below, and we match you with a real sailing at a real fare — with your total confirmed in writing before you pay.</p>
+    <p>Compare 29 ocean, luxury, river, and specialty lines by travel style — every recommendation includes a written total before payment.</p>
   </div>
 </section>
 
@@ -179,7 +178,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 
     <div class="line-grid" id="lineGrid">
       <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Carnival Cruise Line</h3><p>Big, fun, family-friendly ships sailing from US ports, including Galveston.</p><a class="btn btn-navy" href="plan.html?line=Carnival%20Cruise%20Line">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Royal Caribbean</h3><p>Big ships with lots to do, for families and first-time cruisers.</p><a class="btn btn-navy" href="plan.html?line=Royal%20Caribbean">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Royal Caribbean</h3><p>High-capacity ships with resort amenities, multi-generational cabins, and private-island itineraries.</p><a class="btn btn-navy" href="plan.html?line=Royal%20Caribbean">Plan a cruise</a></article>
       <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Norwegian Cruise Line</h3><p>Freestyle cruising with flexible dining and lots of choice.</p><a class="btn btn-navy" href="plan.html?line=Norwegian%20Cruise%20Line">Plan a cruise</a></article>
       <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Celebrity Cruises</h3><p>Modern ships with a premium feel and strong food and service.</p><a class="btn btn-navy" href="plan.html?line=Celebrity%20Cruises">Plan a cruise</a></article>
       <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Princess Cruises</h3><p>Classic cruising with a relaxed pace and good itineraries.</p><a class="btn btn-navy" href="plan.html?line=Princess%20Cruises">Plan a cruise</a></article>

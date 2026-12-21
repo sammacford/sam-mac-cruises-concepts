@@ -111,12 +111,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
   header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
   header.site .hdr-cta{gap:6px}
-  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+  header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
+  header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
 }
 @media(max-width:400px){
-  header.site .hdr-cta .phone{white-space:normal;text-align:center}
-  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
-  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 </style>
 </head>

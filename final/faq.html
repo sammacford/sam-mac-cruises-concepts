@@ -129,12 +129,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
   header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
   header.site .hdr-cta{gap:6px}
-  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+  header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
+  header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
 }
 @media(max-width:400px){
-  header.site .hdr-cta .phone{white-space:normal;text-align:center}
-  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
-  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 </style>
 </head>
@@ -195,11 +194,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">What if my sailing's price changes after I book?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Your written quote states your complete price, and we confirm it in writing before you pay. If a fare changes after you book, the cruise line's own terms for your sailing apply, and we will tell you what they are for your booking.</p></div>
+          <div class="faq-a"><p>Your written quote states your complete price, and we confirm it in writing before you pay. Once your booking is confirmed under the cruise line's terms, any fare-drop adjustment or repricing eligibility follows that line's published policy, which we document in writing.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false">How do I reach Sam Mac Cruises?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Call (346) 291-1919 — our automated desk answers around the clock, and our team takes care of you from there.</p></div>
+          <div class="faq-a"><p>Call (346) 291-1919 for 24/7 routing; written quotes and cabin holds are finalized by our desk with no agency service fee.</p></div>
         </div>
       </div>
       <div class="call-band">
