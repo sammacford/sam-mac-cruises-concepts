@@ -35,6 +35,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.small{padding:8px 14px;font-size:13px}
 .menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
+.menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
@@ -151,7 +153,7 @@ footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
     </nav>
     <div class="hdr-cta">
       <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
