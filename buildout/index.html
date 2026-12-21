@@ -421,7 +421,7 @@ $('#plannerForm').addEventListener('submit',function(e){
   }
   box.style.display='block';$('#plannerHonest').style.display='block';
 });
-(function(){var m=new URLSearchParams(window.location.search).get('dest');if(m){var d=DESTS.filter(function(x){return x.name.toLowerCase()===m.toLowerCase();})[0];if(d){$('#planText').value='I would like to plan a '+d.name+' cruise.';}})();
+(function(){var m=new URLSearchParams(window.location.search).get('dest');if(m){var d=DESTS.filter(function(x){return x.name.toLowerCase()===m.toLowerCase();})[0];if(d){$('#planText').value='I would like to plan a '+d.name+' cruise.';}}})();
 function renderLines(key){
   $('#linesGrid').innerHTML=LINES[key].map(function(l){return '<div class="line-card"><h3>'+l[0]+'</h3><p>'+l[1]+'</p></div>';}).join('');
   $$('.lines-tabs button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===key?'true':'false');});
