@@ -35,7 +35,7 @@ header.site.menu-open{background:var(--navy)}
 .logo .wm small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.302em;color:var(--gold);font-weight:800}
 .logo svg.wm{width:auto;height:58px}
 .wm-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.06em;fill:#fff}
-.wm-tag{font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.35em;fill:#D8B56A}
+.wm-tag{font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.35em;fill:#fff}
 nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -158,6 +158,9 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 }
 .photoCredits{max-width:1180px;margin:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:10px 24px;color:#435566;font:12px/1.5 Manrope,system-ui,sans-serif}
 .photoCredits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.creditDisclosure{max-width:1180px;margin:auto;font:12px/1.5 Manrope,system-ui,sans-serif;color:#435566}
+.creditDisclosure summary{cursor:pointer;font-weight:700;padding:10px 24px}
+.creditDisclosure .photoCredits{white-space:normal;overflow-wrap:anywhere;padding-top:0}
 </style>
 </head>
 <body>
@@ -445,7 +448,10 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 
 <!-- FOOTER START -->
 
-<div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg">Deensel</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg">Ben Whitney</a> · Public domain &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Cruise_Port_San_Miguel.jpg">Ricraider</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Handelskade_in_Willemstad.jpg">Coolcaesar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Skigo Wedding Stories</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Quintin Soloviev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Boston_Skyline_from_Harbor.jpg">Phillyfan0419</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
+<details class="creditDisclosure">
+  <summary>Photo credits</summary>
+  <div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg">Deensel</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg">Ben Whitney</a> · Public domain &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Cruise_Port_San_Miguel.jpg">Ricraider</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Handelskade_in_Willemstad.jpg">Coolcaesar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Skigo Wedding Stories</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Quintin Soloviev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Boston_Skyline_from_Harbor.jpg">Phillyfan0419</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
+</details>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">

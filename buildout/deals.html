@@ -37,7 +37,7 @@ header.site.menu-open{background:var(--navy)}
 .logo .wm small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.302em;color:var(--gold);font-weight:800}
 .logo svg.wm{width:auto;height:58px}
 .wm-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.06em;fill:#fff}
-.wm-tag{font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.35em;fill:#D8B56A}
+.wm-tag{font-family:Manrope,sans-serif;font-weight:800;font-size:11px;letter-spacing:.35em;fill:#fff}
 nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -153,6 +153,9 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
 @media(max-width:900px){.compare-table{display:none}.compare-cards{display:grid;gap:14px}}
 .photoCredits{max-width:1180px;margin:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:10px 24px;color:#435566;font:12px/1.5 Manrope,system-ui,sans-serif}
 .photoCredits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.creditDisclosure{max-width:1180px;margin:auto;font:12px/1.5 Manrope,system-ui,sans-serif;color:#435566}
+.creditDisclosure summary{cursor:pointer;font-weight:700;padding:10px 24px}
+.creditDisclosure .photoCredits{white-space:normal;overflow-wrap:anywhere;padding-top:0}
 </style>
 </head>
 <body>
@@ -347,16 +350,19 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
 
     <div class="call-band">
       <h2>See one you like?</h2>
-      <p>Call (346) 291-1919 to request a written hold — live availability and your complete total are confirmed before you pay.</p>
+      <p>Start a written quote on Plan My Cruise — or call (346) 291-1919 for live availability before any payment.</p>
       <a class="tel" href="tel:+13462911919">(346) 291-1919</a>
-      <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html">Plan My Cruise</a></p>
+      <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html#quote">Plan My Cruise</a></p>
     </div>
   </div>
 </main>
 
 <!-- FOOTER START -->
 
-<div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Brilliance_of_the_Seas_Boston_2014_05_%28cropped%29.jpg">Ahecht</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Oasis_of_the_Seas_%2815397828812%29.jpg">kees torn</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Celebrity_Reflection_in_Rhodes_port.jpg">Szilas</a> · Public domain &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MS_Independence_of_the_Seas.jpg">Caityrose</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg">Deensel</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Westbay2106.jpg">Westbrowncanada</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MSC_Seascape_cruise_ship_2.jpg">Rene Cortin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Norwegian_Epic_at_Tangier_%2846930282535%29.jpg">Mike McBey</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Disney_Wish_arrives_at_Port_Canaveral.jpg">MissPlaying</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Caribbean_Princess.jpg">pete</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div>
+<details class="creditDisclosure">
+  <summary>Photo credits</summary>
+  <div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Brilliance_of_the_Seas_Boston_2014_05_%28cropped%29.jpg">Ahecht</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Oasis_of_the_Seas_%2815397828812%29.jpg">kees torn</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Celebrity_Reflection_in_Rhodes_port.jpg">Szilas</a> · Public domain &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MS_Independence_of_the_Seas.jpg">Caityrose</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg">Deensel</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Westbay2106.jpg">Westbrowncanada</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MSC_Seascape_cruise_ship_2.jpg">Rene Cortin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Norwegian_Epic_at_Tangier_%2846930282535%29.jpg">Mike McBey</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Disney_Wish_arrives_at_Port_Canaveral.jpg">MissPlaying</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Caribbean_Princess.jpg">pete</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div>
+</details>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
