@@ -20,9 +20,9 @@ header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margi
 header.site.scrolled{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.35)}
 header.site.menu-open{background:var(--navy)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 0 auto}
-.logo svg{width:52px;height:52px;flex:0 0 auto}
-.logo .wm{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:19px;line-height:1.05;color:#fff;white-space:nowrap}
-.logo .wm small{display:block;font-family:Manrope,sans-serif;font-size:9px;letter-spacing:.3em;color:var(--gold);font-weight:800}
+.logo svg{width:58px;height:58px;flex:0 0 auto}
+.logo .wm{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:24px;line-height:1.05;color:#fff;white-space:nowrap}
+.logo .wm small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.302em;color:var(--gold);font-weight:800}
 nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -125,8 +125,11 @@ footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
   nav.main{display:none}
   .menu-btn{display:block}
   .hdr-cta .phone{display:none}
-  .logo svg{width:44px;height:44px}
-  .logo .wm{font-size:16px}
+  .logo svg{width:48px;height:48px}
+  .logo .wm{font-size:20px}
+  .logo .wm small{letter-spacing:.157em}
+  header.site .bar{gap:10px;padding:12px 14px}
+  .menu-btn{padding:8px 10px}
   .hero-inner{padding-top:120px}
 }
 </style>
@@ -144,7 +147,6 @@ footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
     </nav>
     <div class="hdr-cta">
       <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
-      <a class="btn small" href="index.html#planner">Plan My Cruise</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
     </div>
   </div>
