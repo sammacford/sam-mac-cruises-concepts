@@ -55,7 +55,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
 
-  /* ---------- Hero ---------- */
   .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:var(--navy) url('../assets/hero-ship.png') center/cover no-repeat;color:#fff;overflow:hidden;}
   .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;}
   .hero video.active{opacity:1;}
@@ -79,7 +78,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .hero .sub{font-size:17px;}
   }
 
-  /* ---------- Welcome / credentials ---------- */
   .welcome{padding:64px 0 8px;}
   .welcome p.lede{font-family:'Fraunces',Georgia,serif;font-size:clamp(21px,2.6vw,27px);line-height:1.45;color:var(--navy);max-width:820px;}
   .welcome p.body{margin-top:18px;font-size:17px;color:var(--muted);max-width:760px;}
@@ -87,7 +85,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .cred-strip a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;}
   .cred-strip a:hover{color:var(--gold-2);}
 
-  /* ---------- Cards ---------- */
   .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
   .card-grid.three{grid-template-columns:repeat(3,1fr);}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
@@ -107,14 +104,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .dest-card h3{font-size:21px;}
   .dest-card .deal{font-size:14.5px;font-weight:700;color:var(--navy);}
 
-  /* ---------- Life on board ---------- */
   .life-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
   .life-item .photo{height:180px;border-radius:16px;background:var(--navy) center/cover no-repeat;overflow:hidden;}
   .life-item .photo img{width:100%;height:100%;object-fit:cover;display:block;}
   .life-item h3{font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--navy);margin-top:14px;}
   .life-item p{font-size:15px;color:var(--muted);margin-top:4px;}
 
-  /* ---------- How it works ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px;}
   .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;}
   .step .num{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:700;color:var(--gold-2);letter-spacing:.08em;}
@@ -124,7 +119,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .pay-note h3{font-family:'Fraunces',Georgia,serif;font-size:21px;color:var(--navy);margin-bottom:6px;}
   .pay-note p{font-size:15.5px;color:var(--muted);}
 
-  /* ---------- Newsletter + call band ---------- */
   .newsletter{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap;}
   .newsletter h2{font-size:28px;}
   .newsletter p{color:var(--muted);margin-top:6px;}
@@ -137,7 +131,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .call-band p{color:rgba(255,255,255,.85);margin:12px auto 22px;max-width:560px;}
   .call-band a.tel{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--gold);}
 
-  /* ============ FOOTER — shared footer; assembly swaps in Sam's fixed header only ============ */
+  /* ============ FOOTER — shared footer ============ */
   .site-footer{background:var(--navy);color:#fff;padding:56px 0 32px;}
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
   .footer-brand{display:flex;align-items:flex-start;gap:12px;}
@@ -155,17 +149,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   /* ============ /FOOTER ============ */
 
   @media(max-width:900px){
-  nav.main{display:none}
-  .menu-btn{display:block}
-  .hdr-cta .phone{display:none}
-  .logo svg{width:48px;height:48px}
-  .logo .wm{font-size:20px}
-  .logo .wm small{letter-spacing:.157em}
-  .logo svg.wm{height:48px}
-  .logo{gap:6px}
-  header.site .bar{gap:6px;padding:12px 6px}
-  .menu-btn{padding:8px 8px}
-  }
+    nav.main{display:none}
+    .menu-btn{display:block}
+    .hdr-cta .phone{display:none}
+    .logo svg{width:48px;height:48px}
+    .logo .wm{font-size:20px}
+    .logo .wm small{letter-spacing:.157em}
+    .logo svg.wm{height:48px}
+    .logo{gap:6px}
+    header.site .bar{gap:6px;padding:12px 6px}
+    .menu-btn{padding:8px 8px}
+    }
   @media (max-width:1020px){
     .card-grid,.life-grid{grid-template-columns:repeat(2,1fr);}
     .steps{grid-template-columns:repeat(2,1fr);}
@@ -254,7 +248,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           </div>
         </article>
         <article class="card">
-          <div class="photo"><img src="../assets/scene-caribbean.png" alt="Icon of the Seas — Eastern Caribbean" loading="lazy"></div>
+          <div class="photo"><img src="../assets/scene-bahamas.png" alt="Icon of the Seas — Eastern Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Icon of the Seas &middot; 7 nights</h3>
             <p class="meta">Royal Caribbean &middot; Eastern Caribbean<br>Departs Miami &middot; Jan 16&ndash;23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
@@ -264,7 +258,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           </div>
         </article>
         <article class="card">
-          <div class="photo"><img src="../assets/scene-caribbean.png" alt="Icon of the Seas — Western Caribbean" loading="lazy"></div>
+          <div class="photo"><img src="../assets/hero-ship.png" alt="Icon of the Seas — Western Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Icon of the Seas &middot; 7 nights</h3>
             <p class="meta">Royal Caribbean &middot; Western Caribbean<br>Departs Miami &middot; May 1, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
@@ -284,7 +278,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           </div>
         </article>
       </div>
-      <p class="disclaimer">Verified December 20, 2026 fares &mdash; taxes and fees included. Per person, double occupancy, from Royal Caribbean and Celebrity Cruises. Call (346) 291-1919 for live cabin availability and written confirmation.</p>
+      <p class="disclaimer">Verified December 20, 2026 fares &mdash; taxes and fees included. Per person, double occupancy, from Royal Caribbean, Celebrity Cruises and Norwegian Cruise Line. Call (346) 291-1919 for live cabin availability and written confirmation.</p>
     </div>
   </section>
 
@@ -314,7 +308,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           </div>
         </article>
         <article class="card dest-card">
-          <div class="photo"><img src="../assets/scene-caribbean.png" alt="Western Caribbean" loading="lazy"></div>
+          <div class="photo"><img src="../assets/scene-bahamas.png" alt="Western Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Western Caribbean</h3>
             <p class="meta">Cozumel, Roat&aacute;n, and Costa Maya.</p>
@@ -363,7 +357,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="card-body">
             <h3>Hawaii</h3>
             <p class="meta">Four islands, one ship, no flying between them.</p>
-            <p class="deal">Pride of America &middot; 7N &middot; Honolulu &middot; From $1,472</p>
+            <p class="deal">Pride of America &middot; 7N &middot; Honolulu &middot; From $1,472 &middot; Date confirmed in your written quote.</p>
             <a class="plan-link" href="plan.html?dest=Hawaii">Plan a Hawaii cruise &rarr;</a>
           </div>
         </article>
@@ -375,10 +369,10 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Life On Board</p><h2>The days you will remember.</h2></div></div>
       <div class="life-grid">
-        <div class="life-item"><div class="photo"><img src="../assets/scene-bahamas.png" alt="Pool Deck Days" loading="lazy"></div><h3>Pool Deck Days</h3><p>Sun, sea air, and nowhere to be.</p></div>
-        <div class="life-item"><div class="photo"><img src="../assets/hero-ship.png" alt="Balcony Mornings" loading="lazy"></div><h3>Balcony Mornings</h3><p>Coffee with the coastline going by.</p></div>
-        <div class="life-item"><div class="photo"><img src="../assets/scene-caribbean.png" alt="Dinner With Your People" loading="lazy"></div><h3>Dinner With Your People</h3><p>Long tables, good food, no cooking.</p></div>
-        <div class="life-item"><div class="photo"><img src="../assets/scene-northern-lights.png" alt="Sunsets on Deck" loading="lazy"></div><h3>Sunsets on Deck</h3><p>The hour the whole ship slows down.</p></div>
+        <div class="life-item"><div class="photo"><img src="../assets/scene-bahamas.png" alt="Beach Days — beach, palms and a ship at sunset" loading="lazy"></div><h3>Beach Days</h3><p>Sand, palms, and nowhere to be.</p></div>
+        <div class="life-item"><div class="photo"><img src="../assets/hero-ship.png" alt="Sunsets on Deck — the ship at sunset" loading="lazy"></div><h3>Sunsets on Deck</h3><p>The hour the whole ship slows down.</p></div>
+        <div class="life-item"><div class="photo"><img src="../assets/scene-hawaii.png" alt="Coastline Days — green cliffs rising out of blue water" loading="lazy"></div><h3>Coastline Days</h3><p>Green cliffs rising out of blue water.</p></div>
+        <div class="life-item"><div class="photo"><img src="../assets/scene-northern-lights.png" alt="Northern Lights at Sea — the aurora seen from the deck" loading="lazy"></div><h3>Northern Lights at Sea</h3><p>The sky puts on a show after dark.</p></div>
       </div>
     </div>
   </section>
@@ -394,7 +388,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       </div>
       <div class="pay-note">
         <h3>How We Get Paid</h3>
-        <p>Sam Mac Cruises is paid by the cruise lines. The agency charges customers no service fee and no event fee. You pay no extra for our service beyond the written total in your quote.</p>
+        <p>Sam Mac Cruises is paid by the cruise lines. The agency charges customers no service fee. You pay no extra for our service beyond the written total in your quote.</p>
       </div>
     </div>
   </section>

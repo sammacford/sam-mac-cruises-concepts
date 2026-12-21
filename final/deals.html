@@ -50,7 +50,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
 
-  /* ---------- Page hero (same treatment as the legal pages) ---------- */
   .page-hero{background:var(--navy);color:#fff;padding:148px 0 64px;}
   .page-hero .eyebrow{color:var(--gold);}
   .page-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-.01em;margin-top:14px;}
@@ -93,17 +92,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   /* ============ /FOOTER ============ */
 
   @media(max-width:900px){
-  nav.main{display:none}
-  .menu-btn{display:block}
-  .hdr-cta .phone{display:none}
-  .logo svg{width:48px;height:48px}
-  .logo .wm{font-size:20px}
-  .logo .wm small{letter-spacing:.157em}
-  .logo svg.wm{height:48px}
-  .logo{gap:6px}
-  header.site .bar{gap:6px;padding:12px 6px}
-  .menu-btn{padding:8px 8px}
-  }
+    nav.main{display:none}
+    .menu-btn{display:block}
+    .hdr-cta .phone{display:none}
+    .logo svg{width:48px;height:48px}
+    .logo .wm{font-size:20px}
+    .logo .wm small{letter-spacing:.157em}
+    .logo svg.wm{height:48px}
+    .logo{gap:6px}
+    header.site .bar{gap:6px;padding:12px 6px}
+    .menu-btn{padding:8px 8px}
+    }
   @media (max-width:1020px){.deal-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
   @media (max-width:768px){
@@ -127,7 +126,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises — All Cruise Lines · America"><text class="wm-name" x="0" y="24" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text><text class="wm-tag" x="0" y="41" textLength="255" lengthAdjust="spacingAndGlyphs">ALL CRUISE LINES · AMERICA</text></svg>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+      <a href="deals.html" aria-current="page">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
@@ -135,7 +134,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+    <a href="deals.html" aria-current="page">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
 </header>
@@ -169,7 +168,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-bahamas.png" alt="Oasis of the Seas — Perfect Day at CocoCay" loading="lazy"></div>
+        <div class="photo"><img src="../assets/scene-caribbean.png" alt="Oasis of the Seas — Perfect Day at CocoCay" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Oasis of the Seas &middot; 3 nights</h3>
@@ -184,7 +183,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-caribbean.png" alt="Celebrity Reflection — Key West and Bahamas" loading="lazy"></div>
+        <div class="photo"><img src="../assets/scene-bahamas.png" alt="Celebrity Reflection — Key West and Bahamas" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
           <h3>Celebrity Reflection &middot; 3 nights</h3>
@@ -244,13 +243,13 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-caribbean.png" alt="MSC Seascape — Western Caribbean" loading="lazy"></div>
+        <div class="photo"><img src="../assets/scene-bahamas.png" alt="MSC Seascape — Western Caribbean" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">MSC Cruises</p>
           <h3>MSC Seascape &middot; 7 nights</h3>
           <p class="meta">Western Caribbean &middot; Departs Galveston &middot; Jul 18, 2027<br>Costa Maya &middot; Cozumel &middot; Roat&aacute;n</p>
           <p class="price">From $665 per person, double occupancy, including taxes and fees</p>
-          <p class="cabin-note">Interior $395 &middot; Ocean View $575 &middot; Balcony $575 &middot; Suite $1,345 — per person, double occupancy, taxes and fees included.</p>
+          <p class="cabin-note">Season from-fares — Interior $395 &middot; Ocean View $575 &middot; Balcony $575 &middot; Suite $1,345.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=seascape-western-jul18">Plan this sailing</a>
             <a class="btn btn-outline-dark" href="plan.html?compare=seascape-western-jul18">Compare</a>
@@ -263,7 +262,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Norwegian Cruise Line</p>
           <h3>Norwegian Epic &middot; 7 nights</h3>
-          <p class="meta">Caribbean &middot; Departs Port Canaveral<br>Great Stirrup Cay &middot; Jamaica &middot; Grand Cayman &middot; Cozumel</p>
+          <p class="meta">Caribbean &middot; Departs Port Canaveral &middot; June 2027<br>Great Stirrup Cay &middot; Jamaica &middot; Grand Cayman &middot; Cozumel</p>
           <p class="price">From $769 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">

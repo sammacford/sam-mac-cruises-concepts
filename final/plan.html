@@ -94,7 +94,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .compare-bar span{font-weight:700;font-size:14.5px;}
   .compare-bar .btn{padding:9px 18px;font-size:14px;}
   .compare-bar .clear{background:none;border:0;color:rgba(255,255,255,.8);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;}
-  body.compare-bar-open{padding-bottom:72px;}
   .compare-cards{display:none;}
   .call-band{margin-top:8px;background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center;}
   .call-band h2{color:#fff;font-size:clamp(26px,3.4vw,36px);}
@@ -156,7 +155,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises — All Cruise Lines · America"><text class="wm-name" x="0" y="24" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text><text class="wm-tag" x="0" y="41" textLength="255" lengthAdjust="spacingAndGlyphs">ALL CRUISE LINES · AMERICA</text></svg>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+      <a href="deals.html">Deals</a><a href="plan.html" aria-current="page">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
@@ -164,7 +163,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+    <a href="deals.html">Deals</a><a href="plan.html" aria-current="page">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
 </header>
@@ -284,7 +283,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <section class="panel" aria-labelledby="estTitle">
       <p class="eyebrow">Price Estimator</p>
       <h2 id="estTitle">Preview your estimated cabin total before you call.</h2>
-      <p class="sub">Cabin prices come from the fares we have on file, checked on the cruise line&rsquo;s own site. Where we hold a price for the cabin you pick, we use it. Where we do not, we say so — we never multiply one cabin&rsquo;s price into another.</p>
+      <p class="sub">Cabin prices come from the fares we have on file, checked on the cruise line&rsquo;s own site. Where we hold a price for the cabin you pick, we use it. Where we do not, we say so — we never multiply one cabin&rsquo;s price into another. Fares on this site are per person, double occupancy, so a numeric total is shown only for exactly 2 travelers.</p>
       <div class="grid-3">
         <div>
           <label for="estSailing">Sailing</label>
@@ -408,7 +407,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var ALL = [1,2,3,4,5,6,7,8,9,10,11,12];
   /* price = from fare per person, double occupancy, taxes and fees included, verified Dec 20, 2026.
-     cabins = stored per-cabin prices only where verified on the line's own site. */
+     cabins = stored per-cabin prices only where verified on the line's own site for that sailing.
+     MSC Seascape Jul 18: the Jul 18 date fare is $665 (MSC's own booking funnel: 2 guests, Interior,
+     Jul 18–25, 2027, total $1,329.58 including all fees and taxes). Its per-cabin prices for that
+     date were never verified, so only the lead Interior fare is stored; other cabins are unstored.
+     The $395 / $575 / $575 / $1,345 figures are the season grouping's from-fares, not Jul 18 fares. */
   var SAILINGS = [
     {id:'beyond-eastern-mar14',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 14–21, 2027',price:955,cabins:{'Interior':955},ports:'Puerto Plata · St. Thomas · St. Kitts'},
     {id:'icon-eastern-jan16',ship:'Icon of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 16–23, 2027',price:1683,cabins:{'Interior':1683},ports:'St. Maarten · St. Thomas · CocoCay'},
@@ -442,7 +445,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     {id:'freedom-southern-feb25',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Southern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[2],dateLabel:'Feb 25, 2027',price:1140,cabins:{'Interior':1140},ports:'Aruba · Bonaire · Curaçao'},
     {id:'freedom-caribbean-nov4',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[11],dateLabel:'Nov 4, 2027',price:1066,cabins:{'Interior':1066},ports:'CocoCay · St. Thomas · San Juan'},
     {id:'jubilee-western-may23',ship:'Carnival Jubilee',line:'Carnival Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:6,port:'Galveston',months:[5],dateLabel:'May 23–29, 2027',price:849,cabins:{'Interior':849},ports:'Cozumel · Roatán · Costa Maya'},
-    {id:'seascape-western-jul18',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[7],dateLabel:'Jul 18–25, 2027',price:665,cabins:{'Interior':395,'Ocean View':575,'Balcony':575,'Suite':1345},ports:'Costa Maya · Cozumel · Roatán'},
+    {id:'seascape-western-jul18',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[7],dateLabel:'Jul 18–25, 2027',price:665,cabins:{'Interior':665},ports:'Costa Maya · Cozumel · Roatán'},
     {id:'seascape-western-jan17',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[1],dateLabel:'Jan 17–24, 2027',price:279,cabins:{'Interior':279,'Ocean View':360,'Balcony':440,'Suite':1305},ports:'Costa Maya · Cozumel · Roatán'},
     {id:'epic-caribbean',ship:'Norwegian Epic',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'Port Canaveral',months:ALL,dateLabel:'',price:769,cabins:{'Interior':769},ports:'Great Stirrup Cay · Jamaica · Grand Cayman · Cozumel',yearRound:true},
     {id:'gem-caribbean',ship:'Norwegian Gem',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'Tampa',months:ALL,dateLabel:'',price:759,cabins:{'Interior':759},ports:'Cozumel · Roatán · Belize',yearRound:true},
@@ -457,6 +460,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   ];
   function money(n) { return '$' + n.toLocaleString('en-US'); }
   function byId(id) { for (var i = 0; i < SAILINGS.length; i++) { if (SAILINGS[i].id === id) { return SAILINGS[i]; } } return null; }
+  function articleFor(cabin) {
+    if (cabin === 'Interior' || cabin === 'Ocean View') { return 'an'; }
+    return 'a';
+  }
+  /* A numeric total is shown ONLY for exactly 2 travelers — the stored per-person
+     fare's own basis. For 1 traveler or 3 or more, no total is shown at all. */
+  function totalLineFor(count) {
+    if (count === 2) { return null; }
+    if (count === 1) { return 'Fares for 1 traveler are priced differently by the cruise line. Your exact total is confirmed in your written quote.'; }
+    return 'Fares for 3 or more travelers are priced differently by the cruise line. Your exact total is confirmed in your written quote.';
+  }
   function monthLabel(s, month) {
     if (s.yearRound) { return MONTHS[month - 1] + ' 2027'; }
     return s.dateLabel;
@@ -511,10 +525,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       m = t.match(/(\d+)\s+travelers?/);
       if (m) { out.travelers = parseInt(m[1], 10); }
     }
-    if (!out.travelers) {
-      m = t.match(/family of four/);
-      if (m) { out.travelers = 4; }
-    }
     m = t.match(/(\d+)\s*nights?/);
     if (m) { out.nights = parseInt(m[1], 10); }
     if (t.indexOf('suite') !== -1) { out.cabin = 'Suite'; }
@@ -552,10 +562,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       if (parsed.nights) { f.nights = parsed.nights; nightsSel.value = String(parsed.nights); }
       if (parsed.cabin) { f.cabin = parsed.cabin; cabinSel.value = parsed.cabin; }
       if (parsed.budgetTotal !== undefined && parsed.budgetTotal !== null) {
-        var per = f.travelers ? Math.max(1, Math.round(parsed.budgetTotal / f.travelers)) : parsed.budgetTotal;
-        var bucket = budgetOf(f.travelers ? parsed.budgetTotal : parsed.budgetTotal);
-        if (f.travelers) { bucket = budgetOf(parsed.budgetTotal); }
-        f.budget = bucket; budgetSel.value = bucket;
+        f.budget = budgetOf(parsed.budgetTotal); budgetSel.value = f.budget;
       }
     }
     return f;
@@ -587,11 +594,16 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     html += '<h3>' + s.ship + ' · ' + s.nights + ' nights · ' + s.dest + '</h3>';
     html += '<p class="meta">' + s.line + ' · Departs ' + s.port + ' · ' + label + ' · ' + s.ports + (s.yearRound ? ' · From fare for this itinerary — exact date confirmed in your written quote.' : '') + '</p>';
     html += '<p class="price">From ' + money(s.price) + ' per person, double occupancy, including taxes and fees</p>';
-    html += '<p class="est">From ' + money(s.price) + ' per person · ' + money(s.price * travelers) + ' total for ' + travelers + ' traveler' + (travelers === 1 ? '' : 's') + '</p>';
+    var noTotal = totalLineFor(travelers);
+    if (noTotal === null) {
+      html += '<p class="est">From ' + money(s.price) + ' per person · ' + money(s.price * 2) + ' total for 2 travelers</p>';
+      html += '<p class="est">Estimated total — your exact total is confirmed in writing before you pay.</p>';
+    } else {
+      html += '<p class="est">' + noTotal + '</p>';
+    }
     if (cabin !== 'Interior' && !s.cabins[cabin]) {
       html += '<p class="est">' + cabin + ' price: confirmed in your written quote.</p>';
     }
-    html += '<p class="est">Estimated total — your exact total is confirmed in writing before you pay.</p>';
     div.innerHTML = html;
     var actions = document.createElement('div');
     actions.className = 'actions';
@@ -648,6 +660,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     holdLine.hidden = false;
   }
 
+  /* Clear the displayed results the moment any planner input changes — no stale numbers. */
+  function clearPlannerResults() {
+    resultsEl.innerHTML = '';
+    showingEl.hidden = true;
+    holdLine.hidden = true;
+  }
+  sentenceEl.addEventListener('input', clearPlannerResults);
+  [destSel, monthSel, portSel, travSel, nightsSel, cabinSel, budgetSel].forEach(function (sel) {
+    sel.addEventListener('change', clearPlannerResults);
+  });
+
   document.getElementById('findBtn').addEventListener('click', function () { runPlanner(true); });
 
   var chips = document.querySelectorAll('#chips .chip');
@@ -659,9 +682,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       if (p === 'caribbean') { destSel.value = 'Caribbean'; }
       if (p === 'alaska') { destSel.value = 'Alaska'; }
       if (p === 'family4') { travSel.value = '4'; }
-      if (p === 'short') { nightsSel.value = ''; }
-      if (p === 'balcony') { cabinSel.value = 'Balcony'; }
       if (p === 'short') { nightsSel.value = '3'; }
+      if (p === 'balcony') { cabinSel.value = 'Balcony'; }
       runPlanner(false);
     });
   });
@@ -685,16 +707,29 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     estResult.hidden = false;
     if (s.cabins[cabin]) {
       var pp = s.cabins[cabin];
-      estResult.innerHTML = '<p>Estimated total for ' + travelers + ' traveler' + (travelers === 1 ? '' : 's') + ' in a ' + cabin + ' cabin on ' + s.ship + ':</p>' +
-        '<p class="big">' + money(pp * travelers) + ' estimated total</p>' +
-        '<p>' + money(pp) + ' per person, double occupancy, including taxes and fees.</p>' +
-        '<p class="note">Estimated total — your exact total is confirmed in writing before you pay.</p>';
+      var noTotal = totalLineFor(travelers);
+      if (noTotal === null) {
+        estResult.innerHTML = '<p>Estimated total for 2 travelers in ' + articleFor(cabin) + ' ' + cabin + ' cabin on ' + s.ship + ':</p>' +
+          '<p class="big">' + money(pp * 2) + ' estimated total</p>' +
+          '<p>' + money(pp) + ' per person, double occupancy, including taxes and fees.</p>' +
+          '<p class="note">Estimated total — your exact total is confirmed in writing before you pay.</p>';
+      } else {
+        estResult.innerHTML = '<p>' + money(pp) + ' per person in ' + articleFor(cabin) + ' ' + cabin + ' cabin on ' + s.ship + ', double occupancy, including taxes and fees.</p>' +
+          '<p class="note">' + noTotal + '</p>';
+      }
     } else {
       estResult.innerHTML = '<p><strong>' + cabin + ' price: confirmed in your written quote.</strong></p>' +
-        '<p class="note">We hold an Interior from-fare of ' + money(s.price) + ' per person for ' + s.ship + ', but we do not multiply it into a ' + cabin + ' price. Call (346) 291-1919 and we confirm your ' + cabin + ' total in writing before you pay.</p>';
+        '<p class="note">We hold an Interior from-fare of ' + money(s.price) + ' per person for ' + s.ship + ', but we do not multiply it into ' + articleFor(cabin) + ' ' + cabin + ' price. Call (346) 291-1919 and we confirm your ' + cabin + ' total in writing before you pay.</p>';
     }
   }
   document.getElementById('estBtn').addEventListener('click', runEstimator);
+  /* Clear the displayed estimate the moment any estimator input changes. */
+  [estSailing, estCabin, estTrav].forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      estResult.hidden = true;
+      estResult.innerHTML = '';
+    });
+  });
 
   /* ---------- Compare ---------- */
   var compareIds = [];
@@ -705,7 +740,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   var compareEmpty = document.getElementById('compareEmpty');
   function renderCompare() {
     compareBar.hidden = compareIds.length === 0;
-    document.body.classList.toggle('compare-bar-open', compareIds.length > 0);
     compareCount.textContent = compareIds.length + ' sailing' + (compareIds.length === 1 ? '' : 's') + ' selected';
     compareEmpty.style.display = compareIds.length ? 'none' : '';
     compareTable.hidden = compareIds.length === 0;

@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Destinations — Sam Mac Cruises</title>
-<meta name="description" content="Where will the ocean take you? Alaska, the Caribbean, the Greek Isles, the Mediterranean, Canada & New England, Northern Lights and Hawaii — with real priced sailings. Call (346) 291-1919.">
+<meta name="description" content="Nine places we book best — each with a real priced sailing, the best months to go, and the answers travelers actually ask.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071D32;--navy2:#0B2A47;--gold:#D8B56A;--gold2:#C9A24B;--ivory:#FAF8F3;--ink:#12233A;--muted:#5A6B7E;--line:#E4DDCF}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.55}
-h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15}
-a{color:var(--navy)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--gold2)}
-button{font-family:inherit;cursor:pointer}
+  :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);}
+  h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.15;color:var(--navy);}
+  .btn{display:inline-block;font-weight:800;font-size:15px;padding:13px 24px;border-radius:999px;cursor:pointer;border:0;font-family:inherit;}
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:#e3c37e;}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-2);}
+
+/* HEADER — transparent over hero, solid navy after scroll */
 header.site{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
 header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px}
 header.site.scrolled{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.35)}
@@ -29,9 +40,6 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;text-decoration:none;text-align:center}
-.btn.small{padding:8px 14px;font-size:13px}
-.btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
 .menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
@@ -39,55 +47,97 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
-.page-hero{position:relative;min-height:62vh;background:var(--navy) url("../assets/scene-alaska.png") center/cover no-repeat;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.page-hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,16,30,.88) 0%,rgba(4,16,30,.35) 55%,rgba(4,16,30,.25) 100%)}
-.page-hero .inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:150px 20px 64px;width:100%}
-.page-hero h1{font-size:clamp(38px,5.6vw,68px);color:#fff;max-width:640px}
-.page-hero p{font-size:clamp(16px,2vw,20px);color:#F2EFE6;max-width:560px;margin-top:12px}
-main{padding:0 0 40px}
-section.dest{padding:56px 0 8px}
-section.dest h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px}
-.lede{color:var(--muted);max-width:760px;font-size:17px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
-.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.fact b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.deal{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.deal p{font-size:16px}
-.deal .price{font-weight:800;font-size:19px;color:var(--gold)}
-.deal .btn{flex:0 0 auto}
-.disclaimer{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:860px}
-.stamp{font-size:13px;font-weight:800;color:var(--navy);margin-top:8px}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
-summary{font-weight:800;cursor:pointer;font-size:16px}
-details p{margin-top:8px;color:var(--muted)}
-.jump{position:sticky;top:76px;z-index:40;background:var(--ivory);padding:12px 0;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
-.jump a{display:inline-block;margin-right:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;text-decoration:none}
-footer{background:var(--navy);color:#fff;padding:56px 0 90px;margin-top:56px}
-footer .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
-footer a{color:#EDE8DA;text-decoration:none}
-footer h3{color:#fff;margin-bottom:10px}
-footer p,footer li{font-size:14.5px;color:#D8DEE6}
-footer ul{list-style:none}
-footer li{margin:6px 0}
-footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
-.foot-note{border-top:1px solid rgba(255,255,255,.2);margin-top:36px;padding-top:18px;font-size:13px;color:#C6CFD9}
-@media(max-width:900px){
-  nav.main{display:none}
-  .menu-btn{display:block}
-  .hdr-cta .phone{display:none}
-  .logo svg{width:48px;height:48px}
-  .logo .wm{font-size:20px}
-  .logo .wm small{letter-spacing:.157em}
-  .logo svg.wm{height:48px}
-  .logo{gap:6px}
-  header.site .bar{gap:6px;padding:12px 6px}
-  .menu-btn{padding:8px 8px}
-  .jump{top:68px}
-}
+
+  .page-hero{position:relative;background:var(--navy) url('../assets/scene-alaska.png') center/cover no-repeat;color:#fff;padding:148px 0 64px;}
+  .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,15,30,.82) 0%,rgba(4,15,30,.45) 45%,rgba(4,15,30,.25) 100%);}
+  .page-hero .wrap{position:relative;z-index:1;}
+  .page-hero .eyebrow{color:var(--gold);}
+  .page-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-.01em;margin-top:14px;}
+  .page-hero p{margin-top:16px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.9);max-width:640px;}
+  .page-hero .stamp{margin-top:14px;font-weight:800;font-size:15px;color:#fff;}
+
+  .pill-nav{position:sticky;top:0;z-index:50;background:var(--ivory);border-bottom:1px solid var(--line);padding:14px 0;}
+  .pill-nav .wrap{display:flex;gap:10px;flex-wrap:wrap;}
+  .pill{font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;}
+  .pill:hover{border-color:var(--navy);}
+
+  main{padding:56px 0 72px;}
+  .dest{padding:48px 0;border-bottom:1px solid var(--line);}
+  .dest:first-child{padding-top:8px;}
+  .dest .photo{height:260px;border-radius:16px;background:var(--navy) center/cover no-repeat;overflow:hidden;margin-bottom:24px;}
+  .dest .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .dest h2{margin-top:10px;}
+  .dest .intro{font-size:17px;color:var(--muted);margin-top:10px;max-width:760px;}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+  .fact .k{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);}
+  .fact .v{font-size:15.5px;font-weight:700;color:var(--navy);margin-top:6px;}
+  .deal-line{margin-top:24px;font-size:16.5px;font-weight:800;color:var(--navy);}
+  .deal-note{margin-top:6px;font-size:14px;color:var(--muted);}
+  .plan-link{display:inline-block;margin-top:16px;font-weight:800;font-size:15.5px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:2px;}
+  .plan-link:hover{color:var(--gold-2);}
+  .dest-faqs{margin-top:28px;max-width:820px;}
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+  details.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary .mark{font-family:'Manrope',sans-serif;font-size:20px;font-weight:800;color:var(--gold-2);flex-shrink:0;}
+  details.faq[open] summary .mark{transform:rotate(90deg);}
+  details.faq .answer{padding:0 22px 20px;font-size:15.5px;color:var(--muted);}
+  details.faq .answer a{color:var(--navy);font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+  .disclaimer{margin-top:32px;font-size:14px;color:var(--muted);line-height:1.6;max-width:820px;}
+  .call-band{margin-top:56px;background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center;}
+  .call-band h2{color:#fff;font-size:clamp(26px,3.4vw,36px);}
+  .call-band p{color:rgba(255,255,255,.85);margin:12px auto 22px;max-width:560px;}
+  .call-band a.tel{font-family:'Fraunces',Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--gold);}
+
+  /* ============ FOOTER — shared footer ============ */
+  .site-footer{background:var(--navy);color:#fff;padding:56px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .footer-brand{display:flex;align-items:flex-start;gap:12px;}
+  .footer-brand svg{width:44px;height:44px;flex-shrink:0;}
+  .footer-brand .name{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.12em;line-height:1.1;}
+  .footer-brand .tag{font-size:9px;font-weight:800;letter-spacing:.26em;color:var(--gold);margin-top:4px;}
+  .footer-brand p{margin-top:12px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8);}
+  .site-footer h3{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .site-footer .col a{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.88);padding:5px 0;}
+  .site-footer .col a:hover{color:var(--gold);}
+  .footer-call{margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:15px;font-weight:700;}
+  .footer-call a{color:var(--gold);}
+  .footer-note{margin-top:20px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.65);}
+  .footer-note .cred{display:block;margin-bottom:8px;color:rgba(255,255,255,.8);font-weight:700;}
+  /* ============ /FOOTER ============ */
+
+  @media(max-width:900px){
+    nav.main{display:none}
+    .menu-btn{display:block}
+    .hdr-cta .phone{display:none}
+    .logo svg{width:48px;height:48px}
+    .logo .wm{font-size:20px}
+    .logo .wm small{letter-spacing:.157em}
+    .logo svg.wm{height:48px}
+    .logo{gap:6px}
+    header.site .bar{gap:6px;padding:12px 6px}
+    .menu-btn{padding:8px 8px}
+    }
+  @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}.facts{grid-template-columns:1fr;}}
+  @media (max-width:768px){
+    .menu-btn{display:block;margin-left:auto;}
+    .page-hero{padding:118px 0 48px;}
+    .pill-nav{position:static;}
+    main{padding:40px 0 56px;}
+    .dest{padding:36px 0;}
+    .dest .photo{height:190px;}
+    details.faq summary{font-size:17px;padding:16px 18px;}
+    details.faq .answer{padding:0 18px 18px;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+    .site-footer{padding:44px 0 28px;}
+    .call-band{padding:36px 22px;}
+  }
 </style>
 </head>
 <body>
 
+<!-- HEADER START -->
 <header class="site" id="siteHeader">
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
@@ -95,7 +145,7 @@ footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
       <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises — All Cruise Lines · America"><text class="wm-name" x="0" y="24" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text><text class="wm-tag" x="0" y="41" textLength="255" lengthAdjust="spacingAndGlyphs">ALL CRUISE LINES · AMERICA</text></svg>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+      <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html" aria-current="page">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
@@ -103,225 +153,301 @@ footer .tag{color:var(--gold);font-weight:700;margin-top:10px}
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
+    <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html" aria-current="page">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
 </header>
+<!-- HEADER END -->
 
-<div class="page-hero">
-  <div class="scrim" aria-hidden="true"></div>
-  <div class="inner">
-    <p class="eyebrow" style="color:var(--gold)">Destinations</p>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Destinations</p>
     <h1>Where will the ocean take you?</h1>
     <p>Nine places we book best — each with a real priced sailing, the best months to go, and the answers travelers actually ask.</p>
-    <p class="stamp" style="color:#fff">Prices checked December 20, 2026</p>
+    <p class="stamp">Prices checked December 20, 2026</p>
+  </div>
+</section>
+
+<div class="pill-nav">
+  <div class="wrap">
+    <a class="pill" href="#alaska">Alaska</a>
+    <a class="pill" href="#eastern-caribbean">Eastern Caribbean</a>
+    <a class="pill" href="#western-caribbean">Western Caribbean</a>
+    <a class="pill" href="#southern-caribbean">Southern Caribbean</a>
+    <a class="pill" href="#greek-isles">Greek Isles</a>
+    <a class="pill" href="#mediterranean">Mediterranean</a>
+    <a class="pill" href="#canada-new-england">Canada &amp; New England</a>
+    <a class="pill" href="#northern-lights">Northern Lights</a>
+    <a class="pill" href="#hawaii">Hawaii</a>
   </div>
 </div>
-
-<nav class="jump" aria-label="Destinations"><div class="wrap">
-  <a href="#alaska">Alaska</a><a href="#eastern">Eastern Caribbean</a><a href="#western">Western Caribbean</a><a href="#southern">Southern Caribbean</a><a href="#greek">Greek Isles</a><a href="#mediterranean">Mediterranean</a><a href="#canada">Canada &amp; New England</a><a href="#northern">Northern Lights</a><a href="#hawaii">Hawaii</a>
-</div></nav>
 
 <main>
-<div class="wrap">
+  <div class="wrap">
 
-<section class="dest" id="alaska">
-  <p class="eyebrow">Alaska</p>
-  <h2>Glaciers, wildlife, and long summer days.</h2>
-  <p class="lede">Seven nights from Seattle, with glacier viewing, Juneau, Skagway and Ketchikan. Alaska is a short season — May through September — and the best cabins go first.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>May – September</div>
-    <div class="fact"><b>Ports</b>Juneau · Skagway · Ketchikan · Dawes Glacier</div>
-    <div class="fact"><b>Sail from</b>Seattle</div>
+    <section class="dest" id="alaska">
+      <div class="photo"><img src="../assets/scene-alaska.png" alt="Alaska — glacier and cruise ship" loading="lazy"></div>
+      <p class="eyebrow">Alaska</p>
+      <h2>Glaciers, wildlife, and long summer days.</h2>
+      <p class="intro">Seven nights from Seattle, with glacier viewing, Juneau, Skagway and Ketchikan. Alaska is a short season — May through September — and the best cabins go first.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">May – September</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Juneau · Skagway · Ketchikan · Dawes Glacier</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Seattle</p></div>
+      </div>
+      <p class="deal-line">Celebrity Edge · 7 nights · Seattle roundtrip · Sep 10, 2027 · From $981 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Alaska">Plan an Alaska cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Do I need a passport for an Alaska cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes, if your sailing calls in Canada — and most Alaska sailings from Seattle do, including the popular Victoria, British Columbia stop. Bring a valid passport even though the cruise starts and ends in the United States. A passport card is not enough for air travel if you miss the ship, so a passport book is the safe choice.</p></details>
+        <details class="faq"><summary>Do Alaska cruises sell out? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes — the season is only about five months long, and balcony cabins on the most popular July and August departures are often gone months ahead. September sailings, like the Celebrity Edge departure on September 10, 2027, are usually the last good-value dates of the season. If your dates are fixed, book early; if your dates are flexible, ask us to check the whole season.</p></details>
+        <details class="faq"><summary>When is the best time to see glaciers? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">June through August brings the warmest weather and the longest daylight. May and September are cooler and quieter, with lower fares, and glaciers are visible all season.</p></details>
+        <details class="faq"><summary>Will I see wildlife? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Whales, eagles, bears and sea lions are common in Alaska waters and ports, especially on glacier-viewing days. Sightings are never guaranteed, and the best viewing is from the open decks and on shore excursions.</p></details>
+        <details class="faq"><summary>What should I pack? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Layers, a waterproof jacket, and comfortable walking shoes. Even in July, glacier viewing on deck is cold and windy.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="eastern-caribbean">
+      <div class="photo"><img src="../assets/scene-caribbean.png" alt="Eastern Caribbean — beach, palms and a ship" loading="lazy"></div>
+      <p class="eyebrow">Eastern Caribbean</p>
+      <h2>St. Thomas, St. Maarten, and CocoCay.</h2>
+      <p class="intro">The classic first cruise: calm seas, beach days, and a private island stop on most sailings.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">December – April</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">St. Thomas · St. Maarten · Puerto Plata · St. Kitts</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Fort Lauderdale · Miami</p></div>
+      </div>
+      <p class="deal-line">Celebrity Beyond · 7 nights · Fort Lauderdale · Mar 14–21, 2027 · From $955 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Eastern%20Caribbean">Plan an Eastern Caribbean cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>What is Perfect Day at CocoCay? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Royal Caribbean's private island in the Bahamas, with beaches, a water park, and pools. Most Eastern Caribbean sailings from Florida stop there.</p></details>
+        <details class="faq"><summary>Is the Eastern Caribbean good for a first cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. Short flights to Florida, calm water, and a mix of beach days and shopping ports make it the easiest first cruise.</p></details>
+        <details class="faq"><summary>When is hurricane season? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">June through November, with the highest risk in August and September. Sailings still run, but itineraries can change for weather.</p></details>
+        <details class="faq"><summary>Do I need a passport? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">For closed-loop sailings that start and end in the same United States port, a government-issued photo ID and birth certificate are accepted, but a passport is strongly recommended. We confirm the documents for your sailing in your written quote.</p></details>
+        <details class="faq"><summary>How many nights should I choose? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Seven nights is the classic Eastern Caribbean sailing. Three- and four-night sailings cover the Bahamas and CocoCay if you want a shorter trip.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="western-caribbean">
+      <div class="photo"><img src="../assets/scene-bahamas.png" alt="Western Caribbean — beach and ship at sunset" loading="lazy"></div>
+      <p class="eyebrow">Western Caribbean</p>
+      <h2>Cozumel, Roatán, and Costa Maya.</h2>
+      <p class="intro">Snorkeling, Mayan ruins, and beach clubs — the Western Caribbean is the active traveler&rsquo;s Caribbean.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">December – April</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Cozumel · Roatán · Costa Maya · Grand Cayman</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Miami · Fort Lauderdale · Galveston</p></div>
+      </div>
+      <p class="deal-line">Icon of the Seas · 7 nights · Miami · May 1, 2027 · From $1,440 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Western%20Caribbean">Plan a Western Caribbean cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>What is there to do in Cozumel? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Snorkeling and diving on the reefs, beach clubs, and ruins on the mainland. Cozumel is one of the best snorkeling stops in the Caribbean.</p></details>
+        <details class="faq"><summary>Is Roatán safe to visit? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Roatán is a regular cruise port with organized shore excursions and beach resorts. As in any port, stay with your excursion group and follow the ship's guidance.</p></details>
+        <details class="faq"><summary>Can I visit Mayan ruins from Costa Maya? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes — excursions from Costa Maya visit ruins including Chacchoben, about an hour inland.</p></details>
+        <details class="faq"><summary>Is the Western Caribbean good for families? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. Beach days, water parks on the newest ships, and short port days suit children well.</p></details>
+        <details class="faq"><summary>What is the sea like? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Generally calm, with warm water year-round. Winter and spring have the most reliable weather.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="southern-caribbean">
+      <div class="photo"><img src="../assets/scene-caribbean.png" alt="Southern Caribbean — beach, palms and a ship" loading="lazy"></div>
+      <p class="eyebrow">Southern Caribbean</p>
+      <h2>Aruba, Bonaire, and Curaçao.</h2>
+      <p class="intro">The ABC islands sit below the hurricane belt, with Dutch-colonial towns, desert landscapes, and some of the best beaches in the Caribbean.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">November – May</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Aruba · Bonaire · Curaçao</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Miami · Fort Lauderdale</p></div>
+      </div>
+      <p class="deal-line">Celebrity Beyond · 8 nights · Miami · Sep 25, 2027 · From $954 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Southern%20Caribbean">Plan a Southern Caribbean cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Are Aruba, Bonaire and Curaçao outside the hurricane belt? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes, they sit south of the usual hurricane tracks, which makes them a reliable choice in late summer and fall.</p></details>
+        <details class="faq"><summary>How long is a Southern Caribbean cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Usually 8 to 11 nights, because the islands are farther south. Shorter sailings do not reach all three ABC islands.</p></details>
+        <details class="faq"><summary>What is Bonaire known for? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Diving and snorkeling. Bonaire's marine park protects the reefs right off the shore.</p></details>
+        <details class="faq"><summary>What currency do the ABC islands use? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Aruba uses the Aruban florin, and Bonaire and Curaçao use the Caribbean guilder. United States dollars are widely accepted in port.</p></details>
+        <details class="faq"><summary>Is the Southern Caribbean good for a first cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">It is better as a second cruise — the sailings are longer and the sea days are part of the trip.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="greek-isles">
+      <div class="photo"><img src="../assets/hero-ship.png" alt="Greek Isles — cruise ship at sunset" loading="lazy"></div>
+      <p class="eyebrow">Greek Isles</p>
+      <h2>Santorini, Mykonos, and Athens.</h2>
+      <p class="intro">White villages, blue domes, and ancient harbors — the Greek Isles are the most photographed cruise itinerary in the Mediterranean.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">May – October</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Santorini · Mykonos · Athens · Rhodes</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Rome · Athens</p></div>
+      </div>
+      <p class="deal-line">Odyssey of the Seas · 7 nights · Rome roundtrip · Sep 12, 2027 · From $1,184 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Greek%20Isles">Plan a Greek Isles cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Do I need a passport for a Greek Isles cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. A valid passport is required for cruises in Europe, and it should be valid for at least six months after your return.</p></details>
+        <details class="faq"><summary>When is the best time to go? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">May, June, September and October have warm weather and fewer crowds than July and August.</p></details>
+        <details class="faq"><summary>How do I get to Santorini from the ship? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Ships anchor off Santorini and tender passengers ashore, then a cable car or steps climb to the town of Fira. Tendering takes time — plan a full day there.</p></details>
+        <details class="faq"><summary>Can I see Athens in one day? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes — the Acropolis and the Plaka are a standard port-day visit from Piraeus, about 30 minutes from the ship.</p></details>
+        <details class="faq"><summary>Is the Greek Isles cruise good for families? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes, especially for older children. The history, the beaches, and the towns suit families who like to walk and explore.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="mediterranean">
+      <div class="photo"><img src="../assets/hero-ship.png" alt="Mediterranean — cruise ship at sunset" loading="lazy"></div>
+      <p class="eyebrow">Mediterranean</p>
+      <h2>Barcelona, Rome, and the Riviera.</h2>
+      <p class="intro">A new city every morning: the Mediterranean is a week of history, food, and coastline.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">April – October</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Barcelona · Rome · Florence · Naples · Marseille</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Barcelona · Rome</p></div>
+      </div>
+      <p class="deal-line">Legend of the Seas · 7 nights · Barcelona roundtrip · Sep 19, 2027 · From $1,596 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Mediterranean">Plan a Mediterranean cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Do I need a passport for a Mediterranean cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. A valid passport is required, and it should be valid for at least six months after your return.</p></details>
+        <details class="faq"><summary>Which is better: Western or Eastern Mediterranean? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">The Western Mediterranean covers Spain, France and Italy. The Eastern Mediterranean covers Greece, Turkey and the Adriatic. First-timers usually start west.</p></details>
+        <details class="faq"><summary>How much walking is involved? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">A lot. Mediterranean port days mean cobblestones, hills, and historic centers. Comfortable shoes matter more than anything else you pack.</p></details>
+        <details class="faq"><summary>Can I see Rome in one port day? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes — the Colosseum, the Vatican area and the historic center are a full but standard day from Civitavecchia, about 90 minutes from Rome.</p></details>
+        <details class="faq"><summary>When is the Mediterranean least crowded? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">April, May, September and October. July and August are the busiest and the hottest.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="canada-new-england">
+      <div class="photo"><img src="../assets/hero-ship.png" alt="Canada and New England — cruise ship at sunset" loading="lazy"></div>
+      <p class="eyebrow">Canada &amp; New England</p>
+      <h2>Boston, Halifax, and fall color.</h2>
+      <p class="intro">Lighthouses, lobster, and the best fall foliage at sea — a short sailing season, and a very American way to see it.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">September – October</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Boston · Portland · Saint John · Halifax · Sydney</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Cape Liberty · Boston · Baltimore</p></div>
+      </div>
+      <p class="deal-line">Independence of the Seas · 9 nights · Cape Liberty roundtrip · Sep 30, 2027 · From $880 per person, double occupancy, including taxes and fees</p>
+      <a class="plan-link" href="plan.html?dest=Canada%20%26%20New%20England">Plan a Canada &amp; New England cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Do I need a passport for a Canada &amp; New England cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. These sailings call in Canada, so a valid passport is required.</p></details>
+        <details class="faq"><summary>When is peak fall foliage? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Usually late September through mid-October, depending on the year. The September 30, 2027 sailing is timed for peak color.</p></details>
+        <details class="faq"><summary>How cold is it? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Expect 50s and 60s Fahrenheit in September and October, cooler at sea. Pack layers and a jacket.</p></details>
+        <details class="faq"><summary>Is this a good cruise for first-timers? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. Short flights, English-speaking ports, and a relaxed pace make it one of the easiest cruises from the East Coast.</p></details>
+        <details class="faq"><summary>What is there to do in Halifax? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">The waterfront boardwalk, the Citadel, and the Maritime Museum of the Atlantic. Halifax is an easy walking port.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="northern-lights">
+      <div class="photo"><img src="../assets/scene-northern-lights.png" alt="Northern Lights — the aurora seen from the deck" loading="lazy"></div>
+      <p class="eyebrow">Northern Lights</p>
+      <h2>The sky, on fire.</h2>
+      <p class="intro">Norway in winter, under the aurora. Northern Lights sailings are small, seasonal, and weather-dependent.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">October – March</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Tromsø · Alta · Bergen · Ålesund</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Southampton · Bergen</p></div>
+      </div>
+      <p class="deal-line">Northern Lights sailing · Norway · Winter 2027–2028 · Price confirmed in your written quote</p>
+      <p class="deal-note">No Northern Lights fare was verified on a cruise line&rsquo;s own site on December 20, 2026, so no fare is shown here.</p>
+      <a class="plan-link" href="plan.html?dest=Northern%20Lights">Plan a Northern Lights cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Are the Northern Lights guaranteed? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">No. The aurora is a natural phenomenon that depends on solar activity, darkness, and clear skies. Sailings go in the dark winter months to give you the best chance, but no cruise can guarantee a sighting.</p></details>
+        <details class="faq"><summary>When is the best time to see them? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">October through March, when the nights are long and dark. December and January have the longest nights.</p></details>
+        <details class="faq"><summary>How cold is it? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Very cold — often below freezing, with wind on deck. Pack a heavy coat, gloves, a hat, and warm layers.</p></details>
+        <details class="faq"><summary>Do I need a passport? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. A valid passport is required for Norway sailings, valid for at least six months after your return.</p></details>
+        <details class="faq"><summary>What else will I see? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Fjords, snow-covered towns, and Arctic daylight — or the lack of it. The winter Norwegian coast is a destination in its own right.</p></details>
+      </div>
+    </section>
+
+    <section class="dest" id="hawaii">
+      <div class="photo"><img src="../assets/scene-hawaii.png" alt="Hawaii — Na Pali coast" loading="lazy"></div>
+      <p class="eyebrow">Hawaii</p>
+      <h2>Four islands, one ship, no flying between them.</h2>
+      <p class="intro">Norwegian&rsquo;s Pride of America is the US-flagged ship sailing the inter-island route from Honolulu year-round.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">Best months</p><p class="v">Year-round</p></div>
+        <div class="fact"><p class="k">Ports</p><p class="v">Honolulu · Maui · Hilo · Kona · Kauai</p></div>
+        <div class="fact"><p class="k">Sail from</p><p class="v">Honolulu</p></div>
+      </div>
+      <p class="deal-line">Pride of America · 7 nights · Honolulu roundtrip · Norwegian · From $1,472 per person, double occupancy, including taxes and fees · Date confirmed in your written quote.</p>
+      <a class="plan-link" href="plan.html?dest=Hawaii">Plan a Hawaii cruise &rarr;</a>
+      <div class="dest-faqs">
+        <details class="faq"><summary>Which ship sails Hawaii year-round? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Norwegian's Pride of America, the US-flagged ship sailing the inter-island route from Honolulu year-round. Because it is US-flagged, it can sail between Hawaiian islands without a foreign port stop.</p></details>
+        <details class="faq"><summary>Do I need a passport for a Hawaii cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">No. Hawaii is in the United States, so no passport is required for United States citizens. Bring a government-issued photo ID.</p></details>
+        <details class="faq"><summary>Which islands does the ship visit? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Oahu (Honolulu), Maui, the Big Island of Hawaii (Hilo and Kona), and Kauai — four islands in seven nights, with overnight stays in Maui and Kauai on most sailings.</p></details>
+        <details class="faq"><summary>When is the best time to go? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Hawaii is year-round. April, May, September and October have good weather and fewer crowds; winter brings bigger surf on the north shores.</p></details>
+        <details class="faq"><summary>Is a Hawaii cruise good for families? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. Beaches, volcanoes, snorkeling, and luaus suit all ages, and the ship does the island-hopping for you.</p></details>
+      </div>
+    </section>
+
+    <p class="disclaimer">Verified December 20, 2026 fares &mdash; taxes and fees included. Per person, double occupancy, from Royal Caribbean, Celebrity Cruises and Norwegian Cruise Line. Call (346) 291-1919 for live cabin availability and written confirmation.</p>
+
+    <div class="call-band">
+      <h2>Ready to plan your cruise?</h2>
+      <p>Call any time &mdash; our automated desk answers around the clock, and a person follows up on every request that needs one.</p>
+      <a class="tel" href="tel:+13462911919">(346) 291-1919</a>
+      <p style="margin-top:18px;"><a class="btn btn-gold" href="plan.html">Plan My Cruise</a></p>
+    </div>
   </div>
-  <div class="deal"><p><strong>Celebrity Edge · 7 nights · Seattle roundtrip · Sep 10, 2027</strong><br><span class="price">From $981 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Alaska">Plan an Alaska cruise →</a></div>
-  <details><summary>Do I need a passport for an Alaska cruise?</summary><p>Yes, if your sailing calls in Canada — and most Alaska sailings from Seattle do, including the popular Victoria, British Columbia stop. Bring a valid passport even though the cruise starts and ends in the United States. A passport card is not enough for air travel if you miss the ship, so a passport book is the safe choice.</p></details>
-  <details><summary>Do Alaska cruises sell out?</summary><p>Yes — the season is only about five months long, and balcony cabins on the most popular July and August departures are often gone months ahead. September sailings, like the Celebrity Edge departure on September 10, 2027, are usually the last good-value dates of the season. If your dates are fixed, book early; if your dates are flexible, ask us to check the whole season.</p></details>
-  <details><summary>When is the best time to see glaciers?</summary><p>June through August brings the warmest weather and the longest daylight. May and September are cooler and quieter, with lower fares, and glaciers are visible all season.</p></details>
-  <details><summary>Will I see wildlife?</summary><p>Whales, eagles, bears and sea lions are common in Alaska waters and ports, especially on glacier-viewing days. Sightings are never guaranteed, and the best viewing is from the open decks and on shore excursions.</p></details>
-  <details><summary>What should I pack?</summary><p>Layers, a waterproof jacket, and comfortable walking shoes. Even in July, glacier viewing on deck is cold and windy.</p></details>
-</section>
-
-<section class="dest" id="eastern">
-  <p class="eyebrow">Eastern Caribbean</p>
-  <h2>St. Thomas, St. Maarten, and CocoCay.</h2>
-  <p class="lede">The classic first cruise: calm seas, beach days, and a private island stop on most sailings.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>December – April</div>
-    <div class="fact"><b>Ports</b>St. Thomas · St. Maarten · Puerto Plata · St. Kitts</div>
-    <div class="fact"><b>Sail from</b>Fort Lauderdale · Miami</div>
-  </div>
-  <div class="deal"><p><strong>Celebrity Beyond · 7 nights · Fort Lauderdale · Mar 14–21, 2027</strong><br><span class="price">From $955 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Caribbean">Plan an Eastern Caribbean cruise →</a></div>
-  <details><summary>What is Perfect Day at CocoCay?</summary><p>Royal Caribbean's private island in the Bahamas, with beaches, a water park, and pools. Most Eastern Caribbean sailings from Florida stop there.</p></details>
-  <details><summary>Is the Eastern Caribbean good for a first cruise?</summary><p>Yes. Short flights to Florida, calm water, and a mix of beach days and shopping ports make it the easiest first cruise.</p></details>
-  <details><summary>When is hurricane season?</summary><p>June through November, with the highest risk in August and September. Sailings still run, but itineraries can change for weather.</p></details>
-  <details><summary>Do I need a passport?</summary><p>For closed-loop sailings that start and end in the same United States port, a government-issued photo ID and birth certificate are accepted, but a passport is strongly recommended. We confirm the documents for your sailing in your written quote.</p></details>
-  <details><summary>How many nights should I choose?</summary><p>Seven nights is the classic Eastern Caribbean sailing. Three- and four-night sailings cover the Bahamas and CocoCay if you want a shorter trip.</p></details>
-</section>
-
-<section class="dest" id="western">
-  <p class="eyebrow">Western Caribbean</p>
-  <h2>Cozumel, Roatán, and Costa Maya.</h2>
-  <p class="lede">Snorkeling, Mayan ruins, and beach clubs — the Western Caribbean is the active traveler's Caribbean.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>December – April</div>
-    <div class="fact"><b>Ports</b>Cozumel · Roatán · Costa Maya · Grand Cayman</div>
-    <div class="fact"><b>Sail from</b>Miami · Fort Lauderdale · Galveston</div>
-  </div>
-  <div class="deal"><p><strong>Icon of the Seas · 7 nights · Miami · May 1, 2027</strong><br><span class="price">From $1,440 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Caribbean">Plan a Western Caribbean cruise →</a></div>
-  <details><summary>What is there to do in Cozumel?</summary><p>Snorkeling and diving on the reefs, beach clubs, and ruins on the mainland. Cozumel is one of the best snorkeling stops in the Caribbean.</p></details>
-  <details><summary>Is Roatán safe to visit?</summary><p>Roatán is a regular cruise port with organized shore excursions and beach resorts. As in any port, stay with your excursion group and follow the ship's guidance.</p></details>
-  <details><summary>Can I visit Mayan ruins from Costa Maya?</summary><p>Yes — excursions from Costa Maya visit ruins including Chacchoben, about an hour inland.</p></details>
-  <details><summary>Is the Western Caribbean good for families?</summary><p>Yes. Beach days, water parks on the newest ships, and short port days suit children well.</p></details>
-  <details><summary>What is the sea like?</summary><p>Generally calm, with warm water year-round. Winter and spring have the most reliable weather.</p></details>
-</section>
-
-<section class="dest" id="southern">
-  <p class="eyebrow">Southern Caribbean</p>
-  <h2>Aruba, Bonaire, and Curaçao.</h2>
-  <p class="lede">The ABC islands sit below the hurricane belt, with Dutch-colonial towns, desert landscapes, and some of the best diving in the Caribbean.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>November – May</div>
-    <div class="fact"><b>Ports</b>Aruba · Bonaire · Curaçao</div>
-    <div class="fact"><b>Sail from</b>Miami · Fort Lauderdale</div>
-  </div>
-  <div class="deal"><p><strong>Celebrity Beyond · 8 nights · Miami · Sep 25, 2027</strong><br><span class="price">From $954 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Caribbean">Plan a Southern Caribbean cruise →</a></div>
-  <details><summary>Are Aruba, Bonaire and Curaçao outside the hurricane belt?</summary><p>Yes, they sit south of the usual hurricane tracks, which makes them a reliable choice in late summer and fall.</p></details>
-  <details><summary>How long is a Southern Caribbean cruise?</summary><p>Usually 8 to 11 nights, because the islands are farther south. Shorter sailings do not reach all three ABC islands.</p></details>
-  <details><summary>What is Bonaire known for?</summary><p>Diving and snorkeling. Bonaire's marine park protects the reefs right off the shore.</p></details>
-  <details><summary>What currency do the ABC islands use?</summary><p>Aruba uses the Aruban florin, and Bonaire and Curaçao use the Caribbean guilder. United States dollars are widely accepted in port.</p></details>
-  <details><summary>Is the Southern Caribbean good for a first cruise?</summary><p>It is better as a second cruise — the sailings are longer and the sea days are part of the trip.</p></details>
-</section>
-
-<section class="dest" id="greek">
-  <p class="eyebrow">Greek Isles</p>
-  <h2>Santorini, Mykonos, and Athens.</h2>
-  <p class="lede">White villages, blue domes, and ancient harbors — the Greek Isles are the most photographed cruise in Europe.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>May – October</div>
-    <div class="fact"><b>Ports</b>Santorini · Mykonos · Athens · Rhodes</div>
-    <div class="fact"><b>Sail from</b>Rome · Athens</div>
-  </div>
-  <div class="deal"><p><strong>Odyssey of the Seas · 7 nights · Rome roundtrip · Sep 12, 2027</strong><br><span class="price">From $1,184 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Greek%20Isles">Plan a Greek Isles cruise →</a></div>
-  <details><summary>Do I need a passport for a Greek Isles cruise?</summary><p>Yes. A valid passport is required for cruises in Europe, and it should be valid for at least six months after your return.</p></details>
-  <details><summary>When is the best time to go?</summary><p>May, June, September and October have warm weather and fewer crowds than July and August.</p></details>
-  <details><summary>How do I get to Santorini from the ship?</summary><p>Ships anchor off Santorini and tender passengers ashore, then a cable car or steps climb to the town of Fira. Tendering takes time — plan a full day there.</p></details>
-  <details><summary>Can I see Athens in one day?</summary><p>Yes — the Acropolis and the Plaka are a standard port-day visit from Piraeus, about 30 minutes from the ship.</p></details>
-  <details><summary>Is the Greek Isles cruise good for families?</summary><p>Yes, especially for older children. The history, the beaches, and the towns suit families who like to walk and explore.</p></details>
-</section>
-
-<section class="dest" id="mediterranean">
-  <p class="eyebrow">Mediterranean</p>
-  <h2>Barcelona, Rome, and the Riviera.</h2>
-  <p class="lede">A new city every morning: the Mediterranean is a week of history, food, and coastline.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>April – October</div>
-    <div class="fact"><b>Ports</b>Barcelona · Rome · Florence · Naples · Marseille</div>
-    <div class="fact"><b>Sail from</b>Barcelona · Rome</div>
-  </div>
-  <div class="deal"><p><strong>Legend of the Seas · 7 nights · Barcelona roundtrip · Sep 19, 2027</strong><br><span class="price">From $1,596 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Mediterranean">Plan a Mediterranean cruise →</a></div>
-  <details><summary>Do I need a passport for a Mediterranean cruise?</summary><p>Yes. A valid passport is required, and it should be valid for at least six months after your return.</p></details>
-  <details><summary>Which is better: Western or Eastern Mediterranean?</summary><p>The Western Mediterranean covers Spain, France and Italy. The Eastern Mediterranean covers Greece, Turkey and the Adriatic. First-timers usually start west.</p></details>
-  <details><summary>How much walking is involved?</summary><p>A lot. Mediterranean port days mean cobblestones, hills, and historic centers. Comfortable shoes matter more than anything else you pack.</p></details>
-  <details><summary>Can I see Rome in one port day?</summary><p>Yes — the Colosseum, the Vatican area and the historic center are a full but standard day from Civitavecchia, about 90 minutes from Rome.</p></details>
-  <details><summary>When is the Mediterranean least crowded?</summary><p>April, May, September and October. July and August are the busiest and the hottest.</p></details>
-</section>
-
-<section class="dest" id="canada">
-  <p class="eyebrow">Canada &amp; New England</p>
-  <h2>Boston, Halifax, and fall color.</h2>
-  <p class="lede">Lighthouses, lobster, and the best fall foliage at sea — a short sailing season, and a very American one.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>September – October</div>
-    <div class="fact"><b>Ports</b>Boston · Portland · Saint John · Halifax · Sydney</div>
-    <div class="fact"><b>Sail from</b>Cape Liberty · Boston · Baltimore</div>
-  </div>
-  <div class="deal"><p><strong>Independence of the Seas · 9 nights · Cape Liberty roundtrip · Sep 30, 2027</strong><br><span class="price">From $880 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Canada%20%26%20New%20England">Plan a Canada &amp; New England cruise →</a></div>
-  <details><summary>Do I need a passport for a Canada &amp; New England cruise?</summary><p>Yes. These sailings call in Canada, so a valid passport is required.</p></details>
-  <details><summary>When is peak fall foliage?</summary><p>Usually late September through mid-October, depending on the year. The September 30, 2027 sailing is timed for peak color.</p></details>
-  <details><summary>How cold is it?</summary><p>Expect 50s and 60s Fahrenheit in September and October, cooler at sea. Pack layers and a jacket.</p></details>
-  <details><summary>Is this a good cruise for first-timers?</summary><p>Yes. Short flights, English-speaking ports, and a relaxed pace make it one of the easiest cruises from the East Coast.</p></details>
-  <details><summary>What is there to do in Halifax?</summary><p>The waterfront boardwalk, the Citadel, and the Maritime Museum of the Atlantic. Halifax is an easy walking port.</p></details>
-</section>
-
-<section class="dest" id="northern">
-  <p class="eyebrow">Northern Lights</p>
-  <h2>The sky, on fire.</h2>
-  <p class="lede">Norway in winter, under the aurora. Northern Lights sailings are small, seasonal, and weather-dependent — the sky decides.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>October – March</div>
-    <div class="fact"><b>Ports</b>Tromsø · Alta · Bergen · Ålesund</div>
-    <div class="fact"><b>Sail from</b>Southampton · Bergen</div>
-  </div>
-  <div class="deal"><p><strong>Northern Lights sailing · Norway · Winter 2027–2028</strong><br><span class="price">Price confirmed in your written quote</span></p><a class="btn" href="plan.html?dest=Northern%20Lights">Plan a Northern Lights cruise →</a></div>
-  <p class="disclaimer">No Northern Lights fare was verified on a cruise line's own site on December 20, 2026, so no fare is printed here. Call (346) 291-1919 for the sailing and the written quote.</p>
-  <details><summary>Are the Northern Lights guaranteed?</summary><p>No. The aurora is a natural phenomenon that depends on solar activity, darkness, and clear skies. Sailings go in the dark winter months to give you the best chance, but no cruise can guarantee a sighting.</p></details>
-  <details><summary>When is the best time to see them?</summary><p>October through March, when the nights are long and dark. December and January have the longest nights.</p></details>
-  <details><summary>How cold is it?</summary><p>Very cold — often below freezing, with wind on deck. Pack a heavy coat, gloves, a hat, and warm layers.</p></details>
-  <details><summary>Do I need a passport?</summary><p>Yes. A valid passport is required for Norway sailings, valid for at least six months after your return.</p></details>
-  <details><summary>What else will I see?</summary><p>Fjords, snow-covered towns, and Arctic daylight — or the lack of it. The winter Norwegian coast is a destination in its own right.</p></details>
-</section>
-
-<section class="dest" id="hawaii">
-  <p class="eyebrow">Hawaii</p>
-  <h2>Four islands, one ship, no flying between them.</h2>
-  <p class="lede">Norwegian's Pride of America is the US-flagged ship sailing the inter-island route from Honolulu year-round — Oahu, Maui, Hawaii and Kauai in seven nights.</p>
-  <div class="facts">
-    <div class="fact"><b>Best months</b>Year-round</div>
-    <div class="fact"><b>Ports</b>Honolulu · Maui · Hilo · Kona · Kauai</div>
-    <div class="fact"><b>Sail from</b>Honolulu</div>
-  </div>
-  <div class="deal"><p><strong>Pride of America · 7 nights · Honolulu roundtrip · Norwegian</strong><br><span class="price">From $1,472 per person, double occupancy, including taxes and fees</span></p><a class="btn" href="plan.html?dest=Hawaii">Plan a Hawaii cruise →</a></div>
-  <details><summary>Which ship sails Hawaii year-round?</summary><p>Norwegian's Pride of America, the US-flagged ship sailing the inter-island route from Honolulu year-round. Because it is US-flagged, it can sail between Hawaiian islands without a foreign port stop.</p></details>
-  <details><summary>Do I need a passport for a Hawaii cruise?</summary><p>No. Hawaii is in the United States, so no passport is required for United States citizens. Bring a government-issued photo ID.</p></details>
-  <details><summary>Which islands does the ship visit?</summary><p>Oahu (Honolulu), Maui, the Big Island of Hawaii (Hilo and Kona), and Kauai — four islands in seven nights, with overnight stays in Maui and Kauai on most sailings.</p></details>
-  <details><summary>When is the best time to go?</summary><p>Hawaii is year-round. April, May, September and October have good weather and fewer crowds; winter brings bigger surf on the north shores.</p></details>
-  <details><summary>Is a Hawaii cruise good for families?</summary><p>Yes. Beaches, volcanoes, snorkeling, and luaus suit all ages, and the ship does the island-hopping for you.</p></details>
-</section>
-
-<p class="disclaimer">Verified December 20, 2026 fares — taxes and fees included. Per person, double occupancy, from Royal Caribbean, Celebrity Cruises and Norwegian. Call (346) 291-1919 for live cabin availability and written confirmation.</p>
-
-</div>
 </main>
 
-<footer>
+<!-- FOOTER START -->
+<footer class="site-footer">
   <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a class="logo" href="index.html" style="margin-bottom:6px"><svg viewBox="0 0 64 64" style="width:44px;height:44px" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg><span class="wm">SAM MAC CRUISES</span></a>
-        <p class="tag">The sea, beautifully planned.</p>
-        <p>All cruise lines. America.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><g fill="none" stroke="#D8B56A" stroke-width="3.5"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><path d="M32 10v44M10 32h44M16.4 16.4l31.2 31.2M47.6 16.4L16.4 47.6"/></g><g stroke="#D8B56A" stroke-width="3.5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12.2 12.2l5.6 5.6M46.2 46.2l5.6 5.6M51.8 12.2l-5.6 5.6M17.8 46.2l-5.6 5.6"/></g><circle cx="32" cy="32" r="5" fill="#D8B56A"/><circle cx="32" cy="32" r="2.4" fill="#071D32"/></svg>
+        <div>
+          <p class="name">SAM MAC CRUISES</p>
+          <p class="tag">ALL CRUISE LINES &middot; AMERICA</p>
+          <p>The sea, beautifully planned.<br>All cruise lines. America.</p>
+        </div>
       </div>
-      <div><h3>Plan</h3><ul><li><a href="plan.html">Plan My Cruise</a></li><li><a href="deals.html">Deals</a></li><li><a href="sailings.html">Featured sailings</a></li><li><a href="destinations.html">Destinations</a></li></ul></div>
-      <div><h3>Help</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
-      <div><h3>Call us</h3><p><a href="tel:+13462911919" style="font-weight:800;color:#fff">Call (346) 291-1919 · 24/7 Automated Desk</a></p><p style="margin-top:8px">We confirm your total in writing before you pay.</p></div>
+      <div class="col">
+        <h3>Plan</h3>
+        <a href="plan.html">Plan My Cruise</a>
+        <a href="deals.html">Deals</a>
+        <a href="sailings.html">Featured Sailings</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="lines.html">Cruise Lines</a>
+      </div>
+      <div class="col">
+        <h3>Help</h3>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="col">
+        <h3>Call us</h3>
+        <a href="tel:+13462911919">Call (346) 291-1919 &middot; 24/7 Automated Desk</a>
+        <p style="font-size:14px;color:rgba(255,255,255,.8);margin-top:8px;">We confirm your total in writing before you pay.</p>
+      </div>
     </div>
-    <p class="foot-note">Fares on this page are priced from Royal Caribbean, Celebrity Cruises and Norwegian. Fares are per person, double occupancy, taxes and fees included, verified December 20, 2026. Live cabin availability and your exact total are confirmed in writing before you pay. © 2026 Sam Mac Cruises.</p>
+    <p class="footer-call">Call <a href="tel:+13462911919">(346) 291-1919 &middot; 24/7 Automated Desk</a></p>
+    <p class="footer-note"><span class="cred">Booked through Outside Agents, our host agency.</span>&copy; 2026 Sam Mac Cruises. Fares on this site are per person, double occupancy, taxes and fees included, verified December 20, 2026. Live cabin availability and your exact total are confirmed in writing before you pay.</p>
   </div>
 </footer>
+<!-- FOOTER END -->
 
 <script>
-(function(){
-"use strict";
-var header=document.getElementById("siteHeader");
-var menuBtn=document.getElementById("menuBtn");
-var mobileMenu=document.getElementById("mobileMenu");
-function onScroll(){if(window.scrollY>window.innerHeight*0.4){header.classList.add("scrolled");}else{header.classList.remove("scrolled");}}
-window.addEventListener("scroll",onScroll,{passive:true});
-onScroll();
-menuBtn.addEventListener("click",function(){
-  var open=mobileMenu.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded",open?"true":"false");
-  header.classList.toggle("menu-open",open);
-});
-mobileMenu.addEventListener("click",function(e){
-  if(e.target.tagName==="A"){
-    mobileMenu.classList.remove("open");
-    header.classList.remove("menu-open");
-    menuBtn.setAttribute("aria-expanded","false");
+(function () {
+  var header = document.getElementById('siteHeader');
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function onScroll() {
+    if (window.scrollY > 40) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
   }
-});
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    header.classList.toggle('menu-open', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      header.classList.remove('menu-open');
+    });
+  });
 })();
 </script>
+
 </body>
 </html>
