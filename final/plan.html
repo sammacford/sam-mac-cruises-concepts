@@ -94,6 +94,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .compare-bar span{font-weight:700;font-size:14.5px;}
   .compare-bar .btn{padding:9px 18px;font-size:14px;}
   .compare-bar .clear{background:none;border:0;color:rgba(255,255,255,.8);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;}
+  body.compare-bar-open{padding-bottom:72px;}
   .compare-cards{display:none;}
   .call-band{margin-top:8px;background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center;}
   .call-band h2{color:#fff;font-size:clamp(26px,3.4vw,36px);}
@@ -704,6 +705,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   var compareEmpty = document.getElementById('compareEmpty');
   function renderCompare() {
     compareBar.hidden = compareIds.length === 0;
+    document.body.classList.toggle('compare-bar-open', compareIds.length > 0);
     compareCount.textContent = compareIds.length + ' sailing' + (compareIds.length === 1 ? '' : 's') + ' selected';
     compareEmpty.style.display = compareIds.length ? 'none' : '';
     compareTable.hidden = compareIds.length === 0;
