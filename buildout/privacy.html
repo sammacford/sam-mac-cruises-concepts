@@ -99,6 +99,25 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 #compareTitle,#results h2{scroll-margin-top:105px}
 @media(max-width:460px){#compareBar{gap:8px;padding:0 6px}#compareBar span,#compareBar .btn{font-size:12px}#compareBar .btn{padding:9px}}
 @media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
+
+@media(max-width:900px){
+  header.site .hdr-cta .phone{display:inline;line-height:1.3}
+  .hdr-cta .deskHours{display:none}
+  header.site .logo{min-width:0;flex:0 1 auto}
+  header.site .logo svg.wm{min-width:0;flex-shrink:1;width:278px;max-width:calc(100vw - 280px)}
+  header.site .hdr-cta{flex:none}
+}
+@media(max-width:550px){
+  header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
+  header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
+  header.site .hdr-cta{gap:6px}
+  header.site .hdr-cta .phone{font-size:clamp(11px,3vw,13px)}
+}
+@media(max-width:400px){
+  header.site .hdr-cta .phone{white-space:normal;text-align:center}
+  header.site .hdr-cta .deskFull{display:block;white-space:nowrap}
+  header.site .logo svg.wm{max-width:calc(100vw - 176px)}
+}
 </style>
 </head>
 <body>
@@ -112,7 +131,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919 · 24/7 Automated Desk</span></a>
+      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
@@ -184,7 +203,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <p style="font-size:14px;color:rgba(255,255,255,.8);margin-top:8px;">We confirm your total in writing before you pay.</p>
       </div>
     </div>
-    <p class="footer-call">Call <a href="tel:+13462911919">(346) 291-1919 &middot; 24/7 Automated Desk</a></p>
     <p class="footer-note"><span class="cred">Booked through Outside Agents, our host agency.</span>&copy; 2026 Sam Mac Cruises. Fares on this site are per person, double occupancy, taxes and fees included, verified December 20, 2026. Live cabin availability and your exact total are confirmed in writing before you pay.</p>
   </div>
 </footer>
