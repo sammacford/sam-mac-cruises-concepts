@@ -114,6 +114,15 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .site-footer{padding:44px 0 28px;}
     .call-band{padding:36px 22px;}
   }
+  .compare-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;height:56px;max-height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;box-shadow:0 -4px 20px rgba(4,15,30,.3);}
+  .compare-bar span{font-weight:700;font-size:14.5px;}
+  .compare-bar .btn{padding:9px 18px;font-size:14px;}
+  .compare-bar .clear{background:none;border:0;color:rgba(255,255,255,.8);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;}
+body:has(#compareBar:not([hidden])){padding-bottom:64px}@media(min-width:1000px) and (max-width:1100px){.hdr-cta .deskFull{display:none}}
+#compareBar[hidden]{display:none}
+#compareTitle,#results h2{scroll-margin-top:105px}
+@media(max-width:460px){#compareBar{gap:8px;padding:0 6px}#compareBar span,#compareBar .btn{font-size:12px}#compareBar .btn{padding:9px}}
+@media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -129,7 +138,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html" aria-current="page">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919 · 24/7 Automated Desk</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
@@ -144,7 +153,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="wrap">
     <p class="eyebrow">Sailings</p>
     <h1>Featured sailings.</h1>
-    <p>Hand-picked sailings across the Caribbean, Alaska, the Mediterranean, the Greek Isles, and Canada &amp; New England — every fare checked on the cruise line&rsquo;s own site.</p>
+    <p>Hand-picked sailings across the Caribbean, the Bahamas, Alaska, the Mediterranean, the Greek Isles, and Canada &amp; New England — every fare checked on the cruise line's own site for its exact date.</p>
   </div>
 </section>
 
@@ -157,12 +166,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
           <h3>Celebrity Beyond &middot; 7 nights</h3>
-          <p class="meta">Eastern Caribbean &middot; Departs Fort Lauderdale &middot; Mar 14&ndash;21, 2027<br>Puerto Plata &middot; St. Thomas &middot; St. Kitts</p>
+          <p class="meta">Eastern Caribbean &middot; Departs Fort Lauderdale &middot; Mar 14 – Mar 21, 2027<br>Puerto Plata &middot; St. Thomas &middot; St. Kitts</p>
           <p class="price">From $955 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=beyond-eastern-mar14">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="beyond-eastern-mar14">Compare</button>
           </div>
         </div>
       </article>
@@ -172,12 +181,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Icon of the Seas &middot; 7 nights</h3>
-          <p class="meta">Eastern Caribbean &middot; Departs Miami &middot; Jan 16&ndash;23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
+          <p class="meta">Eastern Caribbean &middot; Departs Miami &middot; Jan 16 – Jan 23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
           <p class="price">From $1,683 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=icon-eastern-jan16">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="icon-eastern-jan16">Compare</button>
           </div>
         </div>
       </article>
@@ -187,42 +196,42 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Icon of the Seas &middot; 7 nights</h3>
-          <p class="meta">Western Caribbean &middot; Departs Miami &middot; May 1, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
+          <p class="meta">Western Caribbean &middot; Departs Miami &middot; May 1 – May 8, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
           <p class="price">From $1,440 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=icon-western-may1">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=icon-western-may1">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="icon-western-may1">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-caribbean.png" alt="Celebrity Beyond — Southern Caribbean" loading="lazy"></div>
+        <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay, St. John" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
           <h3>Celebrity Beyond &middot; 8 nights</h3>
-          <p class="meta">Southern Caribbean &middot; Departs Miami &middot; Sep 25, 2027<br>Aruba &middot; Bonaire &middot; Cura&ccedil;ao</p>
+          <p class="meta">Southern Caribbean &middot; Departs Miami &middot; Sep 25 – Oct 3, 2027<br>Aruba &middot; Bonaire &middot; Cura&ccedil;ao</p>
           <p class="price">From $954 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=beyond-southern-sep25">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=beyond-southern-sep25">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="beyond-southern-sep25">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-bahamas.png" alt="Celebrity Xcel — Western Caribbean" loading="lazy"></div>
+        <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay, St. John" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
           <h3>Celebrity Xcel &middot; 7 nights</h3>
-          <p class="meta">Western Caribbean &middot; Departs Fort Lauderdale &middot; Dec 12, 2027<br>Bimini &middot; Costa Maya &middot; Cozumel &middot; Grand Cayman</p>
+          <p class="meta">Western Caribbean &middot; Departs Fort Lauderdale &middot; Dec 12 – Dec 19, 2027<br>Bimini &middot; Costa Maya &middot; Cozumel &middot; Grand Cayman</p>
           <p class="price">From $899 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=xcel-western-dec12">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=xcel-western-dec12">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="xcel-western-dec12">Compare</button>
           </div>
         </div>
       </article>
@@ -232,72 +241,72 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
           <h3>Celebrity Edge &middot; 7 nights</h3>
-          <p class="meta">Alaska — Dawes Glacier &middot; Departs Seattle &middot; Sep 10, 2027<br>Dawes Glacier &middot; Juneau &middot; Skagway &middot; Ketchikan</p>
+          <p class="meta">Alaska — Dawes Glacier &middot; Departs Seattle &middot; Sep 10 – Sep 17, 2027<br>Dawes Glacier &middot; Juneau &middot; Skagway &middot; Ketchikan</p>
           <p class="price">From $981 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=edge-alaska-sep10">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="edge-alaska-sep10">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/hero-ship.png" alt="Legend of the Seas — Western Mediterranean" loading="lazy"></div>
+        <div class="photo"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Legend of the Seas &middot; 7 nights</h3>
-          <p class="meta">Western Mediterranean &middot; Departs Barcelona &middot; Sep 19, 2027<br>Marseille &middot; Florence &middot; Rome &middot; Naples</p>
+          <p class="meta">Western Mediterranean &middot; Departs Barcelona &middot; Sep 19 – Sep 26, 2027<br>Marseille &middot; Florence &middot; Rome &middot; Naples</p>
           <p class="price">From $1,596 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=legend-med-sep19">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=legend-med-sep19">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="legend-med-sep19">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/hero-ship.png" alt="Odyssey of the Seas — Greek Isles" loading="lazy"></div>
+        <div class="photo"><img src="../assets/santorini.jpg" alt="Oia, Santorini" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Odyssey of the Seas &middot; 7 nights</h3>
-          <p class="meta">Greek Isles &middot; Departs Rome &middot; Sep 12, 2027<br>Santorini &middot; Mykonos &middot; Athens &middot; Naples</p>
+          <p class="meta">Greek Isles &middot; Departs Rome &middot; Sep 12 – Sep 19, 2027<br>Santorini &middot; Mykonos &middot; Athens &middot; Naples</p>
           <p class="price">From $1,184 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=odyssey-greek-sep12">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=odyssey-greek-sep12">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="odyssey-greek-sep12">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/hero-ship.png" alt="Independence of the Seas — Canada and New England" loading="lazy"></div>
+        <div class="photo"><img src="../assets/vermont.jpg" alt="Fall foliage at Missisquoi, Vermont" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
           <h3>Independence of the Seas &middot; 9 nights</h3>
-          <p class="meta">Canada &amp; New England &middot; Departs Cape Liberty &middot; Sep 30, 2027<br>Boston &middot; Portland &middot; Saint John &middot; Halifax &middot; Sydney</p>
+          <p class="meta">Canada &amp; New England &middot; Departs Cape Liberty &middot; Sep 30 – Oct 9, 2027<br>Boston &middot; Portland &middot; Saint John &middot; Halifax &middot; Sydney</p>
           <p class="price">From $880 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=independence-canada-sep30">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=independence-canada-sep30">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="independence-canada-sep30">Compare</button>
           </div>
         </div>
       </article>
 
       <article class="card">
-        <div class="photo"><img src="../assets/scene-caribbean.png" alt="Carnival Jubilee — Western Caribbean" loading="lazy"></div>
+        <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay, St. John" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Carnival Cruise Line</p>
           <h3>Carnival Jubilee &middot; 6 nights</h3>
-          <p class="meta">Western Caribbean &middot; Departs Galveston &middot; May 23&ndash;29, 2027<br>Cozumel &middot; Roat&aacute;n &middot; Costa Maya</p>
+          <p class="meta">Western Caribbean &middot; Departs Galveston &middot; May 23 – May 29, 2027<br>Cozumel &middot; Roat&aacute;n &middot; Costa Maya</p>
           <p class="price">From $849 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=jubilee-western-may23">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=jubilee-western-may23">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="jubilee-western-may23">Compare</button>
           </div>
         </div>
       </article>
@@ -307,12 +316,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">MSC Cruises</p>
           <h3>MSC Seascape &middot; 7 nights</h3>
-          <p class="meta">Western Caribbean &middot; Departs Galveston &middot; Jul 18&ndash;25, 2027<br>Costa Maya &middot; Cozumel &middot; Roat&aacute;n</p>
+          <p class="meta">Western Caribbean &middot; Departs Galveston &middot; Jul 18 – Jul 25, 2027<br>Costa Maya &middot; Cozumel &middot; Roat&aacute;n</p>
           <p class="price">From $665 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=seascape-western-jul18">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=seascape-western-jul18">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="seascape-western-jul18">Compare</button>
           </div>
         </div>
       </article>
@@ -322,12 +331,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Disney Cruise Line</p>
           <h3>Disney Wish &middot; 4 nights</h3>
-          <p class="meta">Bahamian &middot; Departs Port Canaveral &middot; Feb 22&ndash;26, 2027<br>Nassau &middot; Disney Castaway Cay</p>
+          <p class="meta">Bahamian &middot; Departs Port Canaveral &middot; Feb 22 – Feb 26, 2027<br>Nassau &middot; Disney Castaway Cay</p>
           <p class="price">From $1,164 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=wish-bahamian-feb22">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=wish-bahamian-feb22">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="wish-bahamian-feb22">Compare</button>
           </div>
         </div>
       </article>
@@ -337,12 +346,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="card-body">
           <p class="line-tag">Princess Cruises</p>
           <h3>Caribbean Princess &middot; 6 nights</h3>
-          <p class="meta">Eastern Caribbean &middot; Departs Fort Lauderdale &middot; Feb 27, 2027<br>Turks &amp; Caicos &middot; Celebration Key &middot; Princess Cays</p>
+          <p class="meta">Eastern Caribbean &middot; Feb 27 – Mar 5, 2027<br>Departure port and stops confirmed in your written quote.</p>
           <p class="price">From $484 per person, double occupancy, including taxes and fees</p>
           <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
           <div class="card-actions">
             <a class="btn btn-navy" href="plan.html?sailing=princess-eastern-feb27">Plan this sailing</a>
-            <a class="btn btn-outline-dark" href="plan.html?compare=princess-eastern-feb27">Compare</a>
+            <button type="button" class="btn btn-outline-dark" data-compare="princess-eastern-feb27">Compare</button>
           </div>
         </div>
       </article>
@@ -361,6 +370,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 </main>
 
 <!-- FOOTER START -->
+<details style="padding:12px 5%;font-size:14px;background:#fff;color:#071D32"><summary style="cursor:pointer">Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Santorini</a> by Skigo Wedding Stories · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Portofino</a> by Quintin Soloviev · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Fall_foliage_at_Missisquoi_National_Wildlife_Refuge_%289965485026%29.jpg">Vermont</a> by U.S. Fish and Wildlife Service, Northeast Region · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a><br><a href="https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg">Trunk Bay</a> by Ben Whitney · Public domain</details>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -423,5 +433,40 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 })();
 </script>
 
-</body>
+<div class="compare-bar" id="compareBar" hidden>
+  <span id="compareCount">0 sailings selected</span>
+  <button type="button" class="btn btn-gold" id="compareViewBtn">Compare now</button>
+  <button type="button" class="clear" id="compareClearBtn">Clear</button>
+</div><script>
+(function(){
+  const validIds=["beyond-eastern-mar14", "icon-eastern-jan16", "icon-western-may1", "beyond-southern-sep25", "xcel-western-dec12", "edge-alaska-sep10", "edge-alaska-season", "voyager-alaska-jul23", "legend-med-sep19", "legend-med-jun27", "odyssey-greek-sep12", "infinity-greek-aug8", "independence-canada-sep30", "brilliance-bahamas-mar12", "oasis-perfectday-jan8", "allure-bahamas-jan14", "utopia-bahamas-may14", "utopia-bahamas-year", "wonder-bahamas-year", "wonder-bahamas-apr19", "freedom-eastern-4n-year", "freedom-eastern-feb11", "independence-eastern-jan10", "independence-eastern-jan24", "reflection-keywest-aug13", "reflection-keywest-mar29", "beyond-caribbean-oct3", "freedom-spain-jun26", "freedom-southern-dec2", "freedom-southern-feb25", "freedom-caribbean-nov4", "jubilee-western-may23", "seascape-western-jul18", "seascape-western-jan17", "epic-caribbean", "gem-caribbean", "jewel-caribbean", "getaway-bahamas", "dawn-bahamas", "wish-bahamian-feb22", "princess-eastern-feb27", "pride-hawaii"];
+  const key='samMac.compare.v2';
+  function readIds(){
+    try {return [...new Set(JSON.parse(localStorage.getItem(key)||'[]'))].filter(id=>validIds.includes(id)).slice(-3)} catch(e){return []}
+  }
+  function saveIds(){try{localStorage.setItem(key,JSON.stringify(compareIds))}catch(e){}}
+  var compareIds=readIds();
+  function sync(){compareIds=readIds();renderCompare()}
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('storage',sync);
+
+  const bar=document.getElementById('compareBar');
+  function renderCompare(){
+    bar.hidden=!compareIds.length;
+    document.getElementById('compareCount').textContent=compareIds.length+' sailing'+(compareIds.length===1?'':'s')+' selected';
+    document.querySelectorAll('[data-compare]').forEach(b=>{
+      let selected=compareIds.includes(b.dataset.compare);
+      b.textContent=selected?'Selected':'Compare';b.setAttribute('aria-pressed',String(selected));
+    });
+  }
+  document.querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>{
+    let id=b.dataset.compare;
+    compareIds=compareIds.includes(id)?compareIds.filter(x=>x!==id):compareIds.concat(id).slice(-3);
+    saveIds();renderCompare();
+  });
+  document.getElementById('compareClearBtn').onclick=()=>{compareIds=[];saveIds();renderCompare()};
+  document.getElementById('compareViewBtn').onclick=()=>location.href='plan.html?compare=view';
+  renderCompare();
+})();
+</script></body>
 </html>

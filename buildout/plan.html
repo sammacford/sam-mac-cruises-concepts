@@ -143,6 +143,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .site-footer{padding:44px 0 28px;}
     .call-band{padding:36px 22px;}
   }
+@media(min-width:1000px) and (max-width:1100px){.hdr-cta .deskFull{display:none}}
+#compareBar[hidden]{display:none}
+#compareTitle,#results h2{scroll-margin-top:105px}
+@media(max-width:460px){#compareBar{gap:8px;padding:0 6px}#compareBar span,#compareBar .btn{font-size:12px}#compareBar .btn{padding:9px}}
+@media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -158,7 +163,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <a href="deals.html">Deals</a><a href="plan.html" aria-current="page">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919 · 24/7 Automated Desk</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
@@ -173,7 +178,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="wrap">
     <p class="eyebrow">Plan My Cruise</p>
     <h1>Tell us the trip. We match real sailings.</h1>
-    <p>Describe your cruise in your own words, or use the dropdowns. Every result is a real sailing at a real fare, checked December 20, 2026.</p>
+    <p>Results match stored sailings checked December 20, 2026; live availability is confirmed in writing.</p>
   </div>
 </section>
 
@@ -183,17 +188,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <section class="panel" aria-labelledby="plannerTitle">
       <p class="eyebrow">Planner</p>
       <h2 id="plannerTitle">Find your sailing</h2>
-      <p class="sub">Type a sentence like &ldquo;I&rsquo;m looking for a Caribbean cruise in June with my family of four, about $3000 total.&rdquo; The planner reads the whole sentence and sets the dropdowns for you. When your words and the dropdowns disagree, your words win.</p>
+      <p class="sub">Type a sentence like &ldquo;I&rsquo;m looking for a Caribbean cruise in June with my family of four, about $3000 total.&rdquo; Your sentence sets the dropdowns. After that, any dropdown you change is the one we use.</p>
 
       <label for="sentence">Describe your cruise in your own words</label>
       <textarea id="sentence" placeholder="I'm looking for a Caribbean cruise in June with my family of four, about $3000 total."></textarea>
 
       <div class="grid-3">
         <div>
-          <label for="destSel">Destination</label>
+          <label for="lineSel">Cruise line</label><select id="lineSel"><option value="">All lines</option></select></div><div><label for="destSel">Destination</label>
           <select id="destSel">
             <option value="">Any destination</option>
-            <option value="Caribbean">Caribbean</option>
+            <option>Caribbean</option><option>Eastern Caribbean</option><option>Western Caribbean</option><option>Southern Caribbean</option><option>Northern Lights</option>
             <option value="Alaska">Alaska</option>
             <option value="Mediterranean">Mediterranean</option>
             <option value="Greek Isles">Greek Isles</option>
@@ -219,7 +224,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
             <option>Miami</option><option>Fort Lauderdale</option><option>Port Canaveral</option>
             <option>Galveston</option><option>Seattle</option><option>Tampa</option><option>New Orleans</option>
             <option>Barcelona</option><option>Rome</option><option>Athens</option><option>Cape Liberty</option>
-            <option>Honolulu</option><option>Southampton</option>
+            <option>Honolulu</option><option>Southampton</option><option>Jacksonville</option>
           </select>
         </div>
       </div>
@@ -275,7 +280,9 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <button type="button" class="btn btn-navy find-btn" id="findBtn">Find my sailings</button>
 
       <p class="showing" id="showing" hidden></p>
+      <p id="budgetNote" hidden>Budget isn't applied for this number of travelers. Fares for 3 or more are priced differently by the cruise line. Your exact total is confirmed in your written quote.</p>
       <div id="results" aria-live="polite"></div>
+      <p class="hold-line" id="seasonNote" hidden>We also hold season from-fares for some ships without a set date. Call <a href="tel:+13462911919">(346) 291-1919</a> and we match one to your month in writing.</p>
       <p class="hold-line" id="holdLine" hidden>To hold one of these sailings, call <a href="tel:+13462911919">(346) 291-1919</a>. We confirm your total in writing before you pay.</p>
       <p class="hold-line" style="color:var(--muted);font-size:14.5px;">Call (346) 291-1919 &middot; 24/7 Automated Desk. We confirm your total in writing before you pay.</p>
     </section>
@@ -283,7 +290,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     <section class="panel" aria-labelledby="estTitle">
       <p class="eyebrow">Price Estimator</p>
       <h2 id="estTitle">Preview your estimated cabin total before you call.</h2>
-      <p class="sub">Cabin prices come from the fares we have on file, checked on the cruise line&rsquo;s own site. Where we hold a price for the cabin you pick, we use it. Where we do not, we say so — we never multiply one cabin&rsquo;s price into another. Fares on this site are per person, double occupancy, so a numeric total is shown only for exactly 2 travelers.</p>
+      <p class="sub">Cabin prices come from the fares we have on file, checked on the cruise line&rsquo;s own site. Where we hold a price for the cabin you pick, we use it. Where we do not, we say so — we never multiply one cabin&rsquo;s price into another. Fares on this site are per person, double occupancy, so a numeric total is shown only for exactly 2 travelers. Unlisted cabin fares are left unpriced and confirmed in your written quote.</p>
       <div class="grid-3">
         <div>
           <label for="estSailing">Sailing</label>
@@ -409,53 +416,51 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   /* price = from fare per person, double occupancy, taxes and fees included, verified Dec 20, 2026.
      cabins = stored per-cabin prices only where verified on the line's own site for that sailing.
      MSC Seascape Jul 18: the Jul 18 date fare is $665 (MSC's own booking funnel: 2 guests, Interior,
-     Jul 18–25, 2027, total $1,329.58 including all fees and taxes). Its per-cabin prices for that
+     Jul 18 – Jul 25, 2027, total $1,329.58 including all fees and taxes). Its per-cabin prices for that
      date were never verified, so only the lead Interior fare is stored; other cabins are unstored.
      The $395 / $575 / $575 / $1,345 figures are the season grouping's from-fares, not Jul 18 fares. */
   var SAILINGS = [
-    {id:'beyond-eastern-mar14',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 14–21, 2027',price:955,cabins:{'Interior':955},ports:'Puerto Plata · St. Thomas · St. Kitts'},
-    {id:'icon-eastern-jan16',ship:'Icon of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 16–23, 2027',price:1683,cabins:{'Interior':1683},ports:'St. Maarten · St. Thomas · CocoCay'},
-    {id:'icon-western-may1',ship:'Icon of the Seas',line:'Royal Caribbean',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[5],dateLabel:'May 1, 2027',price:1440,cabins:{'Interior':1440},ports:'Costa Maya · Roatán · Cozumel · CocoCay'},
-    {id:'beyond-southern-sep25',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Southern Caribbean',region:'Caribbean',nights:8,port:'Miami',months:[9],dateLabel:'Sep 25, 2027',price:954,cabins:{'Interior':954},ports:'Aruba · Bonaire · Curaçao'},
-    {id:'xcel-western-dec12',ship:'Celebrity Xcel',line:'Celebrity Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Fort Lauderdale',months:[12],dateLabel:'Dec 12, 2027',price:899,cabins:{'Interior':899},ports:'Bimini · Costa Maya · Cozumel · Grand Cayman'},
-    {id:'edge-alaska-sep10',ship:'Celebrity Edge',line:'Celebrity Cruises',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[9],dateLabel:'Sep 10, 2027',price:981,cabins:{'Interior':981},ports:'Dawes Glacier · Juneau · Skagway · Ketchikan'},
-    {id:'edge-alaska-season',ship:'Celebrity Edge',line:'Celebrity Cruises',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[5,6,7,8],dateLabel:'May – August 2027',price:981,cabins:{'Interior':981},ports:'Dawes Glacier · Juneau · Skagway · Ketchikan',yearRound:true},
-    {id:'voyager-alaska-jul23',ship:'Voyager of the Seas',line:'Royal Caribbean',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[7],dateLabel:'Jul 23, 2027',price:882,cabins:{'Interior':882},ports:'Inside Passage · Juneau · Skagway'},
-    {id:'legend-med-sep19',ship:'Legend of the Seas',line:'Royal Caribbean',dest:'Mediterranean',region:'Mediterranean',nights:7,port:'Barcelona',months:[9],dateLabel:'Sep 19, 2027',price:1596,cabins:{'Interior':1596},ports:'Marseille · Florence · Rome · Naples'},
-    {id:'legend-med-jun27',ship:'Legend of the Seas',line:'Royal Caribbean',dest:'Mediterranean',region:'Mediterranean',nights:7,port:'Barcelona',months:[6],dateLabel:'Jun 27, 2027',price:1803,cabins:{'Interior':1803},ports:'Marseille · Florence · Rome · Naples'},
-    {id:'odyssey-greek-sep12',ship:'Odyssey of the Seas',line:'Royal Caribbean',dest:'Greek Isles',region:'Greek Isles',nights:7,port:'Rome',months:[9],dateLabel:'Sep 12, 2027',price:1184,cabins:{'Interior':1184},ports:'Santorini · Mykonos · Athens · Naples'},
-    {id:'infinity-greek-aug8',ship:'Celebrity Infinity',line:'Celebrity Cruises',dest:'Greek Isles',region:'Greek Isles',nights:7,port:'Athens',months:[8],dateLabel:'Aug 8, 2027',price:798,cabins:{'Interior':798},ports:'Santorini · Mykonos · Rhodes'},
-    {id:'independence-canada-sep30',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Canada & New England',region:'Canada & New England',nights:9,port:'Cape Liberty',months:[9],dateLabel:'Sep 30, 2027',price:880,cabins:{'Interior':880},ports:'Boston · Portland · Saint John · Halifax · Sydney'},
-    {id:'brilliance-bahamas-mar12',ship:'Brilliance of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:3,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 12, 2027',price:240,cabins:{'Interior':240},ports:'Nassau · CocoCay'},
-    {id:'oasis-perfectday-jan8',ship:'Oasis of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:3,port:'Fort Lauderdale',months:[1],dateLabel:'Jan 8, 2027',price:369,cabins:{'Interior':369},ports:'CocoCay · Nassau'},
-    {id:'allure-bahamas-jan14',ship:'Allure of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:4,port:'Miami',months:[1],dateLabel:'Jan 14, 2027',price:471,cabins:{'Interior':471},ports:'CocoCay · Nassau'},
-    {id:'utopia-bahamas-may14',ship:'Utopia of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:3,port:'Port Canaveral',months:[5],dateLabel:'May 14, 2027',price:511,cabins:{'Interior':511},ports:'CocoCay · Nassau'},
-    {id:'utopia-bahamas-year',ship:'Utopia of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:3,port:'Port Canaveral',months:ALL,dateLabel:'',price:511,cabins:{'Interior':511},ports:'CocoCay · Nassau',yearRound:true},
-    {id:'wonder-bahamas-year',ship:'Wonder of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:3,port:'Fort Lauderdale',months:ALL,dateLabel:'',price:443,cabins:{'Interior':443},ports:'CocoCay · Nassau',yearRound:true},
-    {id:'wonder-bahamas-apr19',ship:'Wonder of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Caribbean',nights:4,port:'Fort Lauderdale',months:[4],dateLabel:'Apr 19, 2027',price:493,cabins:{'Interior':493},ports:'CocoCay · Nassau'},
+    {id:'beyond-eastern-mar14',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 14 – Mar 21, 2027',price:955,cabins:{'Interior':955},ports:'Puerto Plata · St. Thomas · St. Kitts'},
+    {id:'icon-eastern-jan16',ship:'Icon of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 16 – Jan 23, 2027',price:1683,cabins:{'Interior':1683},ports:'St. Maarten · St. Thomas · CocoCay'},
+    {id:'icon-western-may1',ship:'Icon of the Seas',line:'Royal Caribbean',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[5],dateLabel:'May 1 – May 8, 2027',price:1440,cabins:{'Interior':1440},ports:'Costa Maya · Roatán · Cozumel · CocoCay'},
+    {id:'beyond-southern-sep25',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Southern Caribbean',region:'Caribbean',nights:8,port:'Miami',months:[9],dateLabel:'Sep 25 – Oct 3, 2027',price:954,cabins:{'Interior':954},ports:'Aruba · Bonaire · Curaçao'},
+    {id:'xcel-western-dec12',ship:'Celebrity Xcel',line:'Celebrity Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Fort Lauderdale',months:[12],dateLabel:'Dec 12 – Dec 19, 2027',price:899,cabins:{'Interior':899},ports:'Bimini · Costa Maya · Cozumel · Grand Cayman'},
+    {id:'edge-alaska-sep10',ship:'Celebrity Edge',line:'Celebrity Cruises',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[9],dateLabel:'Sep 10 – Sep 17, 2027',price:981,cabins:{'Interior':981},ports:'Dawes Glacier · Juneau · Skagway · Ketchikan'},
+    {id:'edge-alaska-season',ship:'Celebrity Edge',line:'Celebrity Cruises',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[5,6,7,8],dateLabel:'',price:981,cabins:{'Interior':981},ports:'Dawes Glacier · Juneau · Skagway · Ketchikan',yearRound:true},
+    {id:'voyager-alaska-jul23',ship:'Voyager of the Seas',line:'Royal Caribbean',dest:'Alaska',region:'Alaska',nights:7,port:'Seattle',months:[7],dateLabel:'Jul 23 – Jul 30, 2027',price:882,cabins:{'Interior':882},ports:'Inside Passage · Juneau · Skagway'},
+    {id:'legend-med-sep19',ship:'Legend of the Seas',line:'Royal Caribbean',dest:'Mediterranean',region:'Mediterranean',nights:7,port:'Barcelona',months:[9],dateLabel:'Sep 19 – Sep 26, 2027',price:1596,cabins:{'Interior':1596},ports:'Marseille · Florence · Rome · Naples'},
+    {id:'legend-med-jun27',ship:'Legend of the Seas',line:'Royal Caribbean',dest:'Mediterranean',region:'Mediterranean',nights:7,port:'Barcelona',months:[6],dateLabel:'Jun 27 – Jul 4, 2027',price:1803,cabins:{'Interior':1803},ports:'Marseille · Florence · Rome · Naples'},
+    {id:'odyssey-greek-sep12',ship:'Odyssey of the Seas',line:'Royal Caribbean',dest:'Greek Isles',region:'Greek Isles',nights:7,port:'Rome',months:[9],dateLabel:'Sep 12 – Sep 19, 2027',price:1184,cabins:{'Interior':1184},ports:'Santorini · Mykonos · Athens · Naples'},
+    {id:'infinity-greek-aug8',ship:'Celebrity Infinity',line:'Celebrity Cruises',dest:'Greek Isles',region:'Greek Isles',nights:7,port:'Athens',months:[8],dateLabel:'Aug 8 – Aug 15, 2027',price:798,cabins:{'Interior':798},ports:'Santorini · Mykonos · Rhodes'},
+    {id:'independence-canada-sep30',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Canada & New England',region:'Canada & New England',nights:9,port:'Cape Liberty',months:[9],dateLabel:'Sep 30 – Oct 9, 2027',price:880,cabins:{'Interior':880},ports:'Boston · Portland · Saint John · Halifax · Sydney'},
+    {id:'brilliance-bahamas-mar12',ship:'Brilliance of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:3,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 12 – Mar 15, 2027',price:240,cabins:{'Interior':240},ports:'Nassau · CocoCay'},
+    {id:'oasis-perfectday-jan8',ship:'Oasis of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:3,port:'Fort Lauderdale',months:[1],dateLabel:'Jan 8 – Jan 11, 2027',price:369,cabins:{'Interior':369},ports:'CocoCay · Nassau'},
+    {id:'allure-bahamas-jan14',ship:'Allure of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:4,port:'Miami',months:[1],dateLabel:'Jan 14 – Jan 18, 2027',price:471,cabins:{'Interior':471},ports:'CocoCay · Nassau'},
+    {id:'utopia-bahamas-may14',ship:'Utopia of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:3,port:'Port Canaveral',months:[5],dateLabel:'May 14 – May 17, 2027',price:511,cabins:{'Interior':511},ports:'CocoCay · Nassau'},
+    {id:'utopia-bahamas-year',ship:'Utopia of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:3,port:'Port Canaveral',months:ALL,dateLabel:'',price:511,cabins:{'Interior':511},ports:'CocoCay · Nassau',yearRound:true},
+    {id:'wonder-bahamas-year',ship:'Wonder of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:3,port:'Fort Lauderdale',months:ALL,dateLabel:'',price:443,cabins:{'Interior':443},ports:'CocoCay · Nassau',yearRound:true},
+    {id:'wonder-bahamas-apr19',ship:'Wonder of the Seas',line:'Royal Caribbean',dest:'Bahamas',region:'Bahamas',nights:4,port:'Fort Lauderdale',months:[4],dateLabel:'Apr 19 – Apr 23, 2027',price:493,cabins:{'Interior':493},ports:'CocoCay · Nassau'},
     {id:'freedom-eastern-4n-year',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:4,port:'Miami',months:ALL,dateLabel:'',price:329,cabins:{'Interior':329},ports:'CocoCay · Nassau',yearRound:true},
-    {id:'freedom-eastern-feb11',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:4,port:'Miami',months:[2],dateLabel:'Feb 11, 2027',price:329,cabins:{'Interior':329},ports:'CocoCay · Nassau'},
-    {id:'independence-eastern-jan10',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 10, 2027',price:499,cabins:{'Interior':499},ports:'CocoCay · Nassau · San Juan'},
-    {id:'independence-eastern-jan24',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 24, 2027',price:790,cabins:{'Interior':790},ports:'CocoCay · Nassau · San Juan'},
-    {id:'reflection-keywest-aug13',ship:'Celebrity Reflection',line:'Celebrity Cruises',dest:'Bahamas',region:'Caribbean',nights:3,port:'Fort Lauderdale',months:[8],dateLabel:'Aug 13, 2027',price:325,cabins:{'Interior':325},ports:'Key West · Nassau'},
-    {id:'reflection-keywest-mar29',ship:'Celebrity Reflection',line:'Celebrity Cruises',dest:'Bahamas',region:'Caribbean',nights:4,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 29, 2027',price:402,cabins:{'Interior':402},ports:'Key West · Nassau'},
-    {id:'beyond-caribbean-oct3',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:6,port:'Miami',months:[10],dateLabel:'Oct 3, 2027',price:700,cabins:{'Interior':700},ports:'Grand Turk · Puerto Plata · CocoCay'},
-    {id:'freedom-spain-jun26',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Spain & Portugal',region:'Mediterranean',nights:8,port:'Southampton',months:[6],dateLabel:'Jun 26, 2027',price:1112,cabins:{'Interior':1112},ports:'Lisbon · Vigo · La Coruña'},
-    {id:'freedom-southern-dec2',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Southern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[12],dateLabel:'Dec 2, 2027',price:971,cabins:{'Interior':971},ports:'Aruba · Bonaire · Curaçao'},
-    {id:'freedom-southern-feb25',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Southern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[2],dateLabel:'Feb 25, 2027',price:1140,cabins:{'Interior':1140},ports:'Aruba · Bonaire · Curaçao'},
-    {id:'freedom-caribbean-nov4',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[11],dateLabel:'Nov 4, 2027',price:1066,cabins:{'Interior':1066},ports:'CocoCay · St. Thomas · San Juan'},
-    {id:'jubilee-western-may23',ship:'Carnival Jubilee',line:'Carnival Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:6,port:'Galveston',months:[5],dateLabel:'May 23–29, 2027',price:849,cabins:{'Interior':849},ports:'Cozumel · Roatán · Costa Maya'},
-    {id:'seascape-western-jul18',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[7],dateLabel:'Jul 18–25, 2027',price:665,cabins:{'Interior':665},ports:'Costa Maya · Cozumel · Roatán'},
-    {id:'seascape-western-jan17',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[1],dateLabel:'Jan 17–24, 2027',price:279,cabins:{'Interior':279,'Ocean View':360,'Balcony':440,'Suite':1305},ports:'Costa Maya · Cozumel · Roatán'},
-    {id:'epic-caribbean',ship:'Norwegian Epic',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'Port Canaveral',months:ALL,dateLabel:'',price:769,cabins:{'Interior':769},ports:'Great Stirrup Cay · Jamaica · Grand Cayman · Cozumel',yearRound:true},
-    {id:'gem-caribbean',ship:'Norwegian Gem',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'Tampa',months:ALL,dateLabel:'',price:759,cabins:{'Interior':759},ports:'Cozumel · Roatán · Belize',yearRound:true},
-    {id:'breakaway-mar21',ship:'Norwegian Breakaway',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'New Orleans',months:[3],dateLabel:'Mar 21, 2027',price:449,cabins:{'Interior':449},ports:'Cozumel · Roatán · Belize'},
-    {id:'breakaway-feb28',ship:'Norwegian Breakaway',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:7,port:'New Orleans',months:[2],dateLabel:'Feb 28, 2027',price:739,cabins:{'Interior':739,'Ocean View':959,'Balcony':1079},ports:'Cozumel · Roatán · Belize'},
-    {id:'jewel-caribbean',ship:'Norwegian Jewel',line:'Norwegian Cruise Line',dest:'Caribbean',region:'Caribbean',nights:4,port:'Miami',months:ALL,dateLabel:'',price:159,cabins:{'Interior':159},ports:'Cozumel',yearRound:true},
-    {id:'getaway-bahamas',ship:'Norwegian Getaway',line:'Norwegian Cruise Line',dest:'Bahamas',region:'Caribbean',nights:2,port:'Miami',months:ALL,dateLabel:'',price:209,cabins:{'Interior':209},ports:'Great Stirrup Cay',yearRound:true},
-    {id:'dawn-bahamas',ship:'Norwegian Dawn',line:'Norwegian Cruise Line',dest:'Bahamas',region:'Caribbean',nights:5,port:'Jacksonville',months:ALL,dateLabel:'',price:309,cabins:{'Interior':309},ports:'Nassau · Great Stirrup Cay',yearRound:true},
-    {id:'wish-bahamian-feb22',ship:'Disney Wish',line:'Disney Cruise Line',dest:'Bahamas',region:'Caribbean',nights:4,port:'Port Canaveral',months:[2],dateLabel:'Feb 22–26, 2027',price:1164,cabins:{'Interior':1164,'Ocean View':1236,'Balcony':1396,'Suite':3432},ports:'Nassau · Disney Castaway Cay'},
-    {id:'princess-eastern-feb27',ship:'Caribbean Princess',line:'Princess Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:6,port:'Fort Lauderdale',months:[2],dateLabel:'Feb 27, 2027',price:484,cabins:{'Interior':484},ports:'Turks & Caicos · Celebration Key · Princess Cays'},
+    {id:'freedom-eastern-feb11',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:4,port:'Miami',months:[2],dateLabel:'Feb 11 – Feb 15, 2027',price:329,cabins:{'Interior':329},ports:'CocoCay · Nassau'},
+    {id:'independence-eastern-jan10',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 10 – Jan 17, 2027',price:499,cabins:{'Interior':499},ports:'CocoCay · Nassau · San Juan'},
+    {id:'independence-eastern-jan24',ship:'Independence of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:7,port:'Miami',months:[1],dateLabel:'Jan 24 – Jan 31, 2027',price:790,cabins:{'Interior':790},ports:'CocoCay · Nassau · San Juan'},
+    {id:'reflection-keywest-aug13',ship:'Celebrity Reflection',line:'Celebrity Cruises',dest:'Bahamas',region:'Bahamas',nights:3,port:'Fort Lauderdale',months:[8],dateLabel:'Aug 13 – Aug 16, 2027',price:325,cabins:{'Interior':325},ports:'Key West · Nassau'},
+    {id:'reflection-keywest-mar29',ship:'Celebrity Reflection',line:'Celebrity Cruises',dest:'Bahamas',region:'Bahamas',nights:4,port:'Fort Lauderdale',months:[3],dateLabel:'Mar 29 – Apr 2, 2027',price:402,cabins:{'Interior':402},ports:'Key West · Nassau'},
+    {id:'beyond-caribbean-oct3',ship:'Celebrity Beyond',line:'Celebrity Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:6,port:'Miami',months:[10],dateLabel:'Oct 3 – Oct 9, 2027',price:700,cabins:{'Interior':700},ports:'Grand Turk · Puerto Plata · CocoCay'},
+    {id:'freedom-spain-jun26',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Spain & Portugal',region:'Mediterranean',nights:8,port:'Southampton',months:[6],dateLabel:'Jun 26 – Jul 4, 2027',price:1112,cabins:{'Interior':1112},ports:'Lisbon · Vigo · La Coruña'},
+    {id:'freedom-southern-dec2',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Southern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[12],dateLabel:'Dec 2 – Dec 11, 2027',price:971,cabins:{'Interior':971},ports:'Aruba · Bonaire · Curaçao'},
+    {id:'freedom-southern-feb25',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Southern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[2],dateLabel:'Feb 25 – Mar 6, 2027',price:1140,cabins:{'Interior':1140},ports:'Aruba · Bonaire · Curaçao'},
+    {id:'freedom-caribbean-nov4',ship:'Freedom of the Seas',line:'Royal Caribbean',dest:'Eastern Caribbean',region:'Caribbean',nights:9,port:'Miami',months:[11],dateLabel:'Nov 4 – Nov 13, 2027',price:1066,cabins:{'Interior':1066},ports:'CocoCay · St. Thomas · San Juan'},
+    {id:'jubilee-western-may23',ship:'Carnival Jubilee',line:'Carnival Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:6,port:'Galveston',months:[5],dateLabel:'May 23 – May 29, 2027',price:849,cabins:{'Interior':849},ports:'Cozumel · Roatán · Costa Maya'},
+    {id:'seascape-western-jul18',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[7],dateLabel:'Jul 18 – Jul 25, 2027',price:665,cabins:{'Interior':665},ports:'Costa Maya · Cozumel · Roatán'},
+    {id:'seascape-western-jan17',ship:'MSC Seascape',line:'MSC Cruises',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Galveston',months:[1],dateLabel:'Jan 17 – Jan 24, 2027',price:279,cabins:{'Interior':279,'Ocean View':360,'Balcony':440,'Suite':1305},ports:'Costa Maya · Cozumel · Roatán'},
+    {id:'epic-caribbean',ship:'Norwegian Epic',line:'Norwegian Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Port Canaveral',months:ALL,dateLabel:'',price:769,cabins:{'Interior':769},ports:'Great Stirrup Cay · Jamaica · Grand Cayman · Cozumel',yearRound:true},
+    {id:'gem-caribbean',ship:'Norwegian Gem',line:'Norwegian Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:7,port:'Tampa',months:ALL,dateLabel:'',price:759,cabins:{'Interior':759},ports:'Cozumel · Roatán · Belize',yearRound:true},
+    {id:'jewel-caribbean',ship:'Norwegian Jewel',line:'Norwegian Cruise Line',dest:'Western Caribbean',region:'Caribbean',nights:4,port:'Miami',months:ALL,dateLabel:'',price:159,cabins:{'Interior':159},ports:'Cozumel',yearRound:true},
+    {id:'getaway-bahamas',ship:'Norwegian Getaway',line:'Norwegian Cruise Line',dest:'Bahamas',region:'Bahamas',nights:2,port:'Miami',months:ALL,dateLabel:'',price:209,cabins:{'Interior':209},ports:'Great Stirrup Cay',yearRound:true},
+    {id:'dawn-bahamas',ship:'Norwegian Dawn',line:'Norwegian Cruise Line',dest:'Bahamas',region:'Bahamas',nights:5,port:'Jacksonville',months:ALL,dateLabel:'',price:309,cabins:{'Interior':309},ports:'Nassau · Great Stirrup Cay',yearRound:true},
+    {id:'wish-bahamian-feb22',ship:'Disney Wish',line:'Disney Cruise Line',dest:'Bahamas',region:'Bahamas',nights:4,port:'Port Canaveral',months:[2],dateLabel:'Feb 22 – Feb 26, 2027',price:1164,cabins:{'Interior':1164,'Ocean View':1236,'Balcony':1396,'Suite':3432},ports:'Nassau · Disney Castaway Cay'},
+    {id:'princess-eastern-feb27',ship:'Caribbean Princess',line:'Princess Cruises',dest:'Eastern Caribbean',region:'Caribbean',nights:6,port:'Port to be confirmed',months:[2],dateLabel:'Feb 27 – Mar 5, 2027',price:484,cabins:{'Interior':484},ports:'Stops confirmed in your written quote'},
     {id:'pride-hawaii',ship:'Pride of America',line:'Norwegian Cruise Line',dest:'Hawaii',region:'Hawaii',nights:7,port:'Honolulu',months:ALL,dateLabel:'',price:1472,cabins:{'Interior':1472},ports:'Maui · Hilo · Kona · Kauai',yearRound:true}
   ];
   function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -471,10 +476,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     if (count === 1) { return 'Fares for 1 traveler are priced differently by the cruise line. Your exact total is confirmed in your written quote.'; }
     return 'Fares for 3 or more travelers are priced differently by the cruise line. Your exact total is confirmed in your written quote.';
   }
-  function monthLabel(s, month) {
-    if (s.yearRound) { return MONTHS[month - 1] + ' 2027'; }
-    return s.dateLabel;
+  var lineSel=document.getElementById('lineSel');
+  var budgetNote=document.getElementById('budgetNote'),seasonNote=document.getElementById('seasonNote');
+  var directory=["Carnival Cruise Line", "Royal Caribbean", "Norwegian Cruise Line", "Celebrity Cruises", "Princess Cruises", "Disney Cruise Line", "MSC Cruises", "Holland America Line", "Virgin Voyages", "Costa Cruises", "Margaritaville at Sea", "Cunard", "Azamara", "Oceania Cruises", "Regent Seven Seas Cruises", "Seabourn", "Silversea", "Crystal", "Explora Journeys", "Viking", "AmaWaterways", "Avalon Waterways", "American Cruise Lines", "Windstar Cruises", "PONANT", "Paul Gauguin Cruises", "SeaDream Yacht Club", "Star Clippers", "Atlas Ocean Voyages"];
+  var booked=[...new Set(SAILINGS.map(s=>s.line))].sort();
+  booked.forEach(line=>lineSel.add(new Option(line,line)));
+  function setLine(line){
+    if(directory.includes(line)&&!booked.includes(line)&&![...lineSel.options].some(o=>o.value===line)) lineSel.add(new Option(line,line));
+    lineSel.value=line||'';
   }
+  function dated(s){return !!s.dateLabel&&!s.yearRound;}
+  function dateText(s){return dated(s)?s.dateLabel:'Season from-fare · sailing date confirmed in your written quote.';}
   function destMatches(s, dest) {
     if (!dest) { return true; }
     if (dest === 'Caribbean') { return s.region === 'Caribbean'; }
@@ -512,13 +524,19 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     for (var i = 0; i < monthNames.length; i++) {
       if (t.indexOf(monthNames[i]) !== -1) { out.month = i + 1; break; }
     }
-    if (t.indexOf('alaska') !== -1) { out.dest = 'Alaska'; }
+    out.line=directory.find(line=>t.includes(line.toLowerCase()));
+    if(out.line)t=t.replace(out.line.toLowerCase(),' ');
+    if (/\bnorthern lights\b/.test(t)) out.dest='Northern Lights';
+    else if (/\b(eastern|western|southern) caribbean\b/.test(t)) out.dest=RegExp.$1.replace(/^./,c=>c.toUpperCase())+' Caribbean';
+    else if (t.indexOf('alaska') !== -1) { out.dest = 'Alaska'; }
     else if (t.indexOf('greek') !== -1) { out.dest = 'Greek Isles'; }
     else if (t.indexOf('mediterranean') !== -1) { out.dest = 'Mediterranean'; }
     else if (t.indexOf('canada') !== -1 || t.indexOf('new england') !== -1) { out.dest = 'Canada & New England'; }
     else if (t.indexOf('hawaii') !== -1) { out.dest = 'Hawaii'; }
     else if (t.indexOf('bahamas') !== -1) { out.dest = 'Bahamas'; }
     else if (t.indexOf('caribbean') !== -1) { out.dest = 'Caribbean'; }
+    if (/\b(for (two|2)(?!\s+nights?)|the two of us|my wife and i|couple)\b/.test(t)) out.travelers=2;
+    if (/\b(just me|solo)\b/.test(t)) out.travelers=1;
     m = t.match(/family of (one|two|three|four|five|six|\d+)/);
     if (m) { out.travelers = WORD_NUM[m[1]] || parseInt(m[1], 10); }
     if (!out.travelers) {
@@ -546,37 +564,31 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     return out;
   }
 
-  function currentFilters(fromText) {
-    var f = {
-      dest: destSel.value, month: monthSel.value ? parseInt(monthSel.value, 10) : null,
-      port: portSel.value, travelers: travSel.value ? parseInt(travSel.value, 10) : null,
-      nights: nightsSel.value ? parseInt(nightsSel.value, 10) : null,
-      cabin: cabinSel.value, budget: budgetSel.value
-    };
-    if (fromText) {
-      var parsed = parseSentence(sentenceEl.value);
-      if (parsed.dest) { f.dest = parsed.dest; destSel.value = parsed.dest; }
-      if (parsed.month) { f.month = parsed.month; monthSel.value = String(parsed.month); }
-      if (parsed.port) { f.port = parsed.port; portSel.value = parsed.port; }
-      if (parsed.travelers) { f.travelers = parsed.travelers; travSel.value = String(parsed.travelers); }
-      if (parsed.nights) { f.nights = parsed.nights; nightsSel.value = String(parsed.nights); }
-      if (parsed.cabin) { f.cabin = parsed.cabin; cabinSel.value = parsed.cabin; }
-      if (parsed.budgetTotal !== undefined && parsed.budgetTotal !== null) {
-        f.budget = budgetOf(parsed.budgetTotal); budgetSel.value = f.budget;
-      }
-    }
-    return f;
+  function applySentence(){
+    chips.forEach(c=>c.setAttribute('aria-pressed','false'));
+    var p=parseSentence(sentenceEl.value);
+    setLine(p.line);
+    destSel.value=p.dest||''; monthSel.value=p.month||''; portSel.value=p.port||'';
+    travSel.value=p.travelers||''; nightsSel.value=p.nights||''; cabinSel.value=p.cabin||'';
+    budgetSel.value=p.budgetTotal==null?'':budgetOf(p.budgetTotal);
+    clearPlannerResults();
+  }
+  function currentFilters(){
+    return {dest:destSel.value,line:lineSel.value,month:+monthSel.value,port:portSel.value,
+      travelers:+travSel.value,nights:+nightsSel.value,cabin:cabinSel.value,budget:budgetSel.value};
   }
 
   function filterSailings(f) {
     var list = [];
     SAILINGS.forEach(function (s) {
       if (!destMatches(s, f.dest)) { return; }
-      if (f.month && s.months.indexOf(f.month) === -1) { return; }
+      if(f.line && s.line!==f.line)return;
+      if (f.month && (!dated(s)||s.months.indexOf(f.month) === -1)) { return; }
       if (f.port && s.port !== f.port) { return; }
       if (f.nights && s.nights !== f.nights) { return; }
-      if (f.budget && f.travelers) {
-        if (budgetOf(s.price * f.travelers) !== f.budget) { return; }
+      if (f.budget && f.travelers===2) {
+        if(!dated(s)||!s.cabins[f.cabin||"Interior"])return;
+        if (budgetOf(s.cabins[f.cabin||'Interior'] * 2) !== f.budget) { return; }
       }
       list.push(s);
     });
@@ -584,23 +596,19 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   }
 
   function resultCard(s, month, nearest) {
-    var travelers = travSel.value ? parseInt(travSel.value, 10) : 2;
+    var travelers = travSel.value ? parseInt(travSel.value, 10) : 0;
     var cabin = cabinSel.value || 'Interior';
     var div = document.createElement('article');
     div.className = 'result-card' + (nearest ? ' nearest' : '');
-    var label = s.yearRound ? monthLabel(s, month) : s.dateLabel;
+    var label = dateText(s);
     var html = '';
     if (nearest) { html += '<p class="nearest-tag">Nearest month — ' + MONTHS[month - 1] + ' 2027</p>'; }
     html += '<h3>' + s.ship + ' · ' + s.nights + ' nights · ' + s.dest + '</h3>';
-    html += '<p class="meta">' + s.line + ' · Departs ' + s.port + ' · ' + label + ' · ' + s.ports + (s.yearRound ? ' · From fare for this itinerary — exact date confirmed in your written quote.' : '') + '</p>';
+    html += '<p class="meta">' + s.line + ' · ' + (s.port.startsWith('Port to')?s.port:'Departs '+s.port) + ' · ' + s.ports + '</p><p class="meta">' + label + '</p>';
     html += '<p class="price">From ' + money(s.price) + ' per person, double occupancy, including taxes and fees</p>';
-    var noTotal = totalLineFor(travelers);
-    if (noTotal === null) {
-      html += '<p class="est">From ' + money(s.price) + ' per person · ' + money(s.price * 2) + ' total for 2 travelers</p>';
-      html += '<p class="est">Estimated total — your exact total is confirmed in writing before you pay.</p>';
-    } else {
-      html += '<p class="est">' + noTotal + '</p>';
-    }
+    if(travelers===2 && dated(s) && s.cabins[cabin]){
+      html += '<p class="est">'+cabin+' · '+money(s.cabins[cabin]*2)+' estimated total for 2 travelers</p>';
+    } else if(travelers && travelers!==2) html+='<p class="est">'+totalLineFor(travelers)+'</p>';
     if (cabin !== 'Interior' && !s.cabins[cabin]) {
       html += '<p class="est">' + cabin + ' price: confirmed in your written quote.</p>';
     }
@@ -620,37 +628,23 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   function runPlanner(fromText) {
     var f = currentFilters(fromText);
     var parts = [];
+    if(f.line)parts.push(f.line);
+    budgetNote.hidden=!f.budget||f.travelers===2;
+    seasonNote.hidden=!f.month;
     if (f.dest) { parts.push(f.dest); }
     if (f.month) { parts.push(MONTHS[f.month - 1]); }
     if (f.travelers) { parts.push(f.travelers + ' traveler' + (f.travelers === 1 ? '' : 's')); }
-    if (f.budget) { parts.push(budgetLabel(f.budget) + ' total budget'); }
+    if (f.budget && f.travelers===2) { parts.push(budgetLabel(f.budget) + ' total budget'); }
     showingEl.hidden = false;
     showingEl.textContent = 'Showing: ' + (parts.length ? parts.join(' · ') : 'All sailings');
     resultsEl.innerHTML = '';
     var list = filterSailings(f);
     if (list.length) {
       list.forEach(function (s) { resultsEl.appendChild(resultCard(s, f.month || s.months[0], false)); });
-    } else if (f.month) {
-      var destName = f.dest || 'sailings';
-      var note = document.createElement('p');
-      note.className = 'no-match';
-      note.innerHTML = '<strong>No ' + destName + ' sailings in ' + MONTHS[f.month - 1] + ' yet — here is the closest month.</strong>';
-      resultsEl.appendChild(note);
-      var nearestMonth = null;
-      var bestGap = 99;
-      SAILINGS.forEach(function (s) {
-        if (!destMatches(s, f.dest)) { return; }
-        if (f.port && s.port !== f.port) { return; }
-        if (f.nights && s.nights !== f.nights) { return; }
-        s.months.forEach(function (m) {
-          var gap = Math.abs(m - f.month);
-          if (gap < bestGap) { bestGap = gap; nearestMonth = m; }
-        });
-      });
-      if (nearestMonth) {
-        var f2 = { dest: f.dest, month: nearestMonth, port: f.port, nights: f.nights, budget: '', travelers: f.travelers, cabin: f.cabin };
-        filterSailings(f2).slice(0, 3).forEach(function (s) { resultsEl.appendChild(resultCard(s, nearestMonth, true)); });
-      }
+    } else if(f.month && filterSailings({...f,month:0}).some(dated)){
+      var nearest=filterSailings({...f,month:0}).filter(dated).sort((a,b)=>Math.abs(a.months[0]-f.month)-Math.abs(b.months[0]-f.month))[0].months[0];
+      resultsEl.innerHTML='<p class="no-match">No exact match. Here is the closest month.</p>';
+      filterSailings({...f,month:nearest}).slice(0,3).forEach(s=>resultsEl.appendChild(resultCard(s,nearest,true)));
     } else {
       var empty = document.createElement('p');
       empty.className = 'no-match';
@@ -664,14 +658,14 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   function clearPlannerResults() {
     resultsEl.innerHTML = '';
     showingEl.hidden = true;
-    holdLine.hidden = true;
+    holdLine.hidden = true; seasonNote.hidden=budgetNote.hidden=true;
   }
-  sentenceEl.addEventListener('input', clearPlannerResults);
-  [destSel, monthSel, portSel, travSel, nightsSel, cabinSel, budgetSel].forEach(function (sel) {
+  sentenceEl.addEventListener('input', applySentence);
+  [lineSel, destSel, monthSel, portSel, travSel, nightsSel, cabinSel, budgetSel].forEach(function (sel) {
     sel.addEventListener('change', clearPlannerResults);
   });
 
-  document.getElementById('findBtn').addEventListener('click', function () { runPlanner(true); });
+  document.getElementById('findBtn').addEventListener('click', function () { runPlanner(false); });
 
   var chips = document.querySelectorAll('#chips .chip');
   chips.forEach(function (chip) {
@@ -694,14 +688,15 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   var estTrav = document.getElementById('estTrav');
   var estResult = document.getElementById('estResult');
   SAILINGS.forEach(function (s) {
+    if(!dated(s))return;
     var opt = document.createElement('option');
     opt.value = s.id;
-    opt.textContent = s.ship + ' · ' + s.dest + ' · ' + (s.yearRound ? MONTHS[s.months[0] - 1] + ' 2027' : s.dateLabel);
+    opt.textContent = s.ship + ' · ' + s.dest + ' · ' + s.dateLabel;
     estSailing.appendChild(opt);
   });
   function runEstimator() {
     var s = byId(estSailing.value);
-    if (!s) { return; }
+    if (!s) { estResult.hidden=false;estResult.textContent='Choose a dated sailing to estimate a total.';return; }
     var cabin = estCabin.value;
     var travelers = parseInt(estTrav.value, 10);
     estResult.hidden = false;
@@ -732,7 +727,17 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   });
 
   /* ---------- Compare ---------- */
-  var compareIds = [];
+  const validIds=SAILINGS.map(s=>s.id);
+  const key='samMac.compare.v2';
+  function readIds(){
+    try {return [...new Set(JSON.parse(localStorage.getItem(key)||'[]'))].filter(id=>validIds.includes(id)).slice(-3)} catch(e){return []}
+  }
+  function saveIds(){try{localStorage.setItem(key,JSON.stringify(compareIds))}catch(e){}}
+  var compareIds=readIds();
+  function sync(){compareIds=readIds();renderCompare()}
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('storage',sync);
+
   var compareBar = document.getElementById('compareBar');
   var compareCount = document.getElementById('compareCount');
   var compareTable = document.getElementById('compareTable');
@@ -748,8 +753,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       document.getElementById('cmpH' + i).textContent = s ? s.ship : '';
       document.getElementById('cmpP' + i).textContent = s ? 'From ' + money(s.price) + ' per person' : '';
       document.getElementById('cmpN' + i).textContent = s ? s.nights + ' nights' : '';
-      document.getElementById('cmpC' + i).textContent = s ? (cabinSel.value || 'Interior') : '';
-      document.getElementById('cmpD' + i).textContent = s ? (s.yearRound ? 'Month of your choice, 2027' : s.dateLabel) : '';
+      document.getElementById('cmpC' + i).textContent = s ? 'Interior' : '';
+      document.getElementById('cmpD' + i).textContent = s ? dateText(s) : '';
       document.getElementById('cmpT' + i).textContent = s ? s.port : '';
     }
     compareCards.innerHTML = '';
@@ -761,42 +766,49 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       card.innerHTML = '<h3>' + s.ship + ' · ' + s.nights + ' nights</h3>' +
         '<p class="meta">' + s.line + ' · ' + s.dest + '</p>' +
         '<p class="price">From ' + money(s.price) + ' per person, double occupancy, including taxes and fees</p>' +
-        '<p class="est">Cabin type: ' + (cabinSel.value || 'Interior') + ' · Departure: ' + (s.yearRound ? 'Month of your choice, 2027' : s.dateLabel) + ' · Port: ' + s.port + '</p>';
+        '<p class="est">Cabin type: ' + 'Interior' + ' · Departure: ' + dateText(s) + ' · Port: ' + s.port + '</p>';
       compareCards.appendChild(card);
     });
   }
   function addToCompare(id) {
-    if (compareIds.indexOf(id) !== -1) { return; }
+    if (!validIds.includes(id)||compareIds.indexOf(id) !== -1) { return; }
     if (compareIds.length >= 3) { compareIds.shift(); }
-    compareIds.push(id);
+    compareIds.push(id);saveIds();
     renderCompare();
   }
   document.getElementById('compareClearBtn').addEventListener('click', function () {
-    compareIds = [];
+    compareIds = [];saveIds();
     renderCompare();
   });
   document.getElementById('compareViewBtn').addEventListener('click', function () {
-    compareTable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('compareTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   window.addToCompare = addToCompare;
 
   /* ---------- Incoming links: ?dest=, ?sailing=, ?compare= ---------- */
   var params = new URLSearchParams(window.location.search);
-  var destParam = params.get('dest');
-  if (destParam) { destSel.value = destParam; }
-  var sailingParam = params.get('sailing');
-  if (sailingParam) {
-    var s0 = byId(sailingParam);
-    if (s0) {
-      estSailing.value = sailingParam;
-      if (s0.dest) { destSel.value = s0.dest; }
-      if (s0.months.length === 1) { monthSel.value = String(s0.months[0]); }
+  setLine(params.get('line'));
+  destSel.value=params.get('dest')||'';
+  var chosen=byId(params.get('sailing'));
+  if(chosen){
+    destSel.value=chosen.dest;setLine(chosen.line);
+    if(dated(chosen)){
+      monthSel.value=chosen.months[0]; estSailing.value=chosen.id;
+    }else{
+      estSailing.add(new Option('Choose a dated sailing',''),0);
+      estSailing.value='';
     }
-  }
-  var compareParam = params.get('compare');
-  if (compareParam) { addToCompare(compareParam); }
-  if (destParam || sailingParam) { runPlanner(false); }
+    runPlanner(false);
+    resultsEl.replaceChildren(resultCard(chosen));
+    showingEl.hidden=true;
+    var heading=document.createElement('h2'); heading.textContent='Your sailing';
+    resultsEl.prepend(heading);
+    requestAnimationFrame(()=>heading.scrollIntoView());
+  }else if(destSel.value||lineSel.value)runPlanner(false);
+  var cmp=params.get('compare');
+  if(cmp)addToCompare(cmp);
   renderCompare();
+  if(cmp)requestAnimationFrame(()=>document.getElementById('compareTitle').scrollIntoView());
 })();
 </script>
 

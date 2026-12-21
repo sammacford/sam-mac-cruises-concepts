@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Destinations — Sam Mac Cruises</title>
-<meta name="description" content="Nine places we book best — each with a real priced sailing, the best months to go, and the answers travelers actually ask.">
+<meta name="description" content="Nine places we book best — the best months to go, a priced sailing wherever we have a verified fare, and the answers travelers actually ask.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
 
-  .page-hero{position:relative;background:var(--navy) url('../assets/scene-alaska.png') center/cover no-repeat;color:#fff;padding:148px 0 64px;}
+  .page-hero{position:relative;background:var(--navy) url('../assets/hero-ship.png') center/cover no-repeat;color:#fff;padding:148px 0 64px;}
   .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(4,15,30,.82) 0%,rgba(4,15,30,.45) 45%,rgba(4,15,30,.25) 100%);}
   .page-hero .wrap{position:relative;z-index:1;}
   .page-hero .eyebrow{color:var(--gold);}
@@ -133,6 +133,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .site-footer{padding:44px 0 28px;}
     .call-band{padding:36px 22px;}
   }
+@media(min-width:1000px) and (max-width:1100px){.hdr-cta .deskFull{display:none}}
+#compareBar[hidden]{display:none}
+#compareTitle,#results h2{scroll-margin-top:105px}
+@media(max-width:460px){#compareBar{gap:8px;padding:0 6px}#compareBar span,#compareBar .btn{font-size:12px}#compareBar .btn{padding:9px}}
+@media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -148,7 +153,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html" aria-current="page">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919 · 24/7 Automated Desk</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
@@ -163,7 +168,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="wrap">
     <p class="eyebrow">Destinations</p>
     <h1>Where will the ocean take you?</h1>
-    <p>Nine places we book best — each with a real priced sailing, the best months to go, and the answers travelers actually ask.</p>
+    <p>Nine places we book best — the best months to go, a priced sailing wherever we have a verified fare, and the answers travelers actually ask.</p>
     <p class="stamp">Prices checked December 20, 2026</p>
   </div>
 </section>
@@ -195,7 +200,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Juneau · Skagway · Ketchikan · Dawes Glacier</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Seattle</p></div>
       </div>
-      <p class="deal-line">Celebrity Edge · 7 nights · Seattle roundtrip · Sep 10, 2027 · From $981 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Celebrity Edge · 7 nights · Seattle roundtrip · Sep 10 – Sep 17, 2027 · From $981 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Alaska">Plan an Alaska cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Do I need a passport for an Alaska cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes, if your sailing calls in Canada — and most Alaska sailings from Seattle do, including the popular Victoria, British Columbia stop. Bring a valid passport even though the cruise starts and ends in the United States. A passport card is not enough for air travel if you miss the ship, so a passport book is the safe choice.</p></details>
@@ -216,7 +221,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">St. Thomas · St. Maarten · Puerto Plata · St. Kitts</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Fort Lauderdale · Miami</p></div>
       </div>
-      <p class="deal-line">Celebrity Beyond · 7 nights · Fort Lauderdale · Mar 14–21, 2027 · From $955 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Celebrity Beyond · 7 nights · Fort Lauderdale · Mar 14 – Mar 21, 2027 · From $955 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Eastern%20Caribbean">Plan an Eastern Caribbean cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>What is Perfect Day at CocoCay? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Royal Caribbean's private island in the Bahamas, with beaches, a water park, and pools. Most Eastern Caribbean sailings from Florida stop there.</p></details>
@@ -237,7 +242,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Cozumel · Roatán · Costa Maya · Grand Cayman</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Miami · Fort Lauderdale · Galveston</p></div>
       </div>
-      <p class="deal-line">Icon of the Seas · 7 nights · Miami · May 1, 2027 · From $1,440 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Icon of the Seas · 7 nights · Miami · May 1 – May 8, 2027 · From $1,440 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Western%20Caribbean">Plan a Western Caribbean cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>What is there to do in Cozumel? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Snorkeling and diving on the reefs, beach clubs, and ruins on the mainland. Cozumel is one of the best snorkeling stops in the Caribbean.</p></details>
@@ -249,7 +254,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="southern-caribbean">
-      <div class="photo"><img src="../assets/scene-caribbean.png" alt="Southern Caribbean — beach, palms and a ship" loading="lazy"></div>
+      <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay, St. John" loading="lazy"></div>
       <p class="eyebrow">Southern Caribbean</p>
       <h2>Aruba, Bonaire, and Curaçao.</h2>
       <p class="intro">The ABC islands sit below the hurricane belt, with Dutch-colonial towns, desert landscapes, and some of the best beaches in the Caribbean.</p>
@@ -258,7 +263,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Aruba · Bonaire · Curaçao</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Miami · Fort Lauderdale</p></div>
       </div>
-      <p class="deal-line">Celebrity Beyond · 8 nights · Miami · Sep 25, 2027 · From $954 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Celebrity Beyond · 8 nights · Miami · Sep 25 – Oct 3, 2027 · From $954 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Southern%20Caribbean">Plan a Southern Caribbean cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Are Aruba, Bonaire and Curaçao outside the hurricane belt? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes, they sit south of the usual hurricane tracks, which makes them a reliable choice in late summer and fall.</p></details>
@@ -270,7 +275,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="greek-isles">
-      <div class="photo"><img src="../assets/hero-ship.png" alt="Greek Isles — cruise ship at sunset" loading="lazy"></div>
+      <div class="photo"><img src="../assets/santorini.jpg" alt="Oia, Santorini" loading="lazy"></div>
       <p class="eyebrow">Greek Isles</p>
       <h2>Santorini, Mykonos, and Athens.</h2>
       <p class="intro">White villages, blue domes, and ancient harbors — the Greek Isles are the most photographed cruise itinerary in the Mediterranean.</p>
@@ -279,7 +284,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Santorini · Mykonos · Athens · Rhodes</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Rome · Athens</p></div>
       </div>
-      <p class="deal-line">Odyssey of the Seas · 7 nights · Rome roundtrip · Sep 12, 2027 · From $1,184 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Odyssey of the Seas · 7 nights · Rome roundtrip · Sep 12 – Sep 19, 2027 · From $1,184 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Greek%20Isles">Plan a Greek Isles cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Do I need a passport for a Greek Isles cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. A valid passport is required for cruises in Europe, and it should be valid for at least six months after your return.</p></details>
@@ -291,7 +296,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="mediterranean">
-      <div class="photo"><img src="../assets/hero-ship.png" alt="Mediterranean — cruise ship at sunset" loading="lazy"></div>
+      <div class="photo"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
       <p class="eyebrow">Mediterranean</p>
       <h2>Barcelona, Rome, and the Riviera.</h2>
       <p class="intro">A new city every morning: the Mediterranean is a week of history, food, and coastline.</p>
@@ -300,7 +305,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Barcelona · Rome · Florence · Naples · Marseille</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Barcelona · Rome</p></div>
       </div>
-      <p class="deal-line">Legend of the Seas · 7 nights · Barcelona roundtrip · Sep 19, 2027 · From $1,596 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Legend of the Seas · 7 nights · Barcelona roundtrip · Sep 19 – Sep 26, 2027 · From $1,596 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Mediterranean">Plan a Mediterranean cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Do I need a passport for a Mediterranean cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. A valid passport is required, and it should be valid for at least six months after your return.</p></details>
@@ -312,7 +317,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="canada-new-england">
-      <div class="photo"><img src="../assets/hero-ship.png" alt="Canada and New England — cruise ship at sunset" loading="lazy"></div>
+      <div class="photo"><img src="../assets/vermont.jpg" alt="Fall foliage at Missisquoi, Vermont" loading="lazy"></div>
       <p class="eyebrow">Canada &amp; New England</p>
       <h2>Boston, Halifax, and fall color.</h2>
       <p class="intro">Lighthouses, lobster, and the best fall foliage at sea — a short sailing season, and a very American way to see it.</p>
@@ -321,7 +326,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Boston · Portland · Saint John · Halifax · Sydney</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Cape Liberty · Boston · Baltimore</p></div>
       </div>
-      <p class="deal-line">Independence of the Seas · 9 nights · Cape Liberty roundtrip · Sep 30, 2027 · From $880 per person, double occupancy, including taxes and fees</p>
+      <p class="deal-line">Independence of the Seas · 9 nights · Cape Liberty roundtrip · Sep 30 – Oct 9, 2027 · From $880 per person, double occupancy, including taxes and fees</p>
       <a class="plan-link" href="plan.html?dest=Canada%20%26%20New%20England">Plan a Canada &amp; New England cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Do I need a passport for a Canada &amp; New England cruise? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Yes. These sailings call in Canada, so a valid passport is required.</p></details>
@@ -364,7 +369,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
         <div class="fact"><p class="k">Ports</p><p class="v">Honolulu · Maui · Hilo · Kona · Kauai</p></div>
         <div class="fact"><p class="k">Sail from</p><p class="v">Honolulu</p></div>
       </div>
-      <p class="deal-line">Pride of America · 7 nights · Honolulu roundtrip · Norwegian · From $1,472 per person, double occupancy, including taxes and fees · Date confirmed in your written quote.</p>
+      <p class="deal-line">Pride of America · 7 nights · Honolulu roundtrip · Norwegian · From $1,472 per person, double occupancy, including taxes and fees · Season from-fare · sailing date confirmed in your written quote.</p>
       <a class="plan-link" href="plan.html?dest=Hawaii">Plan a Hawaii cruise &rarr;</a>
       <div class="dest-faqs">
         <details class="faq"><summary>Which ship sails Hawaii year-round? <span class="mark" aria-hidden="true">&#8250;</span></summary><p class="answer">Norwegian's Pride of America, the US-flagged ship sailing the inter-island route from Honolulu year-round. Because it is US-flagged, it can sail between Hawaiian islands without a foreign port stop.</p></details>
@@ -387,6 +392,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 </main>
 
 <!-- FOOTER START -->
+<details style="padding:12px 5%;font-size:14px;background:#fff;color:#071D32"><summary style="cursor:pointer">Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Santorini</a> by Skigo Wedding Stories · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Portofino</a> by Quintin Soloviev · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Fall_foliage_at_Missisquoi_National_Wildlife_Refuge_%289965485026%29.jpg">Vermont</a> by U.S. Fish and Wildlife Service, Northeast Region · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a><br><a href="https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg">Trunk Bay</a> by Ben Whitney · Public domain</details>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">

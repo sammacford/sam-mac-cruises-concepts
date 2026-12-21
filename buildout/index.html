@@ -119,13 +119,13 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .pay-note h3{font-family:'Fraunces',Georgia,serif;font-size:21px;color:var(--navy);margin-bottom:6px;}
   .pay-note p{font-size:15.5px;color:var(--muted);}
 
-  .newsletter{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap;}
-  .newsletter h2{font-size:28px;}
-  .newsletter p{color:var(--muted);margin-top:6px;}
-  .newsletter form{display:flex;gap:10px;flex-wrap:wrap;}
-  .newsletter input[type="email"]{font-family:inherit;font-size:15px;padding:13px 16px;border:1.5px solid var(--line);border-radius:999px;min-width:260px;background:var(--ivory);}
-  .newsletter .confirm{font-size:14.5px;color:var(--muted);margin-top:10px;display:none;}
-  .newsletter .confirm.show{display:block;}
+
+
+
+
+
+
+
   .call-band{background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;text-align:center;}
   .call-band h2{color:#fff;font-size:clamp(26px,3.4vw,36px);}
   .call-band p{color:rgba(255,255,255,.85);margin:12px auto 22px;max-width:560px;}
@@ -175,6 +175,11 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .site-footer{padding:44px 0 28px;}
     .call-band{padding:36px 22px;}
   }
+@media(min-width:1000px) and (max-width:1100px){.hdr-cta .deskFull{display:none}}
+#compareBar[hidden]{display:none}
+#compareTitle,#results h2{scroll-margin-top:105px}
+@media(max-width:460px){#compareBar{gap:8px;padding:0 6px}#compareBar span,#compareBar .btn{font-size:12px}#compareBar .btn{padding:9px}}
+@media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -190,7 +195,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
-      <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
+      <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919 · 24/7 Automated Desk</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
@@ -241,7 +246,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="photo"><img src="../assets/scene-caribbean.png" alt="Celebrity Beyond — Eastern Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Celebrity Beyond &middot; 7 nights</h3>
-            <p class="meta">Celebrity Cruises &middot; Eastern Caribbean<br>Departs Fort Lauderdale &middot; Mar 14&ndash;21, 2027<br>Puerto Plata &middot; St. Thomas &middot; St. Kitts</p>
+            <p class="meta">Celebrity Cruises &middot; Eastern Caribbean<br>Departs Fort Lauderdale &middot; Mar 14 – Mar 21, 2027<br>Puerto Plata &middot; St. Thomas &middot; St. Kitts</p>
             <p class="price">From $955 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
             <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=beyond-eastern-mar14">Plan this sailing</a></div>
@@ -251,7 +256,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="photo"><img src="../assets/scene-bahamas.png" alt="Icon of the Seas — Eastern Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Icon of the Seas &middot; 7 nights</h3>
-            <p class="meta">Royal Caribbean &middot; Eastern Caribbean<br>Departs Miami &middot; Jan 16&ndash;23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
+            <p class="meta">Royal Caribbean &middot; Eastern Caribbean<br>Departs Miami &middot; Jan 16 – Jan 23, 2027<br>St. Maarten &middot; St. Thomas &middot; CocoCay</p>
             <p class="price">From $1,683 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
             <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-eastern-jan16">Plan this sailing</a></div>
@@ -261,7 +266,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="photo"><img src="../assets/hero-ship.png" alt="Icon of the Seas — Western Caribbean" loading="lazy"></div>
           <div class="card-body">
             <h3>Icon of the Seas &middot; 7 nights</h3>
-            <p class="meta">Royal Caribbean &middot; Western Caribbean<br>Departs Miami &middot; May 1, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
+            <p class="meta">Royal Caribbean &middot; Western Caribbean<br>Departs Miami &middot; May 1 – May 8, 2027<br>Costa Maya &middot; Roat&aacute;n &middot; Cozumel &middot; CocoCay</p>
             <p class="price">From $1,440 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
             <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=icon-western-may1">Plan this sailing</a></div>
@@ -271,14 +276,14 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="photo"><img src="../assets/scene-alaska.png" alt="Celebrity Edge — Alaska" loading="lazy"></div>
           <div class="card-body">
             <h3>Celebrity Edge &middot; 7 nights</h3>
-            <p class="meta">Celebrity Cruises &middot; Alaska<br>Departs Seattle &middot; Sep 10, 2027<br>Dawes Glacier &middot; Juneau &middot; Skagway &middot; Ketchikan</p>
+            <p class="meta">Celebrity Cruises &middot; Alaska<br>Departs Seattle &middot; Sep 10 – Sep 17, 2027<br>Dawes Glacier &middot; Juneau &middot; Skagway &middot; Ketchikan</p>
             <p class="price">From $981 per person, double occupancy, including taxes and fees</p>
             <p class="cabin-note">Interior cabin. Other cabins: confirmed in your written quote.</p>
             <div class="card-actions"><a class="btn btn-navy" href="plan.html?sailing=edge-alaska-sep10">Plan this sailing</a></div>
           </div>
         </article>
       </div>
-      <p class="disclaimer">Verified December 20, 2026 fares &mdash; taxes and fees included. Per person, double occupancy, from Royal Caribbean, Celebrity Cruises and Norwegian Cruise Line. Call (346) 291-1919 for live cabin availability and written confirmation.</p>
+      <p class="disclaimer">Verified December 20, 2026 fares — taxes and fees included. Per person, double occupancy, from Royal Caribbean and Celebrity Cruises.</p>
     </div>
   </section>
 
@@ -294,7 +299,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="card-body">
             <h3>Alaska</h3>
             <p class="meta">Glaciers, wildlife, and long summer days.</p>
-            <p class="deal">Celebrity Edge &middot; 7N &middot; Seattle &middot; Sep 10, 2027 &middot; From $981</p>
+            <p class="deal">Celebrity Edge &middot; 7N &middot; Seattle &middot; Sep 10 – Sep 17, 2027 &middot; From $981</p>
             <a class="plan-link" href="plan.html?dest=Alaska">Plan an Alaska cruise &rarr;</a>
           </div>
         </article>
@@ -303,7 +308,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="card-body">
             <h3>Eastern Caribbean</h3>
             <p class="meta">St. Thomas, St. Maarten, and CocoCay.</p>
-            <p class="deal">Celebrity Beyond &middot; 7N &middot; Fort Lauderdale &middot; Mar 14, 2027 &middot; From $955</p>
+            <p class="deal">Celebrity Beyond &middot; 7N &middot; Fort Lauderdale &middot; Mar 14 – Mar 21, 2027 &middot; From $955</p>
             <a class="plan-link" href="plan.html?dest=Eastern%20Caribbean">Plan an Eastern Caribbean cruise &rarr;</a>
           </div>
         </article>
@@ -312,43 +317,43 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="card-body">
             <h3>Western Caribbean</h3>
             <p class="meta">Cozumel, Roat&aacute;n, and Costa Maya.</p>
-            <p class="deal">Icon of the Seas &middot; 7N &middot; Miami &middot; May 1, 2027 &middot; From $1,440</p>
+            <p class="deal">Icon of the Seas &middot; 7N &middot; Miami &middot; May 1 – May 8, 2027 &middot; From $1,440</p>
             <a class="plan-link" href="plan.html?dest=Western%20Caribbean">Plan a Western Caribbean cruise &rarr;</a>
           </div>
         </article>
         <article class="card dest-card">
-          <div class="photo"><img src="../assets/scene-caribbean.png" alt="Southern Caribbean" loading="lazy"></div>
+          <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay, St. John" loading="lazy"></div>
           <div class="card-body">
             <h3>Southern Caribbean</h3>
             <p class="meta">Aruba, Bonaire, and Cura&ccedil;ao.</p>
-            <p class="deal">Celebrity Beyond &middot; 8N &middot; Miami &middot; Sep 25, 2027 &middot; From $954</p>
+            <p class="deal">Celebrity Beyond &middot; 8N &middot; Miami &middot; Sep 25 – Oct 3, 2027 &middot; From $954</p>
             <a class="plan-link" href="plan.html?dest=Southern%20Caribbean">Plan a Southern Caribbean cruise &rarr;</a>
           </div>
         </article>
         <article class="card dest-card">
-          <div class="photo"><img src="../assets/hero-ship.png" alt="Greek Isles" loading="lazy"></div>
+          <div class="photo"><img src="../assets/santorini.jpg" alt="Oia, Santorini" loading="lazy"></div>
           <div class="card-body">
             <h3>Greek Isles</h3>
             <p class="meta">Santorini, Mykonos, and Athens.</p>
-            <p class="deal">Odyssey of the Seas &middot; 7N &middot; Rome &middot; Sep 12, 2027 &middot; From $1,184</p>
+            <p class="deal">Odyssey of the Seas &middot; 7N &middot; Rome &middot; Sep 12 – Sep 19, 2027 &middot; From $1,184</p>
             <a class="plan-link" href="plan.html?dest=Greek%20Isles">Plan a Greek Isles cruise &rarr;</a>
           </div>
         </article>
         <article class="card dest-card">
-          <div class="photo"><img src="../assets/hero-ship.png" alt="Mediterranean" loading="lazy"></div>
+          <div class="photo"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
           <div class="card-body">
             <h3>Mediterranean</h3>
             <p class="meta">Barcelona, Rome, and the Riviera.</p>
-            <p class="deal">Legend of the Seas &middot; 7N &middot; Barcelona &middot; Sep 19, 2027 &middot; From $1,596</p>
+            <p class="deal">Legend of the Seas &middot; 7N &middot; Barcelona &middot; Sep 19 – Sep 26, 2027 &middot; From $1,596</p>
             <a class="plan-link" href="plan.html?dest=Mediterranean">Plan a Mediterranean cruise &rarr;</a>
           </div>
         </article>
         <article class="card dest-card">
-          <div class="photo"><img src="../assets/hero-ship.png" alt="Canada and New England" loading="lazy"></div>
+          <div class="photo"><img src="../assets/vermont.jpg" alt="Fall foliage at Missisquoi, Vermont" loading="lazy"></div>
           <div class="card-body">
             <h3>Canada &amp; New England</h3>
             <p class="meta">Boston, Halifax, and fall color.</p>
-            <p class="deal">Independence of the Seas &middot; 9N &middot; Cape Liberty &middot; Sep 30, 2027 &middot; From $880</p>
+            <p class="deal">Independence of the Seas &middot; 9N &middot; Cape Liberty &middot; Sep 30 – Oct 9, 2027 &middot; From $880</p>
             <a class="plan-link" href="plan.html?dest=Canada%20%26%20New%20England">Plan a Canada &amp; New England cruise &rarr;</a>
           </div>
         </article>
@@ -357,7 +362,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
           <div class="card-body">
             <h3>Hawaii</h3>
             <p class="meta">Four islands, one ship, no flying between them.</p>
-            <p class="deal">Pride of America &middot; 7N &middot; Honolulu &middot; From $1,472 &middot; Date confirmed in your written quote.</p>
+            <p class="deal">Pride of America &middot; 7N &middot; Honolulu &middot; From $1,472 &middot; Season from-fare · sailing date confirmed in your written quote.</p>
             <a class="plan-link" href="plan.html?dest=Hawaii">Plan a Hawaii cruise &rarr;</a>
           </div>
         </article>
@@ -388,24 +393,12 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       </div>
       <div class="pay-note">
         <h3>How We Get Paid</h3>
-        <p>Sam Mac Cruises is paid by the cruise lines. The agency charges customers no service fee. You pay no extra for our service beyond the written total in your quote.</p>
+        <p>Sam Mac Cruises is paid by the cruise lines. The agency charges customers no service fee.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="newsletter">
-        <div><h2>Cruise news, once a month.</h2><p>New sailings and fares worth knowing about. No noise.</p></div>
-        <form id="newsForm">
-          <label class="clip-caption" for="newsEmail">Email address</label>
-          <input type="email" id="newsEmail" placeholder="Email address" required>
-          <button class="btn btn-navy" type="submit">Subscribe</button>
-          <p class="confirm" id="newsConfirm">Call (346) 291-1919 to lock this sailing in by phone &mdash; our team confirms your complete price in writing before you pay.</p>
-        </form>
-      </div>
-    </div>
-  </section>
+
 
   <section>
     <div class="wrap">
@@ -420,6 +413,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 </main>
 
 <!-- FOOTER START -->
+<details style="padding:12px 5%;font-size:14px;background:#fff;color:#071D32"><summary style="cursor:pointer">Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg">Santorini</a> by Skigo Wedding Stories · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Portofino</a> by Quintin Soloviev · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Fall_foliage_at_Missisquoi_National_Wildlife_Refuge_%289965485026%29.jpg">Vermont</a> by U.S. Fish and Wildlife Service, Northeast Region · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a><br><a href="https://commons.wikimedia.org/wiki/File:StJohnTrunkBay.jpg">Trunk Bay</a> by Ben Whitney · Public domain</details>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -559,11 +553,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   applyClip(0);
   restartTimer();
 
-  var newsForm = document.getElementById('newsForm');
-  newsForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('newsConfirm').classList.add('show');
-  });
+
 })();
 </script>
 
