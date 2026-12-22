@@ -7,7 +7,7 @@
 <meta name="description" content="Featured cruise sailings — real ships, real routes, real fares verified December 20, 2026. Per person, double occupancy, taxes and fees included.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/search.css">
 <style>
   :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -27,9 +27,9 @@
   .btn-outline-dark:hover{background:var(--ivory);}
 
 /* LOCKED HEADER — SAM MAC CRUISES (single source of truth for the header).
-   Locked design, approved by Sam: gold ship's-wheel at left; two-line wordmark
-   "SAM MAC" over "CRUISES", both lines the same width, white, bold, the lockup
-   as tall as the wheel; gold tagline "ALL CRUISE LINES · AMERICA" below the bar.
+   Locked design, approved by Sam: gold ship's-wheel at left; one-line wordmark
+   "SAM MAC CRUISES", all words the same size, white, bold (20px phone / 28px desktop);
+   gold tagline "ALL CRUISE LINES · AMERICA" below the bar, with Call on the same line and baseline.
    No tagline inside the wordmark. No photo credit in or near the header.
    Change rule (from "How to Build a Design System Using Claude Code + Claude
    Design", Mikey Website, 25:25): keep everything else the same, only change
@@ -52,7 +52,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -111,7 +111,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .logo svg.wm{height:48px}
     .logo{gap:6px}
     header.site .bar{gap:6px;padding:12px 6px}
-    .menu-btn{padding:8px 8px}
+    .menu-btn{padding:8px 8px}.brand-name{font-size:20px}
     }
   @media (max-width:1020px){.sail-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
@@ -172,21 +172,21 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 178 72" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="5" y="30" textLength="168" lengthAdjust="spacingAndGlyphs">SAM MAC</text><text class="wm-name" x="5" y="62" textLength="168" lengthAdjust="spacingAndGlyphs">CRUISES</text></svg>
+      <span class="brand-name">SAM MAC CRUISES</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html" aria-current="page">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+      <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
      </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html" aria-current="page">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
-</header>
+<div class="smc-search-panel" id="smcSearch" hidden><div class="smc-search-inner"><form class="smc-search-form" role="search"><input class="smc-search-input" type="search" placeholder="Search destinations, ships, lines…" aria-label="Search Sam Mac Cruises"><button class="smc-search-close" type="button" aria-label="Close search">×</button></form><div class="smc-search-chips">Popular: <button type="button" data-q="Cozumel">Cozumel</button><button type="button" data-q="Alaska">Alaska</button><button type="button" data-q="Royal Caribbean">Royal Caribbean</button><button type="button" data-q="Caribbean">Caribbean</button><button type="button" data-q="Mediterranean">Mediterranean</button><button type="button" data-q="Galveston">Galveston</button></div><p class="smc-search-count" aria-live="polite"></p><ul class="smc-search-results" role="listbox"></ul></div></div></header>
 <!-- HEADER END -->
 
 <section class="page-hero">
@@ -201,7 +201,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
   <div class="wrap">
     <div class="sail-grid">
 
-      <article class="card">
+      <article class="card" id="sailing-celebrity-beyond-eastern">
         <div class="photo"><img src="../assets/beyond2.jpg" alt="Pool deck aboard Celebrity Beyond" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
@@ -216,7 +216,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-icon-eastern">
         <div class="photo"><img src="../assets/icon.jpg" alt="Icon of the Seas seen broadside at sea" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
@@ -231,7 +231,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-icon-western">
         <div class="photo"><img src="../assets/icon2.jpg" alt="Icon of the Seas on sea trials off Turku" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
@@ -246,7 +246,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-celebrity-beyond-southern">
         <div class="photo"><img src="../assets/curacao.jpg" alt="Colorful Handelskade waterfront in Willemstad, Curaçao" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
@@ -261,7 +261,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-celebrity-xcel">
         <div class="photo"><img src="../assets/cozbeach.jpg" alt="Aerial view of Palancar Beach on Cozumel" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
@@ -276,7 +276,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-celebrity-edge-alaska">
         <div class="photo"><img src="../assets/edge.jpg" alt="Celebrity Edge in Sydney Harbour" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Celebrity Cruises</p>
@@ -291,7 +291,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-legend-mediterranean">
         <div class="photo"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
@@ -306,7 +306,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-odyssey-greek-isles">
         <div class="photo"><img src="../assets/odyssey.jpg" alt="Odyssey of the Seas beside a grassy shore" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
@@ -321,7 +321,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-independence-canada">
         <div class="photo"><img src="../assets/boston.jpg" alt="Boston skyline and sailboats across the harbor" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Royal Caribbean</p>
@@ -336,7 +336,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-carnival-jubilee">
         <div class="photo"><img src="../assets/roatan.jpg" alt="White sand and turquoise water at West Bay, Roatán" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Carnival Cruise Line</p>
@@ -351,7 +351,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-msc-seascape">
         <div class="photo"><img src="../assets/msc2.jpg" alt="MSC Seascape at the pier" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">MSC Cruises</p>
@@ -366,7 +366,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-disney-wish">
         <div class="photo"><img src="../assets/wish.jpg" alt="Disney Wish arriving at Port Canaveral" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Disney Cruise Line</p>
@@ -381,7 +381,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="sailing-caribbean-princess">
         <div class="photo"><img src="../assets/princess.jpg" alt="Bow of Caribbean Princess at the waterfront" loading="lazy"></div>
         <div class="card-body">
           <p class="line-tag">Princess Cruises</p>
@@ -528,5 +528,5 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
   document.getElementById('compareViewBtn').onclick=()=>location.href='plan.html?compare=view';
   renderCompare();
 })();
-</script></body>
+</script><script src="assets/search.js"></script></body>
 </html>
