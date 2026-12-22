@@ -1,0 +1,21 @@
+/* Sam Mac Cruises — header search. Plain static CSS, no framework. */
+.smc-search-toggle{flex:0 0 auto;width:36px;height:36px;padding:0;background:transparent;border:0;border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.smc-search-toggle:hover,.smc-search-toggle:focus-visible{color:#e8c87e;outline:2px solid #d4a94e;outline-offset:2px}
+.smc-search-panel{position:absolute;top:100%;left:0;right:0;z-index:60;background:#fffdf6;color:#0b2233;border-top:3px solid #d4a94e;box-shadow:0 18px 40px rgba(2,20,36,.35)}
+.smc-search-inner{max-width:720px;margin:0 auto;padding:16px 16px 20px}
+.smc-search-form{display:flex;align-items:center;gap:10px;border:1px solid #c9a86a;border-radius:8px;background:#fff;padding:2px 6px 2px 12px;color:#0b2233}
+.smc-search-input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:12px 0;font:inherit;font-size:16px;color:#0b2233}
+.smc-search-close{border:0;background:transparent;font-size:26px;line-height:1;color:#0b2233;cursor:pointer;padding:6px 8px}
+.smc-search-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:13px;color:#5a6b7a}
+.smc-search-chips button{border:1px solid #c9a86a;background:#fff;color:#0b2233;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.smc-search-chips button:hover{background:#f6efe0}
+.smc-search-count{margin:10px 0 4px;font-size:13px;color:#5a6b7a}
+.smc-search-results{list-style:none;margin:0;padding:0}
+.smc-search-results li{border-bottom:1px solid #e8e2d2}
+.smc-search-results a{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;color:#0b2233;text-decoration:none}
+.smc-search-results a:hover,.smc-search-results a.smc-active{background:#f6efe0}
+.smc-badge{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#0b2233;color:#fff;border-radius:4px;padding:3px 6px;margin-top:2px}
+.smc-result-title{font-weight:700;font-size:15px;line-height:1.3}
+.smc-result-detail{font-size:13px;line-height:1.4;color:#5a6b7a;margin-top:2px}
+.smc-search-empty{padding:14px 4px;font-size:14px;line-height:1.5;color:#5a6b7a}
+.smc-search-highlight{outline:3px solid #d4a94e !important;outline-offset:4px}
