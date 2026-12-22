@@ -7,7 +7,7 @@
 <meta name="description" content="Every cruise line we book, from big family ships to small luxury yachts — Ocean, Luxury, River and Specialty.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/search.css">
 <style>
   :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -40,7 +40,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -96,7 +96,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .logo svg.wm{height:48px}
     .logo{gap:6px}
     header.site .bar{gap:6px;padding:12px 6px}
-    .menu-btn{padding:8px 8px}
+    .menu-btn{padding:8px 8px}.brand-name{font-size:20px}
     }
   @media (max-width:1020px){.line-grid{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
@@ -141,21 +141,21 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="0" y="30" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text></svg>
+      <span class="brand-name">SAM MAC CRUISES</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html" aria-current="page">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+      <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html" aria-current="page">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
-</header>
+<div class="smc-search-panel" id="smcSearch" hidden><div class="smc-search-inner"><form class="smc-search-form" role="search"><input class="smc-search-input" type="search" placeholder="Search destinations, ships, lines…" aria-label="Search Sam Mac Cruises"><button class="smc-search-close" type="button" aria-label="Close search">×</button></form><div class="smc-search-chips">Popular: <button type="button" data-q="Cozumel">Cozumel</button><button type="button" data-q="Alaska">Alaska</button><button type="button" data-q="Royal Caribbean">Royal Caribbean</button><button type="button" data-q="Caribbean">Caribbean</button><button type="button" data-q="Mediterranean">Mediterranean</button><button type="button" data-q="Galveston">Galveston</button></div><p class="smc-search-count" aria-live="polite"></p><ul class="smc-search-results" role="listbox"></ul></div></div></header>
 <!-- HEADER END -->
 
 <section class="page-hero">
@@ -177,38 +177,38 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </div>
 
     <div class="line-grid" id="lineGrid">
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Carnival Cruise Line</h3><p>Big, fun, family-friendly ships sailing from US ports, including Galveston.</p><a class="btn btn-navy" href="plan.html?line=Carnival%20Cruise%20Line">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Royal Caribbean</h3><p>High-capacity ships with resort amenities, multi-generational cabins, and private-island itineraries.</p><a class="btn btn-navy" href="plan.html?line=Royal%20Caribbean">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Norwegian Cruise Line</h3><p>Freestyle cruising with flexible dining and lots of choice.</p><a class="btn btn-navy" href="plan.html?line=Norwegian%20Cruise%20Line">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Celebrity Cruises</h3><p>Modern ships with a premium feel and strong food and service.</p><a class="btn btn-navy" href="plan.html?line=Celebrity%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Princess Cruises</h3><p>Classic cruising with a relaxed pace and good itineraries.</p><a class="btn btn-navy" href="plan.html?line=Princess%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Disney Cruise Line</h3><p>Family cruising built around Disney characters and shows.</p><a class="btn btn-navy" href="plan.html?line=Disney%20Cruise%20Line">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>MSC Cruises</h3><p>European-style ships with good value and family deals.</p><a class="btn btn-navy" href="plan.html?line=MSC%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Holland America Line</h3><p>Classic mid-size ships, good for longer sailings and Alaska.</p><a class="btn btn-navy" href="plan.html?line=Holland%20America%20Line">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Virgin Voyages</h3><p>Adults-only ships with a modern, casual style.</p><a class="btn btn-navy" href="plan.html?line=Virgin%20Voyages">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Costa Cruises</h3><p>Italian-style cruising in the Mediterranean and beyond.</p><a class="btn btn-navy" href="plan.html?line=Costa%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="ocean"><p class="cat">Ocean</p><h3>Margaritaville at Sea</h3><p>Short, casual Bahamas getaways from Florida.</p><a class="btn btn-navy" href="plan.html?line=Margaritaville%20at%20Sea">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-carnival"><p class="cat">Ocean</p><h3>Carnival Cruise Line</h3><p>Big, fun, family-friendly ships sailing from US ports, including Galveston.</p><a class="btn btn-navy" href="plan.html?line=Carnival%20Cruise%20Line">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-royal-caribbean"><p class="cat">Ocean</p><h3>Royal Caribbean</h3><p>High-capacity ships with resort amenities, multi-generational cabins, and private-island itineraries.</p><a class="btn btn-navy" href="plan.html?line=Royal%20Caribbean">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-norwegian"><p class="cat">Ocean</p><h3>Norwegian Cruise Line</h3><p>Freestyle cruising with flexible dining and lots of choice.</p><a class="btn btn-navy" href="plan.html?line=Norwegian%20Cruise%20Line">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-celebrity"><p class="cat">Ocean</p><h3>Celebrity Cruises</h3><p>Modern ships with a premium feel and strong food and service.</p><a class="btn btn-navy" href="plan.html?line=Celebrity%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-princess"><p class="cat">Ocean</p><h3>Princess Cruises</h3><p>Classic cruising with a relaxed pace and good itineraries.</p><a class="btn btn-navy" href="plan.html?line=Princess%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-disney"><p class="cat">Ocean</p><h3>Disney Cruise Line</h3><p>Family cruising built around Disney characters and shows.</p><a class="btn btn-navy" href="plan.html?line=Disney%20Cruise%20Line">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-msc"><p class="cat">Ocean</p><h3>MSC Cruises</h3><p>European-style ships with good value and family deals.</p><a class="btn btn-navy" href="plan.html?line=MSC%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-holland-america"><p class="cat">Ocean</p><h3>Holland America Line</h3><p>Classic mid-size ships, good for longer sailings and Alaska.</p><a class="btn btn-navy" href="plan.html?line=Holland%20America%20Line">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-virgin-voyages"><p class="cat">Ocean</p><h3>Virgin Voyages</h3><p>Adults-only ships with a modern, casual style.</p><a class="btn btn-navy" href="plan.html?line=Virgin%20Voyages">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-costa"><p class="cat">Ocean</p><h3>Costa Cruises</h3><p>Italian-style cruising in the Mediterranean and beyond.</p><a class="btn btn-navy" href="plan.html?line=Costa%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="ocean" id="line-margaritaville"><p class="cat">Ocean</p><h3>Margaritaville at Sea</h3><p>Short, casual Bahamas getaways from Florida.</p><a class="btn btn-navy" href="plan.html?line=Margaritaville%20at%20Sea">Plan a cruise</a></article>
 
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Cunard</h3><p>Classic ocean liners and transatlantic crossings.</p><a class="btn btn-navy" href="plan.html?line=Cunard">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Azamara</h3><p>Smaller ships with longer stays in port.</p><a class="btn btn-navy" href="plan.html?line=Azamara">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Oceania Cruises</h3><p>Food-focused ships with longer, port-rich itineraries.</p><a class="btn btn-navy" href="plan.html?line=Oceania%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Regent Seven Seas Cruises</h3><p>All-inclusive luxury with suites and included excursions.</p><a class="btn btn-navy" href="plan.html?line=Regent%20Seven%20Seas%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Seabourn</h3><p>Small, all-inclusive luxury ships with a yacht feel.</p><a class="btn btn-navy" href="plan.html?line=Seabourn">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Silversea</h3><p>All-inclusive luxury, from classic ships to expedition sailings.</p><a class="btn btn-navy" href="plan.html?line=Silversea">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Crystal</h3><p>Classic luxury ships with generous space and service.</p><a class="btn btn-navy" href="plan.html?line=Crystal">Plan a cruise</a></article>
-      <article class="line-card" data-cat="luxury"><p class="cat">Luxury</p><h3>Explora Journeys</h3><p>New luxury ships with a relaxed, resort feel.</p><a class="btn btn-navy" href="plan.html?line=Explora%20Journeys">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-cunard"><p class="cat">Luxury</p><h3>Cunard</h3><p>Classic ocean liners and transatlantic crossings.</p><a class="btn btn-navy" href="plan.html?line=Cunard">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-azamara"><p class="cat">Luxury</p><h3>Azamara</h3><p>Smaller ships with longer stays in port.</p><a class="btn btn-navy" href="plan.html?line=Azamara">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-oceania"><p class="cat">Luxury</p><h3>Oceania Cruises</h3><p>Food-focused ships with longer, port-rich itineraries.</p><a class="btn btn-navy" href="plan.html?line=Oceania%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-regent"><p class="cat">Luxury</p><h3>Regent Seven Seas Cruises</h3><p>All-inclusive luxury with suites and included excursions.</p><a class="btn btn-navy" href="plan.html?line=Regent%20Seven%20Seas%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-seabourn"><p class="cat">Luxury</p><h3>Seabourn</h3><p>Small, all-inclusive luxury ships with a yacht feel.</p><a class="btn btn-navy" href="plan.html?line=Seabourn">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-silversea"><p class="cat">Luxury</p><h3>Silversea</h3><p>All-inclusive luxury, from classic ships to expedition sailings.</p><a class="btn btn-navy" href="plan.html?line=Silversea">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-crystal"><p class="cat">Luxury</p><h3>Crystal</h3><p>Classic luxury ships with generous space and service.</p><a class="btn btn-navy" href="plan.html?line=Crystal">Plan a cruise</a></article>
+      <article class="line-card" data-cat="luxury" id="line-explora"><p class="cat">Luxury</p><h3>Explora Journeys</h3><p>New luxury ships with a relaxed, resort feel.</p><a class="btn btn-navy" href="plan.html?line=Explora%20Journeys">Plan a cruise</a></article>
 
-      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>Viking</h3><p>River cruises through Europe&rsquo;s rivers, with ocean ships too.</p><a class="btn btn-navy" href="plan.html?line=Viking">Plan a cruise</a></article>
-      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>AmaWaterways</h3><p>River cruises with active options like biking and hiking.</p><a class="btn btn-navy" href="plan.html?line=AmaWaterways">Plan a cruise</a></article>
-      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>Avalon Waterways</h3><p>River cruises with open-air balconies and local flavor.</p><a class="btn btn-navy" href="plan.html?line=Avalon%20Waterways">Plan a cruise</a></article>
-      <article class="line-card" data-cat="river"><p class="cat">River</p><h3>American Cruise Lines</h3><p>Small US river and coastal ships, close to home.</p><a class="btn btn-navy" href="plan.html?line=American%20Cruise%20Lines">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river" id="line-viking"><p class="cat">River</p><h3>Viking</h3><p>River cruises through Europe&rsquo;s rivers, with ocean ships too.</p><a class="btn btn-navy" href="plan.html?line=Viking">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river" id="line-amawaterways"><p class="cat">River</p><h3>AmaWaterways</h3><p>River cruises with active options like biking and hiking.</p><a class="btn btn-navy" href="plan.html?line=AmaWaterways">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river" id="line-avalon"><p class="cat">River</p><h3>Avalon Waterways</h3><p>River cruises with open-air balconies and local flavor.</p><a class="btn btn-navy" href="plan.html?line=Avalon%20Waterways">Plan a cruise</a></article>
+      <article class="line-card" data-cat="river" id="line-american"><p class="cat">River</p><h3>American Cruise Lines</h3><p>Small US river and coastal ships, close to home.</p><a class="btn btn-navy" href="plan.html?line=American%20Cruise%20Lines">Plan a cruise</a></article>
 
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Windstar Cruises</h3><p>Small ships and sailing yachts to smaller ports.</p><a class="btn btn-navy" href="plan.html?line=Windstar%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>PONANT</h3><p>French expedition ships to remote places, including polar regions.</p><a class="btn btn-navy" href="plan.html?line=PONANT">Plan a cruise</a></article>
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Paul Gauguin Cruises</h3><p>Small ships sailing French Polynesia year-round.</p><a class="btn btn-navy" href="plan.html?line=Paul%20Gauguin%20Cruises">Plan a cruise</a></article>
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>SeaDream Yacht Club</h3><p>Small yachts with a casual, open-deck style.</p><a class="btn btn-navy" href="plan.html?line=SeaDream%20Yacht%20Club">Plan a cruise</a></article>
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Star Clippers</h3><p>Tall ships that sail under wind power.</p><a class="btn btn-navy" href="plan.html?line=Star%20Clippers">Plan a cruise</a></article>
-      <article class="line-card" data-cat="specialty"><p class="cat">Specialty</p><h3>Atlas Ocean Voyages</h3><p>Expedition ships to Antarctica and the polar regions.</p><a class="btn btn-navy" href="plan.html?line=Atlas%20Ocean%20Voyages">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-windstar"><p class="cat">Specialty</p><h3>Windstar Cruises</h3><p>Small ships and sailing yachts to smaller ports.</p><a class="btn btn-navy" href="plan.html?line=Windstar%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-ponant"><p class="cat">Specialty</p><h3>PONANT</h3><p>French expedition ships to remote places, including polar regions.</p><a class="btn btn-navy" href="plan.html?line=PONANT">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-paul-gauguin"><p class="cat">Specialty</p><h3>Paul Gauguin Cruises</h3><p>Small ships sailing French Polynesia year-round.</p><a class="btn btn-navy" href="plan.html?line=Paul%20Gauguin%20Cruises">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-seadream"><p class="cat">Specialty</p><h3>SeaDream Yacht Club</h3><p>Small yachts with a casual, open-deck style.</p><a class="btn btn-navy" href="plan.html?line=SeaDream%20Yacht%20Club">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-star-clippers"><p class="cat">Specialty</p><h3>Star Clippers</h3><p>Tall ships that sail under wind power.</p><a class="btn btn-navy" href="plan.html?line=Star%20Clippers">Plan a cruise</a></article>
+      <article class="line-card" data-cat="specialty" id="line-atlas"><p class="cat">Specialty</p><h3>Atlas Ocean Voyages</h3><p>Expedition ships to Antarctica and the polar regions.</p><a class="btn btn-navy" href="plan.html?line=Atlas%20Ocean%20Voyages">Plan a cruise</a></article>
     </div>
 
     <p class="line-note">If you do not see a line here, call (346) 291-1919 and ask — we check availability through our host agency network.</p>
@@ -297,5 +297,5 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 })();
 </script>
 
-</body>
+<script src="assets/search.js"></script></body>
 </html>
