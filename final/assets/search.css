@@ -1,6 +1,6 @@
 /* Sam Mac Cruises — header search. Plain static CSS, no framework. */
-.smc-search-toggle{flex:0 0 auto;width:36px;height:36px;padding:0;background:transparent;border:0;border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.smc-search-toggle:hover,.smc-search-toggle:focus-visible{color:#e8c87e;outline:2px solid #d4a94e;outline-offset:2px}
+.smc-search-toggle{flex:0 0 auto;width:36px;height:36px;padding:0;background:transparent;border:0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.smc-search-toggle:hover,.smc-search-toggle:focus-visible{outline:0}
 .smc-search-panel{position:absolute;top:100%;left:0;right:0;z-index:60;background:#fffdf6;color:#0b2233;border-top:3px solid #d4a94e;box-shadow:0 18px 40px rgba(2,20,36,.35)}
 .smc-search-inner{max-width:720px;margin:0 auto;padding:16px 16px 20px}
 .smc-search-form{display:flex;align-items:center;gap:10px;border:1px solid #c9a86a;border-radius:8px;background:#fff;padding:2px 6px 2px 12px;color:#0b2233}
