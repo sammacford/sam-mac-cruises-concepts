@@ -133,7 +133,7 @@ var SMC_SEARCH_INDEX = [
         list.innerHTML = "<li class=\"smc-search-empty\">Try a destination, port, ship or cruise line — or call (346) 291-1919.</li>";
         return;
       }
-      count.textContent = results.length + (results.length === 1 ? " result" : " results") + " for “" + query + "”.”";
+      count.textContent = results.length + (results.length === 1 ? " result" : " results") + " for “" + query + "”.";
       list.innerHTML = results.map(function(e){
         return "<li role=\"option\"><a href=\"" + esc(e.u) + "\"><span class=\"smc-badge\">" + esc(e.t) + "</span><span><span class=\"smc-result-title\">" + esc(e.ti) + "</span><span class=\"smc-result-detail\" style=\"display:block\">" + esc(e.d) + "</span></span></a></li>";
       }).join("");
