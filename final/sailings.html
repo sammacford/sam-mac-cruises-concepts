@@ -26,6 +26,16 @@
   .btn-outline-dark{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
   .btn-outline-dark:hover{background:var(--ivory);}
 
+/* LOCKED HEADER — SAM MAC CRUISES (single source of truth for the header).
+   Locked design, approved by Sam: gold ship's-wheel at left; two-line wordmark
+   "SAM MAC" over "CRUISES", both lines the same width, white, bold, the lockup
+   as tall as the wheel; gold tagline "ALL CRUISE LINES · AMERICA" below the bar.
+   No tagline inside the wordmark. No photo credit in or near the header.
+   Change rule (from "How to Build a Design System Using Claude Code + Claude
+   Design", Mikey Website, 25:25): keep everything else the same, only change
+   the one thing Sam named. Nothing syncs back into this locked header unless
+   Sam approved it first. Master copy: final/index.html. This file carries the
+   same locked header, copied verbatim. */
 /* HEADER — transparent over hero, solid navy after scroll */
 header.site{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
 header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px}
@@ -127,19 +137,16 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 @media(max-width:900px){
   header.site .hdr-cta .phone{display:inline;line-height:1.3}
   .hdr-cta .deskHours{display:none}
-  header.site .logo{min-width:0;flex:0 1 auto}
-  header.site .logo svg.wm{min-width:0;flex-shrink:1;width:278px;max-width:calc(100vw - 280px)}
+  header.site .logo{min-width:0;flex:0 0 auto}
+  header.site .logo svg.wm{flex-shrink:0;width:auto;max-width:none}
   header.site .hdr-cta{flex:none}
 }
 @media(max-width:550px){
   header.site .logo svg:not(.wm){width:clamp(24px,8vw,42px);height:auto}
-  header.site .logo svg.wm{max-width:calc(100vw - 230px);height:36px}
+  header.site .logo svg.wm{height:clamp(24px,8vw,42px)}
   header.site .hdr-cta{gap:6px}
   header.site .hdr-cta .phone{white-space:nowrap;font-size:13px}
   header.site .hdr-cta .deskFull{display:inline;white-space:nowrap}
-}
-@media(max-width:400px){
-  header.site .logo svg.wm{max-width:max(0px,calc(100vw - 230px))}
 }
 
 body:has(#compareBar:not([hidden])){padding-bottom:var(--tray-height,56px)}
@@ -165,7 +172,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="0" y="30" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text></svg>
+      <svg class="wm" viewBox="0 0 178 72" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="5" y="30" textLength="168" lengthAdjust="spacingAndGlyphs">SAM MAC</text><text class="wm-name" x="5" y="62" textLength="168" lengthAdjust="spacingAndGlyphs">CRUISES</text></svg>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html" aria-current="page">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
@@ -173,7 +180,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
-     &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Pool_Deck_on_the_Celebrity_Beyond_(54357888481).jpg">slgckgc</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Quintin Soloviev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html" aria-current="page">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
@@ -406,7 +413,7 @@ html:has(#compareBar:not([hidden])){scroll-padding-bottom:var(--tray-height,56px
 
 <details class="creditDisclosure">
   <summary>Photo credits</summary>
-  <div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Celebrity_BEYOND_La_Rochelle.jpg">Didier Duforest</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas_Puerto_Rico_2025_%28cropped%29.jpg">Corey Seeman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas.jpg">Chakie2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Handelskade_in_Willemstad.jpg">Coolcaesar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Palancar_Beach_aerial_Cozumel_Mexico_%2821398553341%29.jpg">dronepicr</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Celebrity_Edge_Side.jpg">JustARandomEditor123</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Legend_of_the_Seas_%28cropped%29.png">BlueChase1333</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Odyssey_of_the_Seas.jpg">Oldih</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Boston_Skyline_from_Harbor.jpg">Phillyfan0419</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Westbay2106.jpg">Westbrowncanada</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MSC_Seascape_cruise_ship_2.jpg">Rene Cortin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Disney_Wish_arrives_at_Port_Canaveral.jpg">MissPlaying</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Caribbean_Princess.jpg">pete</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div>
+  <div class="photoCredits" tabindex="0" role="region" aria-label="Photo credits">Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Celebrity_BEYOND_La_Rochelle.jpg">Didier Duforest</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas_Puerto_Rico_2025_%28cropped%29.jpg">Corey Seeman</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas.jpg">Chakie2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Handelskade_in_Willemstad.jpg">Coolcaesar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Palancar_Beach_aerial_Cozumel_Mexico_%2821398553341%29.jpg">dronepicr</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Celebrity_Edge_Side.jpg">JustARandomEditor123</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Legend_of_the_Seas_%28cropped%29.png">BlueChase1333</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Odyssey_of_the_Seas.jpg">Oldih</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Boston_Skyline_from_Harbor.jpg">Phillyfan0419</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Westbay2106.jpg">Westbrowncanada</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:MSC_Seascape_cruise_ship_2.jpg">Rene Cortin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Disney_Wish_arrives_at_Port_Canaveral.jpg">MissPlaying</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Caribbean_Princess.jpg">pete</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Pool_Deck_on_the_Celebrity_Beyond_(54357888481).jpg">slgckgc</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &nbsp; / &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Portofino%2C_Italy_2025.jpg">Quintin Soloviev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
 </details>
 <footer class="site-footer">
   <div class="wrap">
