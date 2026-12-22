@@ -30,7 +30,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:0;color:#fff;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}
+.menu-btn{display:none;background:none;border:0;color:#fff;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}header.site .hdr-tag{display:none}header.site .hdr-tag .call{display:none;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;color:#fff;text-decoration:none}header.site .hdr-tag .call svg{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -68,7 +68,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .logo .wm small{letter-spacing:.157em}
   .logo svg.wm{height:48px}
   .logo{gap:6px}
-  header.site .bar{gap:6px;padding:12px 6px}
+  header.site .bar{gap:6px;padding:12px 6px 6px}
   .menu-btn{padding:8px 8px}.brand-name{font-size:20px}
   }
 @media (max-width:900px){
@@ -101,7 +101,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 @media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 
 @media(max-width:900px){
-  header.site .hdr-cta .phone{display:inline;line-height:1.3}
+  header.site .hdr-cta .phone{display:none;line-height:1.3}
+  header.site .hdr-tag{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:0 6px 10px;font-size:10.5px;font-weight:800;letter-spacing:.19em;color:var(--gold);text-transform:uppercase;line-height:1;white-space:nowrap}header.site .hdr-tag .call{display:block}
   .hdr-cta .deskHours{display:none}
   header.site .logo{min-width:0;flex:0 1 auto}
   header.site .logo svg.wm{min-width:0;flex-shrink:1;width:278px;max-width:calc(100vw - 280px)}
@@ -134,6 +135,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
+  <div class="hdr-tag"><span>ALL CRUISE LINES &middot; AMERICA</span><a class="call" href="tel:+13462911919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5c.6-.6 1.6-.6 2.1.1l1.8 2.3c.5.6.4 1.5-.1 2L9 9.4c.9 1.9 2.7 3.7 4.6 4.6l1.5-1.4c.5-.5 1.4-.6 2-.1l2.3 1.8c.7.5.7 1.5.1 2.1l-1.2 1.3c-.6.6-1.5.9-2.3.7-4.9-1-9.9-6-10.9-10.9-.2-.8.1-1.7.7-2.3l1.5-1.7z" fill="#fff"/></svg>Call (346) 291-1919</a></div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
