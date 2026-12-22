@@ -7,7 +7,7 @@
 <meta name="description" content="Answers to the questions we hear most — how Sam Mac Cruises is paid, how your total is confirmed in writing before you pay, deposits, and how to reach us.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/search.css">
 <style>
 :root{--navy:#071D32;--navy2:#0B2A47;--gold:#D8B56A;--gold2:#C9A24B;--ivory:#FAF8F3;--ink:#14202E;--muted:#5B6B7B;--line:#E3DCCB;--card:#FFFFFF}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -32,7 +32,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -85,7 +85,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   .logo svg.wm{height:48px}
   .logo{gap:6px}
   header.site .bar{gap:6px;padding:12px 6px}
-  .menu-btn{padding:8px 8px}
+  .menu-btn{padding:8px 8px}.brand-name{font-size:20px}
   }
 @media (max-width:900px){
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -142,21 +142,21 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="0" y="30" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text></svg>
+      <span class="brand-name">SAM MAC CRUISES</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html" aria-current="page">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+      <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html" aria-current="page">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
-</header>
+<div class="smc-search-panel" id="smcSearch" hidden><div class="smc-search-inner"><form class="smc-search-form" role="search"><input class="smc-search-input" type="search" placeholder="Search destinations, ships, lines…" aria-label="Search Sam Mac Cruises"><button class="smc-search-close" type="button" aria-label="Close search">×</button></form><div class="smc-search-chips">Popular: <button type="button" data-q="Cozumel">Cozumel</button><button type="button" data-q="Alaska">Alaska</button><button type="button" data-q="Royal Caribbean">Royal Caribbean</button><button type="button" data-q="Caribbean">Caribbean</button><button type="button" data-q="Mediterranean">Mediterranean</button><button type="button" data-q="Galveston">Galveston</button></div><p class="smc-search-count" aria-live="polite"></p><ul class="smc-search-results" role="listbox"></ul></div></div></header>
 <main>
   <section class="page-hero">
     <div class="wrap">
@@ -168,35 +168,35 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <section class="faq-section">
     <div class="wrap">
       <div class="faq-list">
-        <div class="faq-item">
+        <div class="faq-item" id="faq-no-fee">
           <button class="faq-q" aria-expanded="false">Do you charge a fee for your service?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>No. Sam Mac Cruises is paid by the cruise lines. The agency charges customers no service fee.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-total-confirmed">
           <button class="faq-q" aria-expanded="false">Will my total be confirmed in writing before I pay?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>Yes. We match your sailing and send a written quote with your complete price before you pay anything. The total in your written quote is the total you pay — no surprise charges after it.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-deposits">
           <button class="faq-q" aria-expanded="false">How do deposits work?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>Deposits are handled directly with the cruise line, on the line's own terms for your sailing. We never show a deposit as a price, and we confirm the deposit amount in your written quote before you pay it.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-how-to-book">
           <button class="faq-q" aria-expanded="false">How do I book a sailing I see on this site?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>Call (346) 291-1919. Tell us the sailing, the date, and the cabin you want, and we will confirm your complete price in writing before you pay.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-choose-line">
           <button class="faq-q" aria-expanded="false">Can you help me choose between cruise lines?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>We compare 29 ocean, luxury, river, and specialty cruise lines.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-passport">
           <button class="faq-q" aria-expanded="false">Do I need a passport to cruise?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>It depends on your sailing. Most cruises that leave and return to the same U.S. port can be taken with a government-issued photo ID and proof of citizenship, but a valid passport is the safest document to travel with, and some itineraries require one. We confirm the document requirements for your exact sailing in your written quote.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-price-changes">
           <button class="faq-q" aria-expanded="false">What if my sailing's price changes after I book?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>Your written quote states your complete price, and we confirm it in writing before you pay. Once your booking is confirmed under the cruise line's terms, any fare-drop adjustment or repricing eligibility follows that line's published policy, which we document in writing.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item" id="faq-reach-us">
           <button class="faq-q" aria-expanded="false">How do I reach Sam Mac Cruises?<span class="plus" aria-hidden="true">+</span></button>
           <div class="faq-a"><p>Call (346) 291-1919 for 24/7 routing; written quotes and cabin holds are finalized by our desk with no agency service fee.</p></div>
         </div>
@@ -263,5 +263,5 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   });
 })();
 </script>
-</body>
+<script src="assets/search.js"></script></body>
 </html>
