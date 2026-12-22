@@ -563,9 +563,10 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
       captionEl.textContent = 'Clip ' + (i + 1) + ' of ' + clips.length + ': ' + clips[i].caption;
       dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
       current = i;
+      restartTimer();
     }
     next.addEventListener('playing', swap, { once: true });
-    setTimeout(swap, 4000);
+    setTimeout(function () { if (!swapped && next.readyState >= 2) { swap(); } }, 4000);
   }
   function showClip(i) { applyClip(i); }
   function advance() {
@@ -573,8 +574,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     applyClip(nextIndex);
   }
   function restartTimer() {
-    if (timer) { clearInterval(timer); }
-    if (!paused) { timer = setInterval(advance, 8000); }
+    if (timer) { clearTimeout(timer); }
+    if (!paused) { timer = setTimeout(advance, 8000); }
   }
   pauseBtn.addEventListener('click', function () {
     paused = !paused;
