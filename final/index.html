@@ -8,7 +8,7 @@
 <meta name="description" content="Real sailings, real prices, and your total confirmed in writing before you pay. All cruise lines. America.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/search.css">
 <style>
   :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -33,9 +33,9 @@
   .btn-navy:hover{background:var(--navy-2);}
 
 /* LOCKED HEADER — SAM MAC CRUISES (single source of truth for the header).
-   Locked design, approved by Sam: gold ship's-wheel at left; two-line wordmark
-   "SAM MAC" over "CRUISES", both lines the same width, white, bold, the lockup
-   as tall as the wheel; gold tagline "ALL CRUISE LINES · AMERICA" below the bar.
+   Locked design, approved by Sam: gold ship's-wheel at left; one-line wordmark
+   "SAM MAC CRUISES", all words the same size, white, bold (20px phone / 28px desktop);
+   gold tagline "ALL CRUISE LINES · AMERICA" below the bar, with Call on the same line and baseline.
    No tagline inside the wordmark. No photo credit in or near the header.
    Change rule (from "How to Build a Design System Using Claude Code + Claude
    Design", Mikey Website, 25:25): keep everything else the same, only change
@@ -44,8 +44,8 @@
    sailings.html carries the same locked header, copied verbatim. */
 /* HEADER — transparent over hero, solid navy after scroll */
 header.site{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
-header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px}
-header.site .hdr-tag{max-width:1180px;margin:0 auto;padding:0 20px 10px;font-size:13px;font-weight:800;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+header.site .bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:12px 20px 6px}
+header.site .hdr-tag{max-width:1180px;margin:0 auto;padding:0 20px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:10.5px;font-weight:800;letter-spacing:.19em;color:var(--gold);text-transform:uppercase;line-height:1;white-space:nowrap}
 header.site.scrolled{background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.35)}
 header.site.menu-open{background:var(--navy)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:0 0 auto}
@@ -59,7 +59,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}header.site .hdr-tag .call{display:none;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;color:#fff;text-decoration:none}header.site .hdr-tag .call svg{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -169,8 +169,8 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .logo .wm small{letter-spacing:.157em}
     .logo svg.wm{height:48px}
     .logo{gap:6px}
-    header.site .bar{gap:6px;padding:12px 6px}
-    .menu-btn{padding:8px 8px}
+    header.site .bar{gap:6px;padding:12px 6px 6px}
+    .menu-btn{padding:8px 8px}.brand-name{font-size:20px}header.site .hdr-tag .call{display:block}header.site .hdr-tag{padding:0 6px 10px}
     }
   @media (max-width:1020px){
     .card-grid,.life-grid{grid-template-columns:repeat(2,1fr);}
@@ -194,7 +194,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 @media(min-width:1101px){.hdr-cta .phone{white-space:normal;text-align:right;text-wrap:balance;line-height:1.35}}
 
 @media(max-width:900px){
-  header.site .hdr-cta .phone{display:inline;line-height:1.3}
+  header.site .hdr-cta .phone{display:none;line-height:1.3}
   .hdr-cta .deskHours{display:none}
   header.site .logo{min-width:0;flex:0 0 auto}
   header.site .logo svg.wm{flex-shrink:0;width:auto;max-width:none}
@@ -221,22 +221,22 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 178 72" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="5" y="30" textLength="168" lengthAdjust="spacingAndGlyphs">SAM MAC</text><text class="wm-name" x="5" y="62" textLength="168" lengthAdjust="spacingAndGlyphs">CRUISES</text></svg>
+      <span class="brand-name">SAM MAC CRUISES</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+      <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
      </div>
   </div>
-  <div class="hdr-tag">ALL CRUISE LINES &middot; AMERICA</div>
+  <div class="hdr-tag"><span>ALL CRUISE LINES &middot; AMERICA</span><a class="call" href="tel:+13462911919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5c.6-.6 1.6-.6 2.1.1l1.8 2.3c.5.6.4 1.5-.1 2L9 9.4c.9 1.9 2.7 3.7 4.6 4.6l1.5-1.4c.5-.5 1.4-.6 2-.1l2.3 1.8c.7.5.7 1.5.1 2.1l-1.2 1.3c-.6.6-1.5.9-2.3.7-4.9-1-9.9-6-10.9-10.9-.2-.8.1-1.7.7-2.3l1.5-1.7z" fill="#D8B56A"/></svg>Call (346) 291-1919</a></div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
-</header>
+<div class="smc-search-panel" id="smcSearch" hidden><div class="smc-search-inner"><form class="smc-search-form" role="search"><input class="smc-search-input" type="search" placeholder="Search destinations, ships, lines…" aria-label="Search Sam Mac Cruises"><button class="smc-search-close" type="button" aria-label="Close search">×</button></form><div class="smc-search-chips">Popular: <button type="button" data-q="Cozumel">Cozumel</button><button type="button" data-q="Alaska">Alaska</button><button type="button" data-q="Royal Caribbean">Royal Caribbean</button><button type="button" data-q="Caribbean">Caribbean</button><button type="button" data-q="Mediterranean">Mediterranean</button><button type="button" data-q="Galveston">Galveston</button></div><p class="smc-search-count" aria-live="polite"></p><ul class="smc-search-results" role="listbox"></ul></div></div></header>
 <!-- HEADER END -->
 
 <main>
@@ -600,5 +600,5 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 })();
 </script>
 
-</body>
+<script src="assets/search.js"></script></body>
 </html>
