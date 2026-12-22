@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sam Mac Cruises — The sea, beautifully planned.</title>
-<link rel="preload" as="image" href="../assets/video-atrium-poster.jpg">
+<link rel="preload" as="image" href="../assets/video-rotterdam-poster.jpg">
 <meta name="description" content="Real sailings, real prices, and your total confirmed in writing before you pay. All cruise lines. America.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mobile-menu .phone{display:block;color:var(--gold);padding:14px 0 4px}
 
-  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:var(--navy) url('../assets/video-atrium-poster.jpg') center/cover no-repeat;color:#fff;overflow:hidden;}
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:var(--navy) url('../assets/video-rotterdam-poster.jpg') center/cover no-repeat;color:#fff;overflow:hidden;}
   .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;}
   .hero video.active{opacity:1;}
   .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,15,30,.82) 0%,rgba(4,15,30,.45) 34%,rgba(4,15,30,0) 62%);}
@@ -234,10 +234,10 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 
 <main>
   <section class="hero" id="hero" aria-label="Cruise film">
-    <video id="heroVideoA" muted playsinline preload="auto" poster="../assets/video-atrium-poster.jpg"></video>
-    <video id="heroVideoB" muted playsinline preload="auto" poster="../assets/video-atrium-poster.jpg"></video>
+    <video id="heroVideoA" muted playsinline preload="auto" poster="../assets/video-rotterdam-poster.jpg"></video>
+    <video id="heroVideoB" muted playsinline preload="auto" poster="../assets/video-rotterdam-poster.jpg"></video>
     <div class="scrim" aria-hidden="true"></div>
-    <p class="clip-caption" id="clipCaption" aria-live="polite">Clip 1 of 12: Dancing under the atrium lights</p>
+    <p class="clip-caption" id="clipCaption" aria-live="polite">Clip 1 of 12: Rotterdam drone over the harbor</p>
     <div class="hero-inner">
       <h1>The sea, beautifully planned.</h1>
       <p class="sub">Real sailings, real prices, and your total confirmed in writing before you pay.</p>
@@ -503,7 +503,6 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   });
 
   var clips = [
-    { src: '../assets/video-people-atrium-dance.mp4', caption: 'Dancing under the atrium lights', people: false },
     { src: '../assets/video-scenery-rotterdam-drone.mp4', caption: 'Rotterdam drone over the harbor', people: false },
     { src: '../assets/video-scenery-crown-aerial.mp4', caption: 'Crown aerial above the ship', people: false },
     { src: '../assets/video-scenery-crown-stern.mp4', caption: 'Crown stern cutting the sea', people: false },
@@ -511,6 +510,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     { src: '../assets/video-sunset.mp4', caption: 'Sunset on deck', people: false },
     { src: '../assets/video-caribbean.mp4', caption: 'Caribbean blue water', people: false },
     { src: '../assets/video-alaska.mp4', caption: 'Alaska glaciers', people: false },
+    { src: '../assets/video-people-atrium-dance.mp4', caption: 'Dancing under the atrium lights', people: false },
     { src: '../assets/video-regent-couple.mp4', caption: 'A couple on a Regent deck', people: true },
     { src: '../assets/video-azamara-arrival.mp4', caption: 'Azamara arrival in port', people: false },
     { src: '../assets/video-regent-explorer.mp4', caption: 'Regent Explorer at sea', people: false },
