@@ -7,7 +7,7 @@
 <meta name="description" content="Eleven core regions — peak and value windows, verified starting fares where published, and the answers travelers actually ask.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/search.css">
 <style>
   :root{--navy:#071D32;--navy-2:#0A2547;--gold:#D8B56A;--gold-2:#C9A24E;--ivory:#FAF8F3;--ink:#14202E;--muted:#5A6B7C;--line:#E4DED2;--white:#fff;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -40,7 +40,7 @@ nav.main{display:flex;gap:22px;margin-left:18px}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
 .hdr-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
 .hdr-cta .phone{color:#fff;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}.brand-name{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.03em;white-space:nowrap;color:#fff;line-height:1}.search-button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(3,15,26,.55))}.search-button svg{width:26px;height:26px;display:block}
 .menu-btn .hamb{display:block;width:20px;height:2px;background:#fff;border-radius:2px;margin:0 auto}
 .menu-btn .hamb+.hamb{margin-top:4px}
 .mobile-menu{display:none;background:var(--navy);padding:8px 20px 22px}
@@ -117,7 +117,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     .logo svg.wm{height:48px}
     .logo{gap:6px}
     header.site .bar{gap:6px;padding:12px 6px}
-    .menu-btn{padding:8px 8px}
+    .menu-btn{padding:8px 8px}.brand-name{font-size:20px}
     }
   @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}.facts{grid-template-columns:1fr;}}
   @media (max-width:768px){
@@ -170,21 +170,21 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="bar">
     <a class="logo" href="index.html" aria-label="Sam Mac Cruises — home">
       <svg viewBox="0 0 64 64" role="img" aria-label="Ship's steering wheel"><circle cx="32" cy="32" r="26" fill="none" stroke="#D8B56A" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#D8B56A" stroke-width="1.6"/><g stroke="#D8B56A" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/></g><g fill="#D8B56A"><circle cx="32" cy="4" r="3.4"/><circle cx="32" cy="60" r="3.4"/><circle cx="4" cy="32" r="3.4"/><circle cx="60" cy="32" r="3.4"/><circle cx="12.4" cy="12.4" r="3.4"/><circle cx="51.6" cy="12.4" r="3.4"/><circle cx="12.4" cy="51.6" r="3.4"/><circle cx="51.6" cy="51.6" r="3.4"/></g><circle cx="32" cy="32" r="7" fill="#D8B56A"/><circle cx="32" cy="32" r="3.4" fill="#071D32"/></svg>
-      <svg class="wm" viewBox="0 0 255 44" role="img" aria-label="Sam Mac Cruises"><text class="wm-name" x="0" y="30" textLength="255" lengthAdjust="spacingAndGlyphs">SAM MAC CRUISES</text></svg>
+      <span class="brand-name">SAM MAC CRUISES</span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html" aria-current="page">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     </nav>
     <div class="hdr-cta">
       <a class="phone" aria-label="Call (346) 291-1919" href="tel:+13462911919">Call<span class="deskFull"> (346) 291-1919<span class="deskHours"> · 24/7 Automated Desk</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
+      <button class="search-button smc-search-toggle" id="search-toggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M17 17L23.5 23.5"/></g></svg></button><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span class="hamb"></span><span class="hamb"></span><span class="hamb"></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="deals.html">Deals</a><a href="plan.html">Plan My Cruise</a><a href="sailings.html">Sailings</a><a href="destinations.html" aria-current="page">Destinations</a><a href="lines.html">Cruise Lines</a><a href="faq.html">FAQ</a>
     <a class="phone" href="tel:+13462911919">Call (346) 291-1919 · 24/7 Automated Desk</a>
   </div>
-</header>
+<div class="smc-search-panel" id="smcSearch" hidden><div class="smc-search-inner"><form class="smc-search-form" role="search"><input class="smc-search-input" type="search" placeholder="Search destinations, ships, lines…" aria-label="Search Sam Mac Cruises"><button class="smc-search-close" type="button" aria-label="Close search">×</button></form><div class="smc-search-chips">Popular: <button type="button" data-q="Cozumel">Cozumel</button><button type="button" data-q="Alaska">Alaska</button><button type="button" data-q="Royal Caribbean">Royal Caribbean</button><button type="button" data-q="Caribbean">Caribbean</button><button type="button" data-q="Mediterranean">Mediterranean</button><button type="button" data-q="Galveston">Galveston</button></div><p class="smc-search-count" aria-live="polite"></p><ul class="smc-search-results" role="listbox"></ul></div></div></header>
 <!-- HEADER END -->
 
 <section class="page-hero">
@@ -216,7 +216,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
   <div class="wrap">
 
     <section class="dest" id="alaska">
-      <div class="photo"><img src="../assets/scene-alaska.png" alt="Alaska glacier and cruise ship" loading="lazy"></div>
+      <div class="photo" id="destination-alaska"><img src="../assets/scene-alaska.png" alt="Alaska glacier and cruise ship" loading="lazy"></div>
       <p class="eyebrow">Alaska</p>
       <h2>Glaciers, wildlife, and long summer days.</h2>
       <p class="intro">Seven nights from Seattle, with glacier viewing, Juneau, Skagway and Ketchikan. Alaska is a short season — May through September — and the best cabins go first.</p>
@@ -237,7 +237,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="bahamas">
-      <div class="photo"><img src="../assets/scene-bahamas.png" alt="Beach, palms and ship at sunset" loading="lazy"></div>
+      <div class="photo" id="destination-bahamas"><img src="../assets/scene-bahamas.png" alt="Beach, palms and ship at sunset" loading="lazy"></div>
       <p class="eyebrow">Bahamas</p>
       <h2>Three or four nights, and back by the weekend.</h2>
       <p class="intro">Short sailings from Florida to Nassau and the cruise lines' private islands — the easiest first cruise there is.</p>
@@ -251,7 +251,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="eastern-caribbean">
-      <div class="photo"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay on St. John" loading="lazy"></div>
+      <div class="photo" id="destination-eastern-caribbean"><img src="../assets/trunk-bay.jpg" alt="Trunk Bay on St. John" loading="lazy"></div>
       <p class="eyebrow">Eastern Caribbean</p>
       <h2>St. Thomas, St. Maarten, and CocoCay.</h2>
       <p class="intro">The classic first cruise: calm seas, beach days, and a private island stop on most sailings.</p>
@@ -272,7 +272,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="western-caribbean">
-      <div class="photo"><img src="../assets/harbor.jpg" alt="San Miguel cruise port on Cozumel" loading="lazy"></div>
+      <div class="photo" id="destination-western-caribbean"><img src="../assets/harbor.jpg" alt="San Miguel cruise port on Cozumel" loading="lazy"></div>
       <p class="eyebrow">Western Caribbean</p>
       <h2>Cozumel, Roatán, and Costa Maya.</h2>
       <p class="intro">Snorkeling, Mayan ruins, and beach clubs — the Western Caribbean is the active traveler&rsquo;s Caribbean.</p>
@@ -293,7 +293,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="southern-caribbean">
-      <div class="photo"><img src="../assets/curacao.jpg" alt="Colorful Handelskade waterfront in Willemstad, Curaçao" loading="lazy"></div>
+      <div class="photo" id="destination-southern-caribbean"><img src="../assets/curacao.jpg" alt="Colorful Handelskade waterfront in Willemstad, Curaçao" loading="lazy"></div>
       <p class="eyebrow">Southern Caribbean</p>
       <h2>Aruba, Bonaire, and Curaçao.</h2>
       <p class="intro">The ABC islands sit below the hurricane belt, with Dutch-colonial towns, desert landscapes, and some of the best beaches in the Caribbean.</p>
@@ -314,7 +314,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="greek-isles">
-      <div class="photo"><img src="../assets/santorini.jpg" alt="Whitewashed houses and blue domes in Oia, Santorini" loading="lazy"></div>
+      <div class="photo" id="destination-greek-isles"><img src="../assets/santorini.jpg" alt="Whitewashed houses and blue domes in Oia, Santorini" loading="lazy"></div>
       <p class="eyebrow">Greek Isles</p>
       <h2>Santorini, Mykonos, and Athens.</h2>
       <p class="intro">White villages, blue domes, and ancient harbors — the Greek Isles are the most photographed cruise itinerary in the Mediterranean.</p>
@@ -335,7 +335,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="mediterranean">
-      <div class="photo"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
+      <div class="photo" id="destination-mediterranean"><img src="../assets/portofino.jpg" alt="Portofino harbor, Italy" loading="lazy"></div>
       <p class="eyebrow">Mediterranean</p>
       <h2>Barcelona, Rome, and the Riviera.</h2>
       <p class="intro">A new city every morning: the Mediterranean is a week of history, food, and coastline.</p>
@@ -356,7 +356,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="spain-portugal">
-      <div class="photo"><img src="../assets/lisbon.jpg" alt="Lisbon rooftops at dusk" loading="lazy"></div>
+      <div class="photo" id="destination-spain-portugal"><img src="../assets/lisbon.jpg" alt="Lisbon rooftops at dusk" loading="lazy"></div>
       <p class="eyebrow">Spain &amp; Portugal</p>
       <h2>From Southampton to Lisbon and the Spanish coast.</h2>
       <p class="intro">Sail with Royal Caribbean aboard Freedom of the Seas for eight nights, with stops in Lisbon, Vigo and La Coruña.</p>
@@ -373,7 +373,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="canada-new-england">
-      <div class="photo"><img src="../assets/boston.jpg" alt="Boston skyline and sailboats across the harbor" loading="lazy"></div>
+      <div class="photo" id="destination-canada-new-england"><img src="../assets/boston.jpg" alt="Boston skyline and sailboats across the harbor" loading="lazy"></div>
       <p class="eyebrow">Canada &amp; New England</p>
       <h2>Boston, Halifax, and fall color.</h2>
       <p class="intro">Lighthouses, lobster, and the best fall foliage at sea — a short sailing season, and a very American way to see it.</p>
@@ -394,7 +394,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="northern-lights">
-      <div class="photo"><img src="../assets/scene-northern-lights.png" alt="Northern lights above the ocean" loading="lazy"></div>
+      <div class="photo" id="destination-northern-lights"><img src="../assets/scene-northern-lights.png" alt="Northern lights above the ocean" loading="lazy"></div>
       <p class="eyebrow">Northern Lights</p>
       <h2>The sky, on fire.</h2>
       <p class="intro">Northern Lights sailings aren't listed on this site yet. Call <a href="tel:+13462911919">(346) 291-1919</a> and we'll check availability and pricing for your dates.</p>
@@ -415,7 +415,7 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     </section>
 
     <section class="dest" id="hawaii">
-      <div class="photo"><img src="../assets/scene-hawaii.png" alt="Green cliffs rising above blue water on the Nā Pali Coast" loading="lazy"></div>
+      <div class="photo" id="destination-hawaii"><img src="../assets/scene-hawaii.png" alt="Green cliffs rising above blue water on the Nā Pali Coast" loading="lazy"></div>
       <p class="eyebrow">Hawaii</p>
       <h2>Four islands, one ship, no flying between them.</h2>
       <p class="intro">Norwegian&rsquo;s Pride of America is the US-flagged ship sailing the inter-island route from Honolulu year-round.</p>
@@ -513,5 +513,5 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
 })();
 </script>
 
-</body>
+<script src="assets/search.js"></script></body>
 </html>
