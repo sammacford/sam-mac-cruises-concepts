@@ -545,13 +545,20 @@ nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-
     next.load();
     var playPromise = next.play();
     if (playPromise && playPromise.catch) { playPromise.catch(function () {}); }
-    next.classList.add('active');
-    cur.classList.remove('active');
-    showing = 1 - showing;
-    if (clips[i].people) { hero.classList.add('low-text'); } else { hero.classList.remove('low-text'); }
-    captionEl.textContent = 'Clip ' + (i + 1) + ' of 12: ' + clips[i].caption;
-    dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
-    current = i;
+    var swapped = false;
+    function swap() {
+      if (swapped) { return; }
+      swapped = true;
+      next.classList.add('active');
+      cur.classList.remove('active');
+      showing = 1 - showing;
+      if (clips[i].people) { hero.classList.add('low-text'); } else { hero.classList.remove('low-text'); }
+      captionEl.textContent = 'Clip ' + (i + 1) + ' of 12: ' + clips[i].caption;
+      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      current = i;
+    }
+    next.addEventListener('playing', swap, { once: true });
+    setTimeout(swap, 4000);
   }
   function showClip(i) { applyClip(i); }
   function advance() {
