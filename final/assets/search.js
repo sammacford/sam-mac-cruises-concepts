@@ -87,7 +87,7 @@ var SMC_SEARCH_INDEX = [
 (function () {
   var STOP = {a:1,an:1,the:1,and:1,or:1,of:1,to:1,for:1,in:1,on:1,from:1,with:1,per:1};
   var TYPE_RANK = {Deal:0,Sailing:1,Destination:2,Line:3,FAQ:4,Page:5};
-  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);}
+  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);}
   function tokens(q){return norm(q).filter(function(w){return !STOP[w];});}
   function search(query){
     var toks = tokens(query), q = query.trim().toLowerCase();
@@ -118,7 +118,7 @@ var SMC_SEARCH_INDEX = [
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   document.addEventListener("DOMContentLoaded", function(){
     var toggle = document.querySelector(".smc-search-toggle");
-    var panel = document.getElementById("smcSearch");
+    var panel = document.querySelector(".smc-search-panel");
     if (!toggle || !panel) return;
     var input = panel.querySelector(".smc-search-input");
     var list = panel.querySelector(".smc-search-results");
